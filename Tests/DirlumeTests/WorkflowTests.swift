@@ -40,7 +40,7 @@ import Testing
     #expect(FilePath(bytes: sliced).parent == FilePath("/path/to"))
 }
 
-@Test func nativeScannedEntryCanBeReviewedTrashedAndRestoredWithItsForks() throws {
+@Test(.enabled(if: hasTrashReadAccess)) func nativeScannedEntryCanBeReviewedTrashedAndRestoredWithItsForks() throws {
     let f = try Fixture()
     defer { f.clean() }
     let root = try f.directory("data")

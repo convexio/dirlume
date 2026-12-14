@@ -35,7 +35,7 @@ import Testing
     #expect(throws: DirlumeError.self) { _ = try builder.trash(entries: [entry(a)], generation: 1) }
 }
 
-@Test func nativeTrashRecoveryIsExclusiveAndReviewBound() throws {
+@Test(.enabled(if: hasTrashReadAccess)) func nativeTrashRecoveryIsExclusiveAndReviewBound() throws {
     let f = try Fixture()
     defer { f.clean() }
     let a = try f.file("data/owned-trash-fixture", "recover me")

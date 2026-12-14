@@ -14,9 +14,14 @@ struct SpotlightFixture {
     let root: URL
     let target: FilePath
     init(files: Int = 0) throws {
-        // A visible, owned fixture: /private/tmp and .build are deliberately not suggestion scopes.
-        root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-            .appendingPathComponent("Dirlume-Spotlight-Test-" + UUID().uuidString)
+        // A visible, owned fixture: /private/tmp, /var and dot-prefixed runner dirs (e.g. ~/.cache/act)
+        // are deliberately outside Spotlight suggestion scope, so fall back to Home when CWD is ineligible.
+        let cwd = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+        let base =
+            SpotlightSuggestions.eligiblePath(FilePath(cwd.appendingPathComponent("probe")))
+            ? cwd
+            : FileManager.default.homeDirectoryForCurrentUser
+        root = base.appendingPathComponent("Dirlume-Spotlight-Test-" + UUID().uuidString)
         target = FilePath(root.appendingPathComponent("project/target"))
         try FileManager.default.createDirectory(
             at: target.appending("debug").url, withIntermediateDirectories: true,
