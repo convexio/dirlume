@@ -204,7 +204,7 @@ import Testing
     }
 }
 
-@MainActor @Test func completedTrashCanRestoreAfterItsScanIsPrunedAndUncertainRecoveryStaysPreserved() async throws {
+@MainActor @Test(.enabled(if: hasTrashReadAccess)) func completedTrashCanRestoreAfterItsScanIsPrunedAndUncertainRecoveryStaysPreserved() async throws {
     let f = try Fixture()
     defer { f.clean() }
     let root = try f.directory("data")

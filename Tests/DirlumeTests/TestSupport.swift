@@ -26,6 +26,14 @@ struct Fixture {
     func store() throws -> IndexStore { try IndexStore(path: root.appendingPathComponent("state/index.sqlite")) }
 }
 
+/// Restoring an item already moved to `~/.Trash` requires macOS TCC permission to open `~/.Trash`.
+var hasTrashReadAccess: Bool {
+    let trash = FilePath(FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".Trash"))
+    guard let fd = try? Metadata.openDirectory(trash) else { return false }
+    close(fd)
+    return true
+}
+
 func fork(_ path: FilePath, _ bytes: String) throws {
     let data = Data(bytes.utf8)
     let code = data.withUnsafeBytes { b in
