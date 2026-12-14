@@ -1,0 +1,12 @@
+{
+  "database_pool_query_rows" : 200,
+  "dependency" : "GRDB.swift",
+  "migration_ms" : 0.26312494277954102,
+  "peak_rss_bytes" : 10813440,
+  "query_count" : 100,
+  "query_p95_ms" : 0.10108399391174316,
+  "read_snapshot_isolation" : true,
+  "revision" : "b83108d10f42680d78f23fe4d4d80fc88dab3212",
+  "scope" : "Pool, bounded reads, migration and snapshot isolation on existing generated index; not full GRDB ingestion or observation pipelines",
+  "version" : "7.11.1"
+}

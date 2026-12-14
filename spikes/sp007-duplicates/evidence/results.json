@@ -1,0 +1,551 @@
+{
+  "checks": [
+    {
+      "name": "independent framed digest plain",
+      "passed": true
+    },
+    {
+      "name": "independent framed digest copy",
+      "passed": true
+    },
+    {
+      "name": "independent framed digest resource-a",
+      "passed": true
+    },
+    {
+      "name": "independent framed digest resource-b",
+      "passed": true
+    },
+    {
+      "name": "independent framed digest xattr",
+      "passed": true
+    },
+    {
+      "name": "independent framed digest tags",
+      "passed": true
+    },
+    {
+      "name": "independent framed digest mode",
+      "passed": true
+    },
+    {
+      "name": "independent framed digest acl",
+      "passed": true
+    },
+    {
+      "name": "independent framed digest empty",
+      "passed": true
+    },
+    {
+      "name": "independent framed digest empty-fork",
+      "passed": true
+    },
+    {
+      "name": "independent framed digest framed-a",
+      "passed": true
+    },
+    {
+      "name": "independent framed digest framed-b",
+      "passed": true
+    },
+    {
+      "name": "same content despite metadata copy",
+      "passed": true
+    },
+    {
+      "name": "same content despite metadata xattr",
+      "passed": true
+    },
+    {
+      "name": "same content despite metadata tags",
+      "passed": true
+    },
+    {
+      "name": "same content despite metadata mode",
+      "passed": true
+    },
+    {
+      "name": "same content despite metadata acl",
+      "passed": true
+    },
+    {
+      "name": "resource fork differentiates content",
+      "passed": true
+    },
+    {
+      "name": "empty and absent logical fork equivalent",
+      "passed": true
+    },
+    {
+      "name": "framing prevents fork-boundary ambiguity",
+      "passed": true
+    },
+    {
+      "name": "hardlink same object",
+      "passed": true
+    },
+    {
+      "name": "hardlink digest same",
+      "passed": true
+    },
+    {
+      "name": "clone distinct object",
+      "passed": true
+    },
+    {
+      "name": "clone logical content same",
+      "passed": true
+    },
+    {
+      "name": "symlink rejected",
+      "passed": true
+    },
+    {
+      "name": "directory rejected",
+      "passed": true
+    },
+    {
+      "name": "staged samples can collide",
+      "passed": true
+    },
+    {
+      "name": "full hashes disambiguate sample collision",
+      "passed": true
+    },
+    {
+      "name": "same-size mutation rejected",
+      "passed": true
+    },
+    {
+      "name": "resource mutation rejected",
+      "passed": true
+    },
+    {
+      "name": "growth beyond declared length rejected",
+      "passed": true
+    },
+    {
+      "name": "growth read bound",
+      "passed": true
+    },
+    {
+      "name": "cooperative cancellation checkpoint",
+      "passed": true
+    },
+    {
+      "name": "cancelled hash not published",
+      "passed": true
+    },
+    {
+      "name": "cancel at chunk boundary",
+      "passed": true
+    },
+    {
+      "name": "sparse representation does not change content",
+      "passed": true
+    },
+    {
+      "name": "bounded hash buffer",
+      "passed": true
+    },
+    {
+      "name": "xattr state difference observed",
+      "passed": true
+    },
+    {
+      "name": "tag state difference observed",
+      "passed": true
+    },
+    {
+      "name": "mode difference observed",
+      "passed": true
+    },
+    {
+      "name": "ACL difference observed",
+      "passed": true
+    },
+    {
+      "name": "verified compressed logical content",
+      "passed": true
+    }
+  ],
+  "collectedAt": 1793085722.569288,
+  "contentDefinition": "dirlume-forks-v1",
+  "environment": {
+    "euidIsRoot": false,
+    "os": "27.0.1"
+  },
+  "observations": {
+    "acl": {
+      "bytesRead": 20,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 20,
+      "digest": "f779381f2889047aec25c606cb2382efb79f07372da88ccf448ad7554519dea7",
+      "durationMilliseconds": 0.179125,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "aclSetupExit": 0,
+    "clone": {
+      "bytesRead": 20,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 20,
+      "digest": "f779381f2889047aec25c606cb2382efb79f07372da88ccf448ad7554519dea7",
+      "durationMilliseconds": 0.255917,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "cloneCreation": {
+      "errno": 0,
+      "result": 0
+    },
+    "compressed": {
+      "bytesRead": 21504,
+      "compressedFlag": true,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 21504,
+      "digest": "9dd10acdac4e2beded1e64ddab06d0680cd05bc92e6a9eb32108d34771bf8551",
+      "durationMilliseconds": 0.225625,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "compression": {
+      "allocatedBytes": 0,
+      "attempted": true,
+      "flag": true,
+      "format": "decmpfs-inline-zlib-type3",
+      "logicalBytes": 21504,
+      "readbackMatches": true,
+      "verified": true
+    },
+    "copy": {
+      "bytesRead": 20,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 20,
+      "digest": "f779381f2889047aec25c606cb2382efb79f07372da88ccf448ad7554519dea7",
+      "durationMilliseconds": 0.170708,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "empty": {
+      "bytesRead": 0,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 0,
+      "digest": "c65274b8d0e46a456e64a99eb9d978c64d53de1fea3590828643a360eedc7f74",
+      "durationMilliseconds": 0.173,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "empty-fork": {
+      "bytesRead": 0,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 0,
+      "digest": "c65274b8d0e46a456e64a99eb9d978c64d53de1fea3590828643a360eedc7f74",
+      "durationMilliseconds": 0.165541,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "folder": {
+      "reason": "not regular file",
+      "status": "rejected"
+    },
+    "framed-a": {
+      "bytesRead": 3,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 1,
+      "digest": "4e82711ad444272f063ec9a38e0b9971eeaa7ec673ab0282469472de01842f99",
+      "durationMilliseconds": 0.186959,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 2,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "framed-b": {
+      "bytesRead": 3,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 2,
+      "digest": "3059435bbf82345817c014383922b774145975de34b3e3c19e683b14a61abad9",
+      "durationMilliseconds": 0.205917,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 1,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "hardlink": {
+      "bytesRead": 20,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 20,
+      "digest": "f779381f2889047aec25c606cb2382efb79f07372da88ccf448ad7554519dea7",
+      "durationMilliseconds": 0.249375,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "metadata": {
+      "acl": {
+        "aclEntries": [
+          " 0: group:everyone allow read"
+        ],
+        "mode": 420,
+        "xattrs": {}
+      },
+      "copy": {
+        "aclEntries": [],
+        "mode": 420,
+        "xattrs": {}
+      },
+      "mode": {
+        "aclEntries": [],
+        "mode": 384,
+        "xattrs": {}
+      },
+      "plain": {
+        "aclEntries": [],
+        "mode": 420,
+        "xattrs": {}
+      },
+      "tags": {
+        "aclEntries": [],
+        "mode": 420,
+        "xattrs": {
+          "com.apple.metadata:_kMDItemUserTags": "c4003f0a5499216ff83355975f8f2a13a6ccddde848202a3b452b192104c1ad9"
+        }
+      },
+      "xattr": {
+        "aclEntries": [],
+        "mode": 420,
+        "xattrs": {
+          "org.dirlume.spike": "12df7bdeb2517e14eba0d4c57d049695282d1a7aa93c41f18f97447f358fe367"
+        }
+      }
+    },
+    "mode": {
+      "bytesRead": 20,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 20,
+      "digest": "f779381f2889047aec25c606cb2382efb79f07372da88ccf448ad7554519dea7",
+      "durationMilliseconds": 0.16225,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "mutation-cancel-mutated-cancel": {
+      "bytesRead": 65536,
+      "digest": "",
+      "maxBufferBytes": 65536,
+      "status": "cancelled"
+    },
+    "mutation-data-mutated-data": {
+      "bytesRead": 4194304,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 4194304,
+      "digest": "",
+      "durationMilliseconds": 1.88475,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": false,
+      "status": "rejected"
+    },
+    "mutation-grow-mutated-grow": {
+      "bytesRead": 4194305,
+      "declaredDataBytes": 4194304,
+      "reason": "data grew beyond declared size",
+      "status": "rejected"
+    },
+    "mutation-resource-mutated-resource": {
+      "bytesRead": 4194304,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 4194304,
+      "digest": "",
+      "durationMilliseconds": 1.938167,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": false,
+      "status": "rejected"
+    },
+    "plain": {
+      "bytesRead": 20,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 20,
+      "digest": "f779381f2889047aec25c606cb2382efb79f07372da88ccf448ad7554519dea7",
+      "durationMilliseconds": 0.235875,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "resource-a": {
+      "bytesRead": 150020,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 20,
+      "digest": "1d5177b55568f1459416d47abd16501a8de918016ef34a468b6c5fe6fa851cd1",
+      "durationMilliseconds": 0.294625,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 150000,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "resource-b": {
+      "bytesRead": 150020,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 20,
+      "digest": "9ac2866bbd055292170893bf05a3e7f32464f8372f8761af4c884936834104e4",
+      "durationMilliseconds": 0.295125,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 150000,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "sample-a": {
+      "bytesRead": 4194304,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 4194304,
+      "digest": "3ba27f9b1ad50810b1f51eda38ea9140591cdfee9d1836857ac1c7db73b21ba6",
+      "durationMilliseconds": 1.989833,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "sample-b": {
+      "bytesRead": 4194304,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 4194304,
+      "digest": "843d58c424975ead9d39a3d62fa3d9e8b17f8b826e6adc4a55374e01dbb7b85f",
+      "durationMilliseconds": 1.932375,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "sparse": {
+      "bytesRead": 4194304,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 4194304,
+      "digest": "a7503c2bfd7ad2c494aef298b0a7ae11701e616d2f37173b9ef922aee66d7c04",
+      "durationMilliseconds": 1.983334,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "symlink": {
+      "reason": "not regular file",
+      "status": "rejected"
+    },
+    "tags": {
+      "bytesRead": 20,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 20,
+      "digest": "f779381f2889047aec25c606cb2382efb79f07372da88ccf448ad7554519dea7",
+      "durationMilliseconds": 0.168417,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "uncompressed": {
+      "bytesRead": 21504,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 21504,
+      "digest": "9dd10acdac4e2beded1e64ddab06d0680cd05bc92e6a9eb32108d34771bf8551",
+      "durationMilliseconds": 0.175208,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "xattr": {
+      "bytesRead": 20,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 20,
+      "digest": "f779381f2889047aec25c606cb2382efb79f07372da88ccf448ad7554519dea7",
+      "durationMilliseconds": 0.161,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    },
+    "zeros": {
+      "bytesRead": 4194304,
+      "compressedFlag": false,
+      "contentDefinition": "dirlume-forks-v1",
+      "dataBytes": 4194304,
+      "digest": "a7503c2bfd7ad2c494aef298b0a7ae11701e616d2f37173b9ef922aee66d7c04",
+      "durationMilliseconds": 1.979375,
+      "maxBufferBytes": 65536,
+      "resourceBytes": 0,
+      "schemaVersion": 1,
+      "stable": true,
+      "status": "complete"
+    }
+  },
+  "passed": 42,
+  "schemaVersion": 1,
+  "sourceSHA256": {
+    "HashProbe.swift": "0dfc60ba26c2f2ec2c6513e29461b3e851695b0d1007d5b223b90f2a430db1cf",
+    "run.py": "daca7fb27d97a22ec62bf97cb22bd2a5f4baf97d5416cf3592349bd7779d3e0f"
+  },
+  "unverified": [
+    "real online-only provider fixture",
+    "different file owner",
+    "resource forks over UInt32 offsets",
+    "other compression storage types",
+    "filesystem/provider matrix"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bounded classification spike rule pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pack_version",
+    "rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "pack_version": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "array",
+      "maxItems": 512,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version",
+          "family",
+          "selector",
+          "context_markers",
+          "structure_any",
+          "category",
+          "regeneration",
+          "reference_ids",
+          "scope",
+          "always_review",
+          "fixture_layout_version",
+          "max_manifest_bytes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]+$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "family": {
+            "type": "string"
+          },
+          "selector": {
+            "$ref": "#/$defs/localPath"
+          },
+          "context_markers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/localPath"
+            }
+          },
+          "structure_any": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/localPath"
+            }
+          },
+          "category": {
+            "enum": [
+              "rebuildable_output",
+              "reacquirable_dependency",
+              "disposable_cache_candidate",
+              "temporary_artifact"
+            ]
+          },
+          "regeneration": {
+            "enum": [
+              "source_and_tool",
+              "network_and_lock",
+              "application_rebuild"
+            ]
+          },
+          "reference_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scope": {
+            "enum": [
+              "project",
+              "bound_global",
+              "bound_application"
+            ]
+          },
+          "always_review": {
+            "type": "boolean"
+          },
+          "fixture_layout_version": {
+            "const": "synthetic-v1"
+          },
+          "max_manifest_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65536
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    }
+  }
+}

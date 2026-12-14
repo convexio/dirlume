@@ -1,0 +1,474 @@
+{
+  "collectedAt": "2026-10-27T07:24:37.976679+00:00",
+  "environment": {
+    "OS": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434",
+    "architecture": "arm64",
+    "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "privilege": "non-root",
+    "restic": "restic 0.19.1 compiled with go1.26.5 on darwin/arm64",
+    "resticSHA256": "8317d5f53869f1b98fe72cc4928ac436551ad19c2ffd9920c26e34fa50ea6a3a"
+  },
+  "filesystems": [
+    {
+      "attachExit": 0,
+      "detachExit": 0,
+      "imageCreateExit": 0,
+      "imageCreationAttempts": [
+        {
+          "exit": 0,
+          "stderr": "",
+          "stdout": "",
+          "type": "SPARSE/default-layout"
+        }
+      ],
+      "observations": {
+        "appleDoubleSidecars": [],
+        "capabilities": {
+          "caseSensitiveNames": true,
+          "extendedSecurity": true,
+          "hardLinks": true,
+          "persistentIDs": true,
+          "sparseFiles": true,
+          "symbolicLinks": true
+        },
+        "case": {
+          "first": {
+            "bytesWritten": 3,
+            "created": true,
+            "errno": 0,
+            "inode": 20,
+            "nameUTF8": "436173652e747874"
+          },
+          "second": {
+            "bytesWritten": 3,
+            "created": true,
+            "errno": 0,
+            "inode": 21,
+            "nameUTF8": "636173652e747874"
+          }
+        },
+        "clone": {
+          "errno": 0,
+          "result": 0
+        },
+        "customXattr": {
+          "errno": 0,
+          "readLength": 14,
+          "setResult": 0
+        },
+        "entriesUTF8Hex": [
+          "436173652e747874",
+          "636173652e747874",
+          "636c6f6e652e62696e",
+          "666f726b2e62696e",
+          "686172646c696e6b2e62696e",
+          "7370617273652e62696e",
+          "73796d6c696e6b2e62696e",
+          "c3a92e747874"
+        ],
+        "euidIsRoot": false,
+        "filesystem": "apfs",
+        "forkMetadata": {
+          "dataLength": 3,
+          "fileAllocatedSize": 4096,
+          "fileSize": 3,
+          "isSparse": false,
+          "links": 2,
+          "mode": 33152,
+          "reportedBlockAllocation": 12288,
+          "resourceIDAvailable": true,
+          "statErrno": 0,
+          "statResult": 0,
+          "totalFileAllocatedSize": 12288,
+          "totalFileSize": 8195
+        },
+        "foundationPosixNamesAgree": true,
+        "hardLink": {
+          "errno": 0,
+          "result": 0
+        },
+        "posixEntriesUTF8Hex": [
+          "436173652e747874",
+          "636173652e747874",
+          "636c6f6e652e62696e",
+          "666f726b2e62696e",
+          "686172646c696e6b2e62696e",
+          "7370617273652e62696e",
+          "73796d6c696e6b2e62696e",
+          "c3a92e747874"
+        ],
+        "resourceFork": {
+          "errno": 0,
+          "readLength": 8192,
+          "setResult": 0
+        },
+        "sparseCreation": {
+          "firstWrite": 1,
+          "lastWrite": 1,
+          "truncateResult": 0
+        },
+        "sparseMetadata": {
+          "dataLength": 16777216,
+          "fileAllocatedSize": 32768,
+          "fileSize": 16777216,
+          "isSparse": true,
+          "links": 1,
+          "mode": 33152,
+          "reportedBlockAllocation": 32768,
+          "resourceIDAvailable": true,
+          "statErrno": 0,
+          "statResult": 0,
+          "totalFileAllocatedSize": 32768,
+          "totalFileSize": 16777216
+        },
+        "symlink": {
+          "errno": 0,
+          "result": 0
+        },
+        "unicode": {
+          "first": {
+            "bytesWritten": 3,
+            "created": true,
+            "errno": 0,
+            "inode": 22,
+            "nameUTF8": "c3a92e747874"
+          },
+          "second": {
+            "bytesWritten": -1,
+            "created": false,
+            "errno": 17,
+            "inode": 22,
+            "nameUTF8": "65cc812e747874"
+          },
+          "swiftStringsCompareEqual": true,
+          "utf8BytesDiffer": true
+        }
+      },
+      "personality": "Case-sensitive APFS"
+    },
+    {
+      "attachExit": 0,
+      "detachExit": 0,
+      "imageCreateExit": 0,
+      "imageCreationAttempts": [
+        {
+          "exit": 0,
+          "stderr": "",
+          "stdout": "",
+          "type": "SPARSE/default-layout"
+        }
+      ],
+      "observations": {
+        "appleDoubleSidecars": [],
+        "capabilities": {
+          "caseSensitiveNames": false,
+          "extendedSecurity": true,
+          "hardLinks": true,
+          "persistentIDs": true,
+          "sparseFiles": false,
+          "symbolicLinks": true
+        },
+        "case": {
+          "first": {
+            "bytesWritten": 3,
+            "created": true,
+            "errno": 0,
+            "inode": 21,
+            "nameUTF8": "436173652e747874"
+          },
+          "second": {
+            "bytesWritten": -1,
+            "created": false,
+            "errno": 17,
+            "inode": 21,
+            "nameUTF8": "636173652e747874"
+          }
+        },
+        "clone": {
+          "errno": 45,
+          "result": -1
+        },
+        "customXattr": {
+          "errno": 0,
+          "readLength": 14,
+          "setResult": 0
+        },
+        "entriesUTF8Hex": [
+          "436173652e747874",
+          "65cc812e747874",
+          "666f726b2e62696e",
+          "686172646c696e6b2e62696e",
+          "7370617273652e62696e",
+          "73796d6c696e6b2e62696e"
+        ],
+        "euidIsRoot": false,
+        "filesystem": "hfs",
+        "forkMetadata": {
+          "dataLength": 3,
+          "fileAllocatedSize": 4096,
+          "fileSize": 3,
+          "isSparse": null,
+          "links": 2,
+          "mode": 33152,
+          "reportedBlockAllocation": 12288,
+          "resourceIDAvailable": true,
+          "statErrno": 0,
+          "statResult": 0,
+          "totalFileAllocatedSize": 12288,
+          "totalFileSize": 8195
+        },
+        "foundationPosixNamesAgree": true,
+        "hardLink": {
+          "errno": 0,
+          "result": 0
+        },
+        "posixEntriesUTF8Hex": [
+          "436173652e747874",
+          "65cc812e747874",
+          "666f726b2e62696e",
+          "686172646c696e6b2e62696e",
+          "7370617273652e62696e",
+          "73796d6c696e6b2e62696e"
+        ],
+        "resourceFork": {
+          "errno": 0,
+          "readLength": 8192,
+          "setResult": 0
+        },
+        "sparseCreation": {
+          "firstWrite": 1,
+          "lastWrite": 1,
+          "truncateResult": 0
+        },
+        "sparseMetadata": {
+          "dataLength": 16777216,
+          "fileAllocatedSize": 16777216,
+          "fileSize": 16777216,
+          "isSparse": null,
+          "links": 1,
+          "mode": 33152,
+          "reportedBlockAllocation": 16777216,
+          "resourceIDAvailable": true,
+          "statErrno": 0,
+          "statResult": 0,
+          "totalFileAllocatedSize": 16777216,
+          "totalFileSize": 16777216
+        },
+        "symlink": {
+          "errno": 0,
+          "result": 0
+        },
+        "unicode": {
+          "first": {
+            "bytesWritten": 3,
+            "created": true,
+            "errno": 0,
+            "inode": 22,
+            "nameUTF8": "c3a92e747874"
+          },
+          "second": {
+            "bytesWritten": -1,
+            "created": false,
+            "errno": 17,
+            "inode": 22,
+            "nameUTF8": "65cc812e747874"
+          },
+          "swiftStringsCompareEqual": true,
+          "utf8BytesDiffer": true
+        }
+      },
+      "personality": "Journaled HFS+"
+    },
+    {
+      "imageCreateDiagnostic": "",
+      "imageCreateExit": 1,
+      "imageCreationAttempts": [
+        {
+          "exit": 1,
+          "stderr": "",
+          "stdout": "",
+          "type": "SPARSE/default-layout"
+        },
+        {
+          "exit": 1,
+          "stderr": "",
+          "stdout": "",
+          "type": "UDIF/MBRSPUD"
+        }
+      ],
+      "personality": "ExFAT"
+    }
+  ],
+  "ownedImagesDetached": true,
+  "resticBoundary": {
+    "cacheDirectoryWithinFixture": true,
+    "cases": [
+      {
+        "allListedPathsWithinSource": true,
+        "case": "ordinary",
+        "hostPresent": true,
+        "mountedPresent": true,
+        "regularFileCount": 2,
+        "snapshotID": "bef623e17cd4204f044346130814df1d4fe456ba82214d54f1d32506ce893537"
+      },
+      {
+        "allListedPathsWithinSource": true,
+        "case": "one-filesystem",
+        "hostPresent": true,
+        "mountedPresent": false,
+        "regularFileCount": 1,
+        "snapshotID": "14e198996eb580c5930ceee9e965362a976c2ae7fb686f10f143ea436404c5fa"
+      },
+      {
+        "allListedPathsWithinSource": true,
+        "case": "explicit-second-source",
+        "hostPresent": true,
+        "mountedPresent": true,
+        "regularFileCount": 2,
+        "snapshotID": "6026dbe56f51aec08366daaf7838ed2da5e4ea0c099d7f96d77841f212975652"
+      }
+    ],
+    "commands": [
+      {
+        "arguments": [
+          "init",
+          "--json"
+        ],
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "backup",
+          "--json",
+          "--force",
+          "--host",
+          "dirlume-mount-fixture",
+          "--tag",
+          "ordinary",
+          "--exclude",
+          "<WORK>/source/mounted/.fseventsd",
+          "--exclude",
+          "<WORK>/source/mounted/.Spotlight-V100",
+          "--exclude",
+          "<WORK>/source/mounted/.Trashes",
+          "--exclude",
+          "<WORK>/source/mounted/.DocumentRevisions-V100",
+          "<WORK>/source"
+        ],
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "ls",
+          "--json",
+          "--recursive",
+          "bef623e17cd4204f044346130814df1d4fe456ba82214d54f1d32506ce893537"
+        ],
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "backup",
+          "--json",
+          "--force",
+          "--host",
+          "dirlume-mount-fixture",
+          "--tag",
+          "one-filesystem",
+          "--exclude",
+          "<WORK>/source/mounted/.fseventsd",
+          "--exclude",
+          "<WORK>/source/mounted/.Spotlight-V100",
+          "--exclude",
+          "<WORK>/source/mounted/.Trashes",
+          "--exclude",
+          "<WORK>/source/mounted/.DocumentRevisions-V100",
+          "--one-file-system",
+          "<WORK>/source"
+        ],
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "ls",
+          "--json",
+          "--recursive",
+          "14e198996eb580c5930ceee9e965362a976c2ae7fb686f10f143ea436404c5fa"
+        ],
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "backup",
+          "--json",
+          "--force",
+          "--host",
+          "dirlume-mount-fixture",
+          "--tag",
+          "explicit-second-source",
+          "--exclude",
+          "<WORK>/source/mounted/.fseventsd",
+          "--exclude",
+          "<WORK>/source/mounted/.Spotlight-V100",
+          "--exclude",
+          "<WORK>/source/mounted/.Trashes",
+          "--exclude",
+          "<WORK>/source/mounted/.DocumentRevisions-V100",
+          "--one-file-system",
+          "<WORK>/source",
+          "<WORK>/source/mounted"
+        ],
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "ls",
+          "--json",
+          "--recursive",
+          "6026dbe56f51aec08366daaf7838ed2da5e4ea0c099d7f96d77841f212975652"
+        ],
+        "exit": 0,
+        "stderr": ""
+      }
+    ],
+    "differentDevices": true,
+    "environment": "allowlisted locale/PATH; existing HOME preserved unchanged when present; explicit owned cache-dir; no inherited RESTIC settings",
+    "explicitCacheDirectory": true,
+    "globalArguments": [
+      "--cache-dir",
+      "<WORK>/restic-cache",
+      "--insecure-no-password",
+      "--repo",
+      "<WORK>/repository"
+    ],
+    "homeOverridden": false,
+    "homePresentAtLaunch": true,
+    "imageBackingStoreOnSourceDevice": true,
+    "mountedFilesystem": "Case-sensitive APFS",
+    "systemVolumeMetadataExplicitlyExcluded": [
+      ".fseventsd",
+      ".Spotlight-V100",
+      ".Trashes",
+      ".DocumentRevisions-V100"
+    ]
+  },
+  "schemaVersion": 1,
+  "sourcesSHA256": {
+    "Metadata.swift": "4c22106750678a4f22047044ed31acbcbc8373359a7b8021b5a82aff376f2dbb",
+    "run.py": "36b9633c73cfe4b28817e84a1a888840407aa8a741c1c4a4b6f45b24f994228c"
+  },
+  "unverified": [
+    "cloud providers",
+    "Developer ID/FDA lifecycle",
+    "power loss",
+    "remote backends",
+    "other restic versions",
+    "all filesystem feature combinations"
+  ]
+}

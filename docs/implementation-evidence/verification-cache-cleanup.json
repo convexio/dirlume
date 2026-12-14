@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-10-27T19:31:00.704373+00:00",
+  "baseCommit": "1624ff9dee39f8b76182d0a4faf7aaa422878cd5",
+  "environment": {
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "homebrew": "7.0.11"
+  },
+  "rulePack": "1.1.0",
+  "rules": 38,
+  "scope": "Shared exact cache-role discovery, Homebrew download classification and dry-run/external command handoff, analysis candidate filtering/batched persistence, owned UI fixtures. No host cleanup or native collector/index changes.",
+  "checks": {
+    "swiftTests": {
+      "command": "swift test --scratch-path .build/check",
+      "passed": 89,
+      "durationSeconds": 6.986,
+      "logSHA256": "f1e15fb5fc884a54ed2f8e70cd29c686edfb3d09af706995c5b9382db060aaff"
+    },
+    "cliChecks": {
+      "command": "python3 scripts/check-cli-inspection.py",
+      "checks": 35,
+      "hostCacheMutations": 0,
+      "status": "passed",
+      "logSHA256": "2dcd6f8aebb279b1f39d57fc6bd60e0927bd0bcb98710fb7cdea803343a876fb"
+    },
+    "swiftFormatStrict": true,
+    "gitDiffCheck": true,
+    "pythonCompile": true,
+    "application": {
+      "command": "./scripts/build-app.sh",
+      "adHocSigned": true,
+      "deepStrictSignatureVerified": true,
+      "propertyListValid": true,
+      "notarized": false,
+      "logSHA256": "5ff80b3fbb5e8516e260a53ec7804df1aa7f26d257aa9340a74dc76e65769d35",
+      "buildManifestSHA256": "c31191c835f553d666cd2a421ff9e8052533cca75de4168fee1e019b9e90b479"
+    }
+  },
+  "selectedHostProbe": {
+    "collectedAt": "2026-10-27T19:24:03.121371+00:00",
+    "binarySHA256": "c0c7b81f63bd4cecc4056d8b7f0dcb2f581342df47f4663bba1edbaa3c026f18",
+    "cases": 14,
+    "inspections": 23,
+    "recognizedAutomaticRoles": [
+      "app.chrome.cache",
+      "cargo.registry",
+      "go.build",
+      "homebrew.downloads",
+      "npm.download",
+      "pip.download",
+      "pnpm.store"
+    ],
+    "recognizedBoundRoles": [
+      "app.chrome.cache",
+      "cargo.registry",
+      "go.build",
+      "homebrew.downloads",
+      "npm.download",
+      "pip.download",
+      "pnpm.store"
+    ],
+    "inspectionErrors": 0,
+    "cleanupExecuted": false
+  },
+  "indexedClassification": {
+    "scanEntries": 1525992,
+    "scanDirectories": 156259,
+    "beforePrefilter": {
+      "exit": 0,
+      "wallSeconds": 58.73100170795806,
+      "binarySHA256": "38707d3be887265dec64c112202f825f9a6f34c9c0e5b3d2f4cdbc68bfe1ee10",
+      "ruleCounts": {
+        "cargo.registry": 1,
+        "npm.download": 1,
+        "pnpm.store": 1,
+        "go.build": 1,
+        "homebrew.downloads": 1,
+        "pip.download": 1,
+        "js.dependencies": 418,
+        "rust.target": 10,
+        "app.chrome.cache": 1,
+        "python.bytecode": 157
+      },
+      "hostCleanupExecuted": false,
+      "counts": {
+        "locations": 592,
+        "matches": 592,
+        "staleLocations": 63
+      }
+    },
+    "final": {
+      "exit": 0,
+      "wallSeconds": 53.37405058299191,
+      "binarySHA256": "c0c7b81f63bd4cecc4056d8b7f0dcb2f581342df47f4663bba1edbaa3c026f18",
+      "ruleCounts": {
+        "cargo.registry": 1,
+        "npm.download": 1,
+        "pnpm.store": 1,
+        "go.build": 1,
+        "homebrew.downloads": 1,
+        "pip.download": 1,
+        "js.dependencies": 418,
+        "rust.target": 10,
+        "app.chrome.cache": 1,
+        "python.bytecode": 157
+      },
+      "hostCleanupExecuted": false,
+      "counts": {
+        "locations": 592,
+        "matches": 592,
+        "staleLocations": 70
+      }
+    },
+    "samePositivePathRuleSets": true,
+    "timingScope": "Live warm indexed passes including freshness checks, structural inspection and analysis persistence. Changed stale counts and persisted analyses differ; not a controlled benchmark, metadata scan or full-app timing.",
+    "privateOutputSHA256": "48084973b3154bd23db1b32d949d826a68b1de01e9df98592d10c2d83a52c4d4"
+  },
+  "homebrewDryRun": {
+    "complete": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "truncated": false,
+    "cancelled": false,
+    "cliExit": 0,
+    "wallSeconds": 4.248198084067553,
+    "existingDownloadFilesBefore": 195,
+    "existingDownloadFilesMissingAfter": 0,
+    "existingDownloadFileSizesChangedAfter": 0,
+    "homebrewReportedEstimate": [
+      "==> This operation would free approximately 191.8MB of disk space."
+    ],
+    "warningLines": 269,
+    "arguments": [
+      "cleanup",
+      "--dry-run"
+    ],
+    "selectedRoot": "Conventional user Homebrew cache; raw path local only",
+    "controls": [
+      "Explicit local executable",
+      "Selected cache root",
+      "No automatic update",
+      "No analytics",
+      "No dependency autoremoval",
+      "Local formula definitions; warnings retained",
+      "Same controlled environment in copied command"
+    ],
+    "actualCleanupExecuted": false,
+    "estimateIsHomebrewPolicyOutput": true,
+    "estimateIsMeasuredReclaimability": false,
+    "privateOutputSHA256": "0527873e8ec3f80e42136b0fcea507176adaba984a9efb4732332b50756747cd",
+    "installedSourceHashes": {
+      "bin/brew": "c9a27029eb72dab04f4595041f7670bb03b4cb467297abba817883afb23e0bf3",
+      "Library/Homebrew/cmd/cleanup.rb": "fefb00a491c4bbf4cac34a55a286c89ec288c6007568ac5ae3252a98069113f7",
+      "Library/Homebrew/cleanup.rb": "3c9bd1470720d44899a0a7921e39dfd09d7d336b5e618c3488250f948f6125a3",
+      "Library/Homebrew/download_strategy.rb": "ca115f1da9dbaddec968c851b5d5e33d35363a5914ec805fe932e78ac992f1d9"
+    }
+  },
+  "renders": [
+    {
+      "file": ".build/cache-cleanup/homebrew-review-final.png",
+      "flags": [
+        "--homebrew-review-preview",
+        "--minimum-preview"
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "points": [
+        1000,
+        680
+      ],
+      "SHA256": "87565b52c59fc218b6ae1ec6024a075a2a9b8ba8ef39b2208d6ca419f851c820",
+      "visuallyInspected": true
+    },
+    {
+      "file": ".build/cache-cleanup/homebrew-suggestions-final.png",
+      "flags": [
+        "--homebrew-preview",
+        "--minimum-preview"
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "points": [
+        1000,
+        680
+      ],
+      "SHA256": "c870804ab606a5d0d1b35debfec5327d37ca1c3e424d0058665847b8a8dd5399",
+      "visuallyInspected": true
+    },
+    {
+      "file": ".build/cache-cleanup/homebrew-review-dark-final.png",
+      "flags": [
+        "--homebrew-review-preview",
+        "--minimum-preview",
+        "--dark-preview"
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "points": [
+        1000,
+        680
+      ],
+      "SHA256": "fbe873605f44b13e273bf1ae7282e747ac8a5a38c2bac154d708c1e33a112e51",
+      "visuallyInspected": true
+    }
+  ],
+  "renderSafety": "Disposable fake executable with synthetic text; never invokes installed Homebrew. Owned-view content capture only, no global automation.",
+  "sourceHashes": {
+    "App/compatibility.json": "71176988ac42c1513dc3a1f3d566975d0715c62a0a59dd38e2d339e9270ff833",
+    "README.md": "12f2093d40bdf559e6da21e4051a2195b67bb6b58c9399873e0d31d9de19a0ba",
+    "Sources/Classification/CacheLocations.swift": "20d64853e4663148635b98653e18b2a258bf31412b22412a899757d27a37e219",
+    "Sources/Classification/Classifier.swift": "623a3fa8c54f46bac3303cf8f3d00d806446c272a2f7abffa9e4cc42b9fb8470",
+    "Sources/Classification/Resources/rules.json": "54076f5005e67d8729bffbd3b5a12bdaec73035befbb7b260bce4d7370aed7cf",
+    "Sources/DirlumeApp/AppModel.swift": "da6423a41eff16232f117c7d0187d9f88eb94ace81542e845d6a42cef6fc6750",
+    "Sources/DirlumeApp/DirlumeApp.swift": "09311814386128a60057179d8c30f2acbe290ec3a3d8a5b1694ef9d5b2e5d7e1",
+    "Sources/DirlumeApp/ExplorerView.swift": "4549b7e3536ee41c7527c25a729fd019e83a59e171924cb8fa4902ebef1e615c",
+    "Sources/DirlumeApp/HomebrewReview.swift": "ecb8df4d8d23e5abe769f694f277517e203ae0dd524d63a3785c7c7884fd78c5",
+    "Sources/DirlumeApp/ReviewAndActivity.swift": "fe9af9e3a01e51d1c41d650c5496199078e43eb7597378336ab8f9e6fe66cbda",
+    "Sources/DirlumeApp/Workflows.swift": "3321a035a508e4b450ca5873641904bfb45d776b38ec6902037c470120655b2b",
+    "Sources/DirlumeCLI/CLI.swift": "97f64fdce2a154e2a8b163f290353211983875e36f5191eb9a07be9254cfaabe",
+    "Sources/DirlumeCLI/Inspection.swift": "3fa8389e93e5afddd6cb7ad35a95d05885fbdd65aa0b0814dbf72aff158d7368",
+    "Sources/DirlumeCore/Models.swift": "0e79b9046d3a0a12258e297bba0544124a4c6f4e1513b7e5562161b792bd4b1e",
+    "Sources/Recommendations/HomebrewCleanup.swift": "06488774c85f9645bc7431c7dab9e9e8bfa1e5672f7c9755c9258d5d948e9305",
+    "Sources/Recommendations/Recommendations.swift": "5c32a583184b431604906e2e541d9f312b6511c4bda68dfa629c6e9669d4a092",
+    "Tests/DirlumeTests/CacheCleanupTests.swift": "9a5b5ef1fb5342c2395dcf71a2d2c07e07ef4c52e206c7f843c2c591c1bf03e5",
+    "docs/classification-rules.md": "a7c5aa39320a687bee1bf6a85f8ddd41015865db8603145d8f12e4f6086db84a",
+    "docs/decisions/0015-cache-discovery-and-tool-cleanup.md": "3978a41d7e790a2fe7e208e12ac0ed2dde585d07f4a3c91e5bacd6917f7e57df",
+    "docs/decisions/README.md": "c5b3803f3c35063e2584d47d6c31d6336fc38d480acaa088dd7bbcca4b80bb34",
+    "docs/implementation-evidence/README.md": "6225a4b5fa93d863b30a30cfdea4c8525f43e9ec42ee6bd0831e831ba99393dd",
+    "docs/implementation-status.md": "38e6278e1fe4095043bd4e487c5908fb91bb18dd970fdba4a9a0edd1b8e3d81b",
+    "docs/verification.md": "f9e462048a06efd89000246c11113a9f1376f4cae30491c7d9f9a06a083f1fc2",
+    "scripts/check-cli-inspection.py": "c620d80d0ed1205fbd63a586064a319a94118896c6c5e16795cccbd4e3dcd9f9",
+    "scripts/probe-host-classification.py": "03d47d5c4a91e1dda3d513164bf546511d2549c6647df69e0a18a85666792173"
+  },
+  "artifactHashes": {
+    ".build/app/out/Products/Release/dirlume-cli": "c0c7b81f63bd4cecc4056d8b7f0dcb2f581342df47f4663bba1edbaa3c026f18",
+    ".build/Dirlume.app/Contents/MacOS/Dirlume": "0aa8e5b0b7e2cdc20a92376066886c9f80aec153ffcf113738d95e47a5b656e3",
+    ".build/cache-cleanup/cli-before-prefilter": "38707d3be887265dec64c112202f825f9a6f34c9c0e5b3d2f4cdbc68bfe1ee10"
+  },
+  "primaryReferences": [
+    "https://docs.brew.sh/Manpage",
+    "https://doc.rust-lang.org/cargo/guide/cargo-home.html",
+    "https://docs.npmjs.com/cli/v11/using-npm/config/",
+    "https://pip.pypa.io/en/stable/topics/caching/",
+    "https://pkg.go.dev/cmd/go",
+    "https://pnpm.io/settings",
+    "https://docs.astral.sh/uv/concepts/cache/"
+  ],
+  "limitations": [
+    "Selected role probes are not a host-wide recognition rate",
+    "No configuration-file/custom-profile discovery",
+    "Homebrew key names are not payload integrity or regeneration evidence",
+    "Homebrew preview can include installed versions/logs/links outside the cache; warnings remain and estimate is not guaranteed reclaimable storage",
+    "Actual cleanup is external without Dirlume Trash recovery",
+    "uv remains declaration-only pending supported tool-mediated cleanup",
+    "Full indexed analysis still takes about 53 seconds and needs profiling",
+    "Native sheet focus, keyboard/VoiceOver and human comprehension remain manual checks"
+  ],
+  "localOnlyArtifacts": ".build/cache-cleanup and reused dedicated .build/host-inspection/final index; no raw host paths, names, payloads or tool warnings committed"
+}

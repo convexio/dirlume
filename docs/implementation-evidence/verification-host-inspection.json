@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-10-27T18:59:21.860857+00:00",
+  "baseCommit": "a479ed34ecc0a991519c12e9d285411ad9ab3db4",
+  "environment": {
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+  },
+  "scope": "Authorized read-only metadata scans of selected live cache/temp scopes and bounded inspections of named locations. No full-Home scan, full indexed classification, cleanup, settings changes, producer commands, duplicate hashing or backup inspection.",
+  "changes": [
+    "Targeted live inspect JSON lines without an index",
+    "Bundled rule inventory and explicit exact-role CLI cache bindings",
+    "Indexed matched-location stream and stale-directory refusal",
+    "Direct exact-structure checks and bounded partial wide-directory evidence",
+    "Separate CLI location conventions and validated regular-file cache-tag declarations"
+  ],
+  "scanObservation": {
+    "rootScope": "Conventional user cache roots, system/user temporary roots, and existing npm, Cargo-registry and pnpm stores outside those roots; overlapping roots normalized",
+    "wallSeconds": 19.089460083050653,
+    "entries": 1525992,
+    "errors": 1,
+    "state": "completed",
+    "statistics": {
+      "allocatedBytes": 259072286720,
+      "cloudItems": 0,
+      "dataBytes": 255379887853,
+      "directories": 156259,
+      "files": 1362515,
+      "filesystemBoundaries": 0,
+      "logicalBytes": 255379887861,
+      "otherItems": 7218,
+      "totalsFinalized": true,
+      "uniqueFiles": 1347768,
+      "unmeasuredFiles": 0
+    },
+    "scanBinaryHashRecorded": false,
+    "buildBoundary": "Measured before the final RulePack CodingKeys naming-only refactor. Collector/index sources unchanged from baseCommit. Final targeted inspection replay below is bound to the final binary hash.",
+    "allocatedBytesAreReclaimable": false,
+    "privateScanSHA256": "6b596063250d4918242db314ca1440504ea493708b814666e21f949ee574fb8d",
+    "privateScanLogSHA256": "d506c22a51b62510a1691784e529441d2b56e9213915d9e9895f7b1d62e35555"
+  },
+  "probeSummary": {
+    "collectedAt": "2026-10-27T18:57:57.761102+00:00",
+    "binarySHA256": "76ec798c0c7dc2da5e429c2f18934cd8b9b556a207f887e9526dba874d33efa1",
+    "cases": 14,
+    "inspections": 22,
+    "recognizedBoundRoles": [
+      "app.chrome.cache",
+      "cargo.registry",
+      "go.build",
+      "npm.download",
+      "pip.download",
+      "pnpm.store"
+    ],
+    "inspectionErrors": 0,
+    "cleanupExecuted": false
+  },
+  "baselineSelectedObservations": [
+    {
+      "label": "go.build",
+      "bound": false,
+      "ruleIDs": []
+    },
+    {
+      "label": "go.build",
+      "bound": true,
+      "ruleIDs": [
+        "go.build"
+      ]
+    },
+    {
+      "label": "pip.download",
+      "bound": false,
+      "ruleIDs": []
+    },
+    {
+      "label": "pip.download",
+      "bound": true,
+      "ruleIDs": [
+        "pip.download"
+      ]
+    },
+    {
+      "label": "app.chrome.cache",
+      "bound": false,
+      "ruleIDs": []
+    },
+    {
+      "label": "app.chrome.cache",
+      "bound": true,
+      "ruleIDs": []
+    },
+    {
+      "label": "npm.download",
+      "bound": false,
+      "ruleIDs": []
+    },
+    {
+      "label": "npm.download",
+      "bound": true,
+      "ruleIDs": [
+        "npm.download"
+      ]
+    },
+    {
+      "label": "cargo.registry",
+      "bound": false,
+      "ruleIDs": []
+    },
+    {
+      "label": "cargo.registry",
+      "bound": true,
+      "ruleIDs": []
+    },
+    {
+      "label": "uv",
+      "bound": false,
+      "ruleIDs": []
+    },
+    {
+      "label": "Homebrew",
+      "bound": false,
+      "ruleIDs": []
+    },
+    {
+      "label": "xdg-root",
+      "bound": false,
+      "ruleIDs": []
+    },
+    {
+      "label": "system-temp",
+      "bound": false,
+      "ruleIDs": []
+    },
+    {
+      "label": "user-temp",
+      "bound": false,
+      "ruleIDs": []
+    }
+  ],
+  "finalSelectedObservations": [
+    {
+      "label": "go.build",
+      "bound": false,
+      "status": "location-only",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "go.build",
+      "bound": true,
+      "status": "recognized",
+      "ruleIDs": [
+        "go.build"
+      ],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "pip.download",
+      "bound": false,
+      "status": "location-only",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "pip.download",
+      "bound": true,
+      "status": "recognized",
+      "ruleIDs": [
+        "pip.download"
+      ],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "app.chrome.cache",
+      "bound": false,
+      "status": "location-only",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "app.chrome.cache",
+      "bound": true,
+      "status": "recognized",
+      "ruleIDs": [
+        "app.chrome.cache"
+      ],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "npm.download",
+      "bound": false,
+      "status": "unrecognized",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": null,
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "npm.download",
+      "bound": true,
+      "status": "recognized",
+      "ruleIDs": [
+        "npm.download"
+      ],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": null,
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "cargo.registry",
+      "bound": false,
+      "status": "unrecognized",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": null,
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "cargo.registry",
+      "bound": true,
+      "status": "recognized",
+      "ruleIDs": [
+        "cargo.registry"
+      ],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": null,
+      "inspectionLimitReported": true
+    },
+    {
+      "label": "pnpm.store",
+      "bound": false,
+      "status": "unrecognized",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": null,
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "pnpm.store",
+      "bound": true,
+      "status": "recognized",
+      "ruleIDs": [
+        "pnpm.store"
+      ],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": null,
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "uv",
+      "bound": false,
+      "status": "declared-cache",
+      "ruleIDs": [],
+      "cacheTag": "valid-declaration",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "Homebrew",
+      "bound": false,
+      "status": "location-only",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "xdg-root",
+      "bound": false,
+      "status": "location-only",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "macos-caches",
+      "bound": false,
+      "status": "location-only",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "system-temp",
+      "bound": false,
+      "status": "location-only",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "temporary-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "user-temp",
+      "bound": false,
+      "status": "location-only",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "temporary-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "chrome-profile-control",
+      "bound": false,
+      "status": "location-only",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "chrome-profile-control",
+      "bound": true,
+      "status": "location-only",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": "user-cache-location",
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "cargo-home-control",
+      "bound": false,
+      "status": "unrecognized",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": null,
+      "inspectionLimitReported": false
+    },
+    {
+      "label": "cargo-home-control",
+      "bound": true,
+      "status": "unrecognized",
+      "ruleIDs": [],
+      "cacheTag": "missing-or-unverified",
+      "locationRole": null,
+      "inspectionLimitReported": false
+    }
+  ],
+  "indexedScopeSizes": [
+    {
+      "label": "go.build",
+      "uniqueFiles": 99093,
+      "allocatedBytes": 15765090304,
+      "unknownDescendants": 0
+    },
+    {
+      "label": "pip.download",
+      "uniqueFiles": 14,
+      "allocatedBytes": 1974272,
+      "unknownDescendants": 0
+    },
+    {
+      "label": "app.chrome.cache",
+      "uniqueFiles": 6217,
+      "allocatedBytes": 352772096,
+      "unknownDescendants": 0
+    },
+    {
+      "label": "npm.download",
+      "uniqueFiles": 13818,
+      "allocatedBytes": 3211362304,
+      "unknownDescendants": 0
+    },
+    {
+      "label": "cargo.registry",
+      "uniqueFiles": 1744,
+      "allocatedBytes": 265719808,
+      "unknownDescendants": 0
+    },
+    {
+      "label": "pnpm.store",
+      "uniqueFiles": 432046,
+      "allocatedBytes": 7275302912,
+      "unknownDescendants": 0
+    },
+    {
+      "label": "uv",
+      "uniqueFiles": 114012,
+      "allocatedBytes": 6776254464,
+      "unknownDescendants": 0
+    },
+    {
+      "label": "Homebrew",
+      "uniqueFiles": 195,
+      "allocatedBytes": 2059649024,
+      "unknownDescendants": 0
+    },
+    {
+      "label": "xdg-root",
+      "uniqueFiles": 448438,
+      "allocatedBytes": 164393390080,
+      "unknownDescendants": 0
+    },
+    {
+      "label": "macos-caches",
+      "uniqueFiles": 290034,
+      "allocatedBytes": 46380486656,
+      "unknownDescendants": 0
+    },
+    {
+      "label": "system-temp",
+      "uniqueFiles": 116664,
+      "allocatedBytes": 28776914944,
+      "unknownDescendants": 0
+    },
+    {
+      "label": "user-temp",
+      "uniqueFiles": 45024,
+      "allocatedBytes": 8769110016,
+      "unknownDescendants": 1
+    }
+  ],
+  "checks": {
+    "swiftTests": {
+      "command": "swift test --scratch-path .build/check",
+      "passed": 85,
+      "durationSeconds": 4.314,
+      "logSHA256": "40327a438cfd47b2313585546fbe9c8ef074d6671bf8735c1d038e2a076dec52",
+      "initialRun": "One existing native Trash/restore fixture refused a changed file token while hashing. No guard was relaxed; two subsequent full suites passed.",
+      "initialLogSHA256": "a831ff481d9ee10fd40161c9fe1edbd190d7359192e2b81f6f745163165ac7ec",
+      "repeatLogSHA256": "b64e905c29ab7a3c95569ec6d00efc06510ac1bafbdfbf9386f5406013c04d68"
+    },
+    "cliIntegration": {
+      "command": "python3 scripts/check-cli-inspection.py",
+      "checks": 27,
+      "hostCacheMutations": 0,
+      "status": "passed",
+      "logSHA256": "d3ec9f65065e9cad9e62c2c34237bcda82c99bc4f342c80524ba93b7b8b801ae"
+    },
+    "swiftFormatStrict": true,
+    "gitDiffCheck": true,
+    "packaging": {
+      "command": "./scripts/build-app.sh",
+      "adHoc": true,
+      "deepStrictSignatureVerified": true,
+      "plistValid": true,
+      "notarized": false,
+      "logSHA256": "0f322c696793916e6023da897f4cfa0a2cd70216a8a7440f1e9b33feb117e191",
+      "buildManifestSHA256": "22a97ff8ad904dbfc2b10fedaaee4c57fc5c8bc291e58646433b1f4abb452b95"
+    }
+  },
+  "sourceHashes": {
+    "Sources/Classification/Classifier.swift": "624c4cc3c1220a35860795798069acaef76cfec8633deaa7e41e7b07ba4fab85",
+    "Sources/DirlumeCLI/CLI.swift": "e4f1987b746f008b3ba1d82f4d3a6bf5c2e41fd1a2ae452518f08ef9f0d99f50",
+    "Sources/DirlumeCLI/Inspection.swift": "d0ab43877576e833a74a6382b2edb235b87465cc317d6b8db683f5646e9e89be",
+    "Tests/DirlumeTests/ClassificationInspectionTests.swift": "f8eba7afa78b3780a43aaea6d4c76e221a868a98aaa502b39cf7b19dd9945be1",
+    "scripts/check-cli-inspection.py": "b1503ca765ef2ed2e3a1021a5b869f4ece732db309b4592224ce44e25510c736",
+    "scripts/probe-host-classification.py": "ee290cac012773d415708aa0bc18c906e9c22d15aca839d98f8587417b38cd86",
+    "README.md": "0dee362d2c181686fe0e2428826ff51b748d937d236c256e4c760dbc7b382e4c",
+    "docs/implementation-status.md": "35cebdac5d61943eb0f4d08c57c3e82d59606f9f60da559856b3c6422ae5dcdf",
+    "docs/verification.md": "af3f4c3c36645808ce17e8d4860d27b2e6b7057d664a4e154a2f309ca13e75c5",
+    "docs/implementation-evidence/README.md": "f66b0a0fcd947fc6c83b583ab1dfd35e89cec2474f236932d7e2d32d45d4491b"
+  },
+  "artifactHashes": {
+    ".build/app/out/Products/Release/dirlume-cli": "76ec798c0c7dc2da5e429c2f18934cd8b9b556a207f887e9526dba874d33efa1",
+    ".build/Dirlume.app/Contents/MacOS/Dirlume": "d03c8ec51396423fc5d8dd4feefc53e575dd2b9208465b54e6850f8e577b6ee8"
+  },
+  "primaryReference": "https://bford.info/cachedir/",
+  "limitations": [
+    "Selected exact-role matches are not a host-wide recall or precision metric",
+    "Cache declarations and location hints do not establish owner, contents or recoverability",
+    "Explicit cache-role binding remains necessary; validated automatic discovery is not implemented",
+    "uv has declaration evidence only; Homebrew has location evidence only",
+    "One unknown descendant remains in the live user-temp scan",
+    "Allocated measures count observed unique objects, not reclaimable storage",
+    "No ncdu comparison or full-application/classification performance claim"
+  ],
+  "localOnlyArtifacts": {
+    "directory": ".build/host-inspection",
+    "rawHostPathsCommitted": false,
+    "rawHostPayloadsCommitted": false
+  }
+}

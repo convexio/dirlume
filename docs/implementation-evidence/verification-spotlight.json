@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-10-27T16:58:49.548407+00:00",
+  "baseCommit": "9a100daaaa456a240cd684aa50ef2d466cb209d1",
+  "environment": {
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "hardware": "Mac16,5",
+    "cpu": "Apple M4 Max",
+    "memoryBytes": 137438953472,
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "go": "go version go1.27.1 darwin/arm64",
+    "sdk": "27.0"
+  },
+  "tests": {
+    "passed": 72,
+    "durationSeconds": 6.581,
+    "log": ".build/spotlight-review/verify.log",
+    "logSHA256": "ff86a94998be8550637d1e002b7d53e8882f99298774bb28ae03808da879fbc6",
+    "importsActualApplicationModule": true,
+    "spotlightTests": 8,
+    "contextAndCountThreshold": true,
+    "backupPolicyIndependence": true,
+    "broadHiddenNoindexProviderPackageSuppression": true,
+    "incompleteScanSuppression": true,
+    "datedManualChoicesAndReset": true,
+    "sameBootFolderVolumeBinding": true,
+    "replacementAndOldGenerationRefusal": true,
+    "privatePersistenceAndUnreadableHistoryPreservation": true,
+    "markdownJSONRedactionAndBackwardCompatibility": true
+  },
+  "policyConformance": {
+    "cases": 788,
+    "passed": 786,
+    "budgetOrOracleInconclusive": 2,
+    "oracleSHA256": "d0cc5edbc6b2823befb6c2b30275f11d488d154e09d5dae563acac313b855a5e",
+    "helperSHA256": "55ee37cf3b7ed02aa4f5b7062bc24aa8f7de0cddeeec538df9f7493c5333eeb4",
+    "go": "go version go1.27.1 darwin/arm64",
+    "os": "macOS-27.0.1-arm64-arm-64bit"
+  },
+  "sanitizers": {
+    "addressAndUndefined": {
+      "passed": true,
+      "malformedBulkBuffers": 20000,
+      "checkpointProcessExitRecovery": true
+    },
+    "thread": "Not rerun for this feature; native sources unchanged; historical lifecycle run retained separately"
+  },
+  "packaging": {
+    "signature": "ad hoc",
+    "strictDeepVerification": true,
+    "propertyListValid": true,
+    "notarized": false,
+    "buildLog": ".build/spotlight-review/build-release.log",
+    "buildLogSHA256": "e8f6e206bb9ad8b3f03e0d39739a703269967d8ae51bd7aad34b734fb8242ae5",
+    "buildManifestSHA256": "0510313b07a29f6ac40fcbcc771f2f7b34a6f9616e8315f2d93acad581f3965b"
+  },
+  "artifacts": {
+    ".build/app/out/Products/Release/dirlume-cli": {
+      "sha256": "0d58bde0ff377cccb79918ba1f57f117454981a1c1a3ff53f94dbd5dc75e9a80",
+      "bytes": 2618808
+    },
+    ".build/Dirlume.app/Contents/MacOS/Dirlume": {
+      "sha256": "d81b3a39152d5fe4245a5bd4741f31710d79a37f2bf93534e6dced49f436b1d2",
+      "bytes": 5773504
+    },
+    ".build/Dirlume.app/Contents/Helpers/dirlume-policy": {
+      "sha256": "4b575e7e868efdc124a7c6bf25ac0c605db13dfc2edca940113ae666a165f041",
+      "bytes": 3813424
+    }
+  },
+  "ownedViewRenders": {
+    ".build/spotlight-review/findings.png": "4769f7744d2df504e909a0205af6dda20fbfc4fbeff9f8c0b91576a3541cbb8a",
+    ".build/spotlight-review/inspector.png": "ded90086db971cbcf4363dd5e293e90ea4aa2d8d66c4c24ef203277890cb1891",
+    ".build/spotlight-review/review.png": "0218b6096b443e6ef7cbe629eb4f8992b32ee18df8415f26ddb0ffa18e2f0a1a"
+  },
+  "renderScope": "Shared owned SwiftUI views via NSHostingView bitmap; visually inspected. No desktop capture or System Settings automation. Not keyboard/VoiceOver/human task evidence.",
+  "platformProbe": {
+    "file": "docs/implementation-evidence/spotlight-platform.json",
+    "sha256": "385d4e67aa47c618b48aa5c8dd1411e389eb4d9a3a552f6187714d9e3ac13b5e",
+    "indexedControlEstablished": false,
+    "policyResult": "unknown for every folder",
+    "settingsNavigation": "Installed extension identity observed; opening destination/fallback not manually validated",
+    "mutatedPrivacyOrVolumeIndexing": false
+  },
+  "scanRegression": {
+    "file": "docs/implementation-evidence/scan-spotlight-20000.json",
+    "sha256": "45436df713a5c8d043db034637f55f3ba12f2927e83968ba666457c6bdd09e6f",
+    "fixture": {
+      "files": 20000,
+      "directories": 201,
+      "bytesPerFile": 1024,
+      "expectedUniqueDataBytes": 20480000,
+      "shape": "uniform",
+      "cache": "warm; freshly created files; no cache purge",
+      "specialCases": "No hard links, resource forks, cloud placeholders or mount boundaries"
+    },
+    "medianSeconds": {
+      "dirlume-auto": 0.01836079196073115,
+      "dirlume-t1": 0.03283916600048542,
+      "dirlume-t12": 0.018375833984464407,
+      "ncdu-t1": 0.037675583036616445,
+      "ncdu-t12": 0.020367291988804936
+    },
+    "scannerSourcesUnchangedFromBase": true,
+    "scope": "CLI scan wall time including process startup, fork-aware native measures/change tokens/placeholder flags, hard-link reconciliation, directory aggregation, browse indexes, checksummed durable snapshot publication and SQLite session persistence. Package/provider URL details are refreshed on inspection; non-APFS uses the conservative observer. ncdu scans into memory. No graphical UI or content analysis. This is not a home-directory or cold-cache acceptance benchmark."
+  },
+  "remainingAcceptance": [
+    "Manual System Settings link/fallback, add/remove-owned-folder and confirmation walkthrough",
+    "Keyboard/VoiceOver and human interpretation",
+    "Verified per-folder privacy policy unsupported; no absence-based inference",
+    "Existing signed/FDA/provider/power-loss/full-app release gates remain open"
+  ],
+  "sourceSHA256": {
+    ".github/workflows/verify.yml": "af08d3dbcdc2d58f09fa2c129994308258b5bee62c780fa444c0590b82d16599",
+    ".swift-format": "bd76f80cb47e96d65b46896d54816d26996fdda48304dffcc53dcb2d3c82671b",
+    "App/Info.plist": "2e8b8d5f9831551d50442d6f71523b5a1e03a2392011797e70089361edd78fa8",
+    "App/compatibility.json": "0cd840bda19902fdbba8ef747c13fc6379618aa083f9be3e5f5a5cf6bd75bd39",
+    "Package.swift": "129baa2749aaa14939be6a2b520f0568c833fe8fc905ee7975d4df9bfd8e4a29",
+    "README.md": "70d5b3ffcba15f23535eef182bac6af95a89957274eb6d1770da24187ccd723f",
+    "Sources/ActionPlanning/Executor.swift": "65f88ebd11c6501ded368ef08d8ff4b9a828bc1ec1d45a8dcacacd427aae9fc1",
+    "Sources/ActionPlanning/Journal.swift": "b7a272c0972848293386899086847313f63bac14731631c9e3acafff2b846185",
+    "Sources/ActionPlanning/Plans.swift": "a4e0aeb0a9589d57e64e0232e4a22f21fcb58f6866fab930b4b2cc4a2934d337",
+    "Sources/BackupAudit/Coverage.swift": "92b76cbc1930ed3423cf2eec7950c987bb877616135f18539558419ff9dd5f98",
+    "Sources/BackupAudit/ResticDefinition.swift": "dff767c1eb139785ba0662b09296c7cd73a8da50f37a0e3a0e76c9a3b6de6f4e",
+    "Sources/BackupAudit/ResticPolicy.swift": "69c781c799c25c50ba7350d5bf4be7243585a2e2deb0c25cd224b4338a05872b",
+    "Sources/BackupAudit/Snapshots.swift": "1e32b0f96ab5b6fb91878b17e65d29269e5a6d59dc53ccb727a547a24463e756",
+    "Sources/BackupAudit/TimeMachine.swift": "fd87b0c15db1dd27211bf8f3b461f3cfa64bed5ac56450a1693230ffb214a36a",
+    "Sources/CSQLite/shim.h": "b052d8e561e942f97b503033ecd2eaa2b35213bdbf374983efe9e68eabdfc024",
+    "Sources/Classification/Classifier.swift": "f74eba4c41a2197d4e348a027fddb23eff7b05da31978daeba95da83dc1b74a1",
+    "Sources/Classification/Resources/rules.json": "a65203eecd303afd7a08e813db20f8098d0ae06350876c38510a9e20c15ac823",
+    "Sources/DirlumeApp/AppModel.swift": "6ebe03947eb60b446e7685755b76f99202132dc1a6083a90c3d55a2e792d77bb",
+    "Sources/DirlumeApp/ApplicationDelegate.swift": "c5a1ef81c70ef65e27858d6fab1631df3ebd26ae99954a629fa17a3c4904990b",
+    "Sources/DirlumeApp/DirlumeApp.swift": "5b4459b9fc32fa12ee807e1643250cc7c54b9422a47cf67122abfc191aa000c2",
+    "Sources/DirlumeApp/ExplorerView.swift": "680996250391792a0575a1a3ff0127d125ea7c8301ff5e2377ce698bfa657253",
+    "Sources/DirlumeApp/ProtectionAssessment.swift": "bbbda7f8c316670919dd12e0aaa5b8f6acdfed0ec530380f525f4656a1ea0da3",
+    "Sources/DirlumeApp/ReviewAndActivity.swift": "b66ab6ee3787af122c5ced9ed92a0a427ed9354339dc70fdaafa38dc97cc3173",
+    "Sources/DirlumeApp/ScanStatusView.swift": "b79c0487dda0e372a9ab02d4351d379cdbddca73b77233ee4164d765858d592b",
+    "Sources/DirlumeApp/SpotlightReview.swift": "93a86790ebb5b7c0d4affb5a8cd2e5ac9896b641bb1a99efc4aa282bd1f29732",
+    "Sources/DirlumeApp/StorageView.swift": "2e01b923363800dc32f253dbfba3fb133df1b2715337514f86b830b80b46cf5e",
+    "Sources/DirlumeApp/Treemap.swift": "cf166411c6614c6d886bc1f721bf974ac2101155abdcf3ba8a92779738ff2ad7",
+    "Sources/DirlumeApp/Workflows.swift": "449fbdb2e9ece59e3ccd19dd22fefe6627dcda33d9e4a2745b65ad91c6ed5780",
+    "Sources/DirlumeCLI/Benchmark.swift": "d61dbdeba783b1bdba62e02a530dca476d06abef1577a474c20ac4fd00408629",
+    "Sources/DirlumeCLI/CLI.swift": "f6d4ac3eccdd488031b6219106883c5d1b09001567983463bad8c723f54feecd",
+    "Sources/DirlumeCore/BoundedRead.swift": "1f0eeead5fcd7ba14a5e11b5f17e31af24ba7b5e9117818c8b9af89d8d704d03",
+    "Sources/DirlumeCore/Metadata.swift": "74e5056c5e8c745b89093b7e71f29a1524010154a29da333d9900267c2914f2c",
+    "Sources/DirlumeCore/Models.swift": "63db80987c11338723e6d2ed0ae0f9cb0e74f0b2f8606433d3db3e236c70423c",
+    "Sources/DirlumeCore/PathPresentation.swift": "8c1d69d64765074aadfd61e75eb3c675b7e8c23d891ad8ea9eb8dc7368a4c4b2",
+    "Sources/DirlumeCore/ProcessRunner.swift": "40b04b6df5e506928f47d21031cefb1e22b61b1506615f2dcb86fe2f50b1e258",
+    "Sources/DuplicateAnalysis/ContentHasher.swift": "3910c242c2d190db8dff65f6bbacc3a2ba89160333b48556937a603950c9141d",
+    "Sources/FilesystemIndex/IndexStorage.swift": "ae844b70ecdcfaf3529b590d76d2f491d90690c7682c4b24482b3d08257d79da",
+    "Sources/FilesystemIndex/IndexStore.swift": "c2dbdf926bf475cc1be2e99f0c5c6058d9adfd77b0e1d7f31cb1687e63a7237d",
+    "Sources/FilesystemIndex/NativeScan.swift": "5e050b681b95629b1e905b1321eac698cd1a66aa2d6c0aad1e251f5e1b33ebd2",
+    "Sources/FilesystemIndex/Scanner.swift": "57758326325c793fc6b9dc824f614f508ebd728b969a7b61e26fd662d6552d7d",
+    "Sources/NativeIndex/attributes.c": "7893180e38ca0bf54f6852a787216609fa0a12b83793e8290d6c601d899355f9",
+    "Sources/NativeIndex/include/dirlume_native.h": "120b13ad73540e3d8e1ec1ad273d0996d63fc18275b0ba84a8e3f840987c4657",
+    "Sources/NativeIndex/internal.h": "a83f53057d4e6d72b93b2dadd77ddcdf086921e302d45d3935d4850026f805f5",
+    "Sources/NativeIndex/interrupt.c": "ba0ea1255481a2c3b498cc7eb86b323edf0154ad2c1f83614afaaa061158baf4",
+    "Sources/NativeIndex/scan.c": "6a845d374edfa780d51ce8dbd33088c537fad740793e4a4824dfc81af294131d",
+    "Sources/NativeIndex/snapshot.c": "951b058f204f813fbe65d010f04157bfa17698d969056c21ad08c8d39dd11520",
+    "Sources/NativeIndex/sqlite.c": "5643ae929f06171f031980b9e67c851c0f756c2df0685b82618bb37f5d214ef9",
+    "Sources/Recommendations/Recommendations.swift": "7f3ee56fe255b1e58aadfad551a09b48988a8ef34b11547afdd27ae5b1292158",
+    "Sources/Recommendations/Spotlight.swift": "bed46b638610006998b35f80e8e80e61cc7062693da6a8908bcec77c192d7399",
+    "Sources/Reporting/Reports.swift": "89bd3891f2372ac57d0e840b5c52dc6f41b56dcbda95291768035c0c20017dc1",
+    "Tests/DirlumeTests/AcceptanceTests.swift": "a9ecf9064b3cd57d36717f43a736d0429e33ae449f1d72a78ff76ab2b3267e6e",
+    "Tests/DirlumeTests/NativeIndexTests.swift": "13d4ccf449231c70c268fb4f4c56cadc351f180a29d439e69b8b39ff1a514a77",
+    "Tests/DirlumeTests/ScanTests.swift": "1e6eedd7923c435b90f3d4c270c85d90206ada858e45a878fba0bfc70ffe2417",
+    "Tests/DirlumeTests/SpotlightTests.swift": "ae729e417f80a0c0cb7883fd1341da56f7ca9eccac8cb2aea2894118e331f6ed",
+    "Tests/DirlumeTests/StorageTests.swift": "6dd2577f6ee2c217e48dc86779e24dacd904858720e22cdef333a09971653119",
+    "Tests/DirlumeTests/WorkflowTests.swift": "e29d07ee96366f7c4214d4c44dd860c81a1cbdd807c5cc116200b56f182a54c8",
+    "Tests/NativeIndexSafety/checkpoint-crash.c": "5cd110095c6cfacc412868faebf747dca45e5c1642adff7eaf82687fabdb9612",
+    "Tests/NativeIndexSafety/safety.c": "54b5537cb513acba8288a1e26a8e39421753c5c02e1308fa3a97bc20daf8493b",
+    "scripts/benchmark-scan.py": "71d8e60c3dde79b23ba628a57fcff3caa3ca708b6069a4189c2044ac07a84ac0",
+    "scripts/build-app.sh": "b858e5176031f4b79b5cabac83ff9d9a2f80eae38915459edaed2e715273f0ee",
+    "scripts/build-policy.sh": "76304e704cbc5c4700b1734ebd641b4285b3fe91542b541e85fc6c277a639e3c",
+    "scripts/check-native-safety.sh": "4160616af3d568251f06c4f5c67a2fb8484fa15a6ad31c1b1ba69d6a6b643df1",
+    "scripts/check-policy.py": "45224bfba58b3296007b59800eacf89a9a319ce6ecbd0f29cb1deec0a9b317ba",
+    "scripts/notarize.sh": "93ef5510dd7c35c9f3add16b55f8e123d5c7c2f8fef60b15d1a785847b24a85f",
+    "scripts/probe-spotlight.py": "4bd9ff68b0b6e4e08501c0a7b86da86327e711b162b1dcfca60030d92e9b3849",
+    "scripts/verify.sh": "07b09256ceabe7b0fb2a2e6fca5caa631cbae65da3461c25f1e44bd35213ac4e",
+    "tools/restic-policy/NOTICE.md": "a7f1ea034506f0c2412dd5c628470ceb22d5be4e92bb8122824a37939e6d3f9e",
+    "tools/restic-policy/filter/filter.go": "4c4120df0f0ed1cc48c27530be4724a65c75fc7653882deb5f38596471c24fb8",
+    "tools/restic-policy/filtererrors/errors.go": "37c1771f923eb271bba34e9f5aa0f0fbaece5bc0d5c8514368e835fd59bff6ff",
+    "tools/restic-policy/go.mod": "7c05b31726eb9d72e5f0d5c0dc493259a9467b1cd6d41be73e8f81bd11a90cb1",
+    "tools/restic-policy/main.go": "dde86b3a511a788db2488d0677db413e0e9f6043642e20eeff238a6f9d6b1fc1"
+  }
+}

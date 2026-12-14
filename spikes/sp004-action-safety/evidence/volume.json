@@ -1,0 +1,23 @@
+{
+  "attachExit": 0,
+  "collectedAt": "2026-10-27T07:06:01.041407+00:00",
+  "crossVolumeDestinationAbsent": true,
+  "crossVolumeRenameErrno": 18,
+  "crossVolumeSourcePreserved": true,
+  "detachExit": 0,
+  "imageCreationExit": 0,
+  "observation": {
+    "actionRejected": true,
+    "existsAtReusedPath": true,
+    "identityChanged": true,
+    "impostorPreserved": true,
+    "volumeUUIDChanged": true
+  },
+  "ownedImageDetached": true,
+  "schemaVersion": 1,
+  "scope": "new disposable 256 MiB APFS image; no real volumes detached",
+  "sourcesSHA256": {
+    "Probe.swift": "ca272f558affabad11ad5e1886452f5719da33f91e0f56040b7907926c7fc1d3",
+    "volume.py": "9914c2e936b710574d9a44d48d291b7ad2e99c530442d16ecde52d38051b4aec"
+  }
+}

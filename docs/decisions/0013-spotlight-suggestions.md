@@ -1,0 +1,28 @@
+# 0013: Spotlight exclusion suggestions
+
+Status: accepted within the tested local boundary, 2026-10-27. Adds R-SEARCH-001–005.
+
+## Context and evidence
+
+Large generated trees can be worth reviewing for search exclusion independently of their cleanup or backup treatment. File counts provide a useful ordering signal; byte size does not measure indexing work, and this release does not observe churn, indexing CPU or savings.
+
+[Apple's Search Privacy guide](https://support.apple.com/en-gb/guide/mac-help/mchl1bb43b84/26/mac/26) describes adding/removing folders or disks in System Settings → Spotlight → Search Privacy, and warns about app-update notifications for broad exclusions. [Apple's indexing guidance](https://support.apple.com/en-us/102321) describes asynchronous reindexing. [Core Spotlight](https://developer.apple.com/documentation/CoreSpotlight) manages searchable app content; it does not establish a general folder privacy policy reader/writer for this workflow. The installed `mdutil(1)` manual offers volume status/control, which cannot prove per-folder privacy policy.
+
+The macOS 27.0.1 read-only probe records an enabled volume and four newly created disposable search scopes. All returned zero results, including the ordinary control. This is **inconclusive visibility evidence**, not proof of hidden/`.noindex` behavior or a privacy exclusion. Retained observations are in [spotlight-platform.json](../implementation-evidence/spotlight-platform.json); reproduce with `scripts/probe-spotlight.py`. No indexing reset/import, privacy mutation or personal-folder scan is performed.
+
+## Chosen behavior
+
+- Recommendations use the separate `spotlightExclusionReview` kind. Medium-or-higher contextual evidence must identify rebuildable output, reacquirable dependency, disposable cache candidate or temporary artifact. Require a local APFS/HFS+ directory with an established token/volume, no cloud/package/error/unknown descendants and at least 1,000 measured unique files. The app excludes provisional/interrupted scans. File counts are labeled as last-scan observations and sort descending.
+- Suppress home/volume/system/broad content roots, hidden path components and `.noindex` suffixes, known package ancestors and provider locations. These naming/location filters reduce noise conservatively; they never set an exclusion status. Basenames alone do not generate suggestions.
+- The inspector and Recommendations workspace offer a review sheet. Refresh selected-folder identity and context before showing it; provide Settings navigation, copy path, Finder reveal, Apple instructions, search consequences and remove-from-list reversal steps. The installed macOS 27 Spotlight extension matches the best-effort settings link. If opening that link fails, open System Settings normally. Actual navigation requires a manual walkthrough; extension presence alone does not prove the destination opens.
+- Never edit private preferences, add `.metadata_never_index`, rename folders to `.noindex`, change backup policy, execute cleanup, or disable/rebuild volume indexing. Manual Settings handoff is the supported action boundary.
+- `unknown` is the default exclusion status. Explicit user acknowledgement can record `userConfirmed`; it is dated and always says current policy is independently unverified. `verified` is reserved for a future validated policy reader and is never emitted. Search-query absence is never used as policy evidence.
+- Keep-searchable and dismiss are user choices, not assertions about current policy. All three manual choices suppress that suggestion by default; Include reviewed and Reset saved review provide reconsideration. Receipts match exact raw path, same object and volume in the same boot session. Ordinary directory timestamp churn preserves this weak receipt. Replacement, relocation, volume or boot mismatch makes it unknown again; the user must review again after reboot. This conservative expiry avoids treating cached inode identity as permanent authorization. The UI matches the scanned identity; opening/recording refreshes the selected folder, and rescanning refreshes descendants/counts.
+- Save bounded schema-1 history separately in private `spotlight-reviews.json` (10,000 records, 8 MiB, atomic replacement, mode 0600). Unreadable history leaves the explorer available and preserves the file; saving fails until it is repaired. There is no automatic policy adoption or live monitoring after confirmation.
+- Reports add optional evidence with status, decision and date, independently of backup evidence. Old reports/caches without the optional fields decode. New recommendation caches use a versioned namespace. Reports strip internal physical identity references; existing path and raw-byte redaction still applies. Spotlight analysis adds no scan-time syscalls or content hashing.
+
+## Validation and limits
+
+`SpotlightTests.swift` covers contextual/count thresholds, low/state evidence rejection, conservative scope filters, independence from backup exclusion, stable IDs, file-count ordering, user choices/reset/reopen, receipt identity/boot invalidation, stale-generation completion, folder replacement, incomplete scans, private persistence, malformed history preservation and both Markdown/JSON redaction/backward compatibility. It imports the actual application module. Owned NSHostingView renders cover list, inspector and review; they neither control System Settings nor capture the desktop.
+
+No automated change to Search Privacy is claimed. System Settings navigation and keyboard/VoiceOver/human task completion remain manual acceptance work. Naming filters, local test results and a volume's enabled indexing status cannot replace a validated per-folder policy interface.

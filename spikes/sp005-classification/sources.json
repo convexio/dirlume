@@ -1,0 +1,161 @@
+{
+  "consulted": "2026-10-27",
+  "references": [
+    {
+      "id": "npm",
+      "url": "https://docs.npmjs.com/cli/v9/commands/npm-cache/",
+      "documentation_boundary": "npm 9 documentation; layout advisory only",
+      "claim": "Cache targets _cacache within configured cache, never the npm home."
+    },
+    {
+      "id": "pnpm",
+      "url": "https://pnpm.io/faq",
+      "documentation_boundary": "Current documentation inspected 2026-10-27",
+      "claim": "Store location is configurable and can differ per filesystem."
+    },
+    {
+      "id": "yarn",
+      "url": "https://yarnpkg.com/configuration/yarnrc",
+      "documentation_boundary": "Yarn 4-era current configuration docs",
+      "claim": "Keep cacheFolder/globalFolder/enableGlobalCache bindings explicit."
+    },
+    {
+      "id": "yarn-offline",
+      "url": "https://yarnpkg.com/features/caching",
+      "documentation_boundary": "Current documentation inspected 2026-10-27",
+      "claim": "Project cache can be committed zero-install/offline input; review required."
+    },
+    {
+      "id": "next",
+      "url": "https://nextjs.org/docs/pages/guides/ci-build-caching",
+      "documentation_boundary": "Documentation updated 2026-02-27",
+      "claim": "Build cache is .next/cache, not the complete .next tree."
+    },
+    {
+      "id": "turbo",
+      "url": "https://turborepo.dev/docs/crafting-your-repository/caching",
+      "documentation_boundary": "Current documentation inspected 2026-10-27",
+      "claim": "Turborepo has a configured local artifact cache."
+    },
+    {
+      "id": "vite",
+      "url": "https://vite.dev/guide/dep-pre-bundling",
+      "documentation_boundary": "Current documentation inspected 2026-10-27",
+      "claim": "Default prebundling cache is node_modules/.vite; cacheDir is configurable."
+    },
+    {
+      "id": "cargo",
+      "url": "https://doc.rust-lang.org/beta/cargo/guide/cargo-home.html",
+      "documentation_boundary": "Cargo beta book inspected 2026-10-27",
+      "claim": "Cargo cache layout is unstable; home also holds credentials and installed binaries."
+    },
+    {
+      "id": "cargo-config",
+      "url": "https://doc.rust-lang.org/cargo/reference/config.html",
+      "documentation_boundary": "Current Cargo book inspected 2026-10-27",
+      "claim": "Build target/cache locations and offline retention policy need context."
+    },
+    {
+      "id": "python-venv",
+      "url": "https://docs.python.org/3/library/venv.html",
+      "documentation_boundary": "Python 3.15.2 documentation",
+      "claim": "pyvenv.cfg and environment structure identify venv; editable/state exceptions remain."
+    },
+    {
+      "id": "python-bytecode",
+      "url": "https://docs.python.org/3/tutorial/modules.html#compiled-python-files",
+      "documentation_boundary": "Python 3.15.2 documentation",
+      "claim": "__pycache__ stores compiled modules, but directory naming alone proves nothing."
+    },
+    {
+      "id": "pytest",
+      "url": "https://docs.pytest.org/en/stable/how-to/cache.html",
+      "documentation_boundary": "Current pytest docs inspected 2026-10-27",
+      "claim": "Cross-run cache is separate from source tests."
+    },
+    {
+      "id": "mypy",
+      "url": "https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-cache-dir",
+      "documentation_boundary": "mypy 2.4.0 documentation",
+      "claim": "Cache directory is configurable and options can change."
+    },
+    {
+      "id": "ruff",
+      "url": "https://docs.astral.sh/ruff/settings/#cache-dir",
+      "documentation_boundary": "Current Ruff docs inspected 2026-10-27",
+      "claim": "cache-dir defaults to .ruff_cache and can be explicitly changed."
+    },
+    {
+      "id": "pip",
+      "url": "https://pip.pypa.io/en/stable/topics/caching/",
+      "documentation_boundary": "pip 26.2.2 documentation",
+      "claim": "Internal cache layout is unstable; macOS honors XDG_CACHE_HOME from 26.2."
+    },
+    {
+      "id": "poetry",
+      "url": "https://python-poetry.org/docs/configuration/#cache-dir",
+      "documentation_boundary": "Poetry 2.5 documentation",
+      "claim": "Cache location is configuration, not a universal basename."
+    },
+    {
+      "id": "swift",
+      "url": "https://docs.swift.org/package-manager/PackageDescription/PackageDescription.html",
+      "documentation_boundary": "Current SwiftPM docs inspected 2026-10-27",
+      "claim": "Package.swift is a source manifest; never execute it to classify artifacts."
+    },
+    {
+      "id": "xcode",
+      "url": "https://developer.apple.com/documentation/xcode/build-settings-reference",
+      "documentation_boundary": "Current Apple docs inspected 2026-10-27",
+      "claim": "Build paths can vary; DerivedData ownership must be resolved explicitly."
+    },
+    {
+      "id": "go",
+      "url": "https://pkg.go.dev/cmd/go#hdr-Build_and_test_caching",
+      "documentation_boundary": "Go 1.27.3 command documentation",
+      "claim": "Separate build/module caches and bind configured locations."
+    },
+    {
+      "id": "gradle",
+      "url": "https://docs.gradle.org/current/userguide/directory_layout.html",
+      "documentation_boundary": "Gradle 9.8.2 documentation",
+      "claim": "Project and user caches coexist with configuration and other retained data."
+    },
+    {
+      "id": "maven",
+      "url": "https://maven.apache.org/guides/mini/guide-configuring-maven.html",
+      "documentation_boundary": "Current Maven docs inspected 2026-10-27",
+      "claim": "Local repository defaults under .m2 but is configurable and may hold local artifacts."
+    },
+    {
+      "id": "dotnet",
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-clean",
+      "documentation_boundary": ".NET 6+ documentation, includes .NET 10",
+      "claim": "obj/bin are generated outputs only in established project/build context."
+    },
+    {
+      "id": "chromium",
+      "url": "https://chromium.googlesource.com/chromium/src.git/+/HEAD/docs/user_data_dir.md",
+      "documentation_boundary": "Current Chromium docs inspected 2026-10-27",
+      "claim": "macOS cache mapping is derived from profile path; custom locations can colocate cache and state."
+    },
+    {
+      "id": "jetbrains",
+      "url": "https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html",
+      "documentation_boundary": "IntelliJ IDEA 2026.2 documentation",
+      "claim": "System/cache root can be configured and must not imply whole-root deletion."
+    },
+    {
+      "id": "jetbrains-history",
+      "url": "https://www.jetbrains.com/help/idea/invalidate-caches.html",
+      "documentation_boundary": "Current IntelliJ docs inspected 2026-10-27",
+      "claim": "Local History and JCEF cookies have separate optional invalidation consequences."
+    },
+    {
+      "id": "cargo-build",
+      "url": "https://doc.rust-lang.org/cargo/reference/build-cache.html",
+      "documentation_boundary": "Current Cargo book inspected 2026-10-27",
+      "claim": "Build directory layout and target/tmp need Cargo context; alternate target directories are configurable."
+    }
+  ]
+}

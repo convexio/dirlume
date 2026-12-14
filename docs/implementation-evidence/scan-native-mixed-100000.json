@@ -1,0 +1,516 @@
+{
+  "fixture": {
+    "files": 100000,
+    "directories": 211,
+    "bytesPerFile": "variable sparse lengths 0\u2026131071",
+    "expectedUniqueDataBytes": 6488580085,
+    "shape": "mixed",
+    "cache": "warm; freshly created files; no cache purge",
+    "specialCases": "Unicode/hidden names, two directory levels, hard links and resource forks; no cloud placeholders/mount boundaries"
+  },
+  "timeWrapperOverheadIncluded": false,
+  "scope": "CLI scan wall time including process startup, fork-aware native measures/change tokens/placeholder flags, hard-link reconciliation, directory aggregation, browse indexes, checksummed durable snapshot publication and SQLite session persistence. Package/provider URL details are refreshed on inspection; non-APFS uses the conservative observer. ncdu scans into memory. No graphical UI or content analysis. This is not a home-directory or cold-cache acceptance benchmark.",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "filesystem": "apfs",
+  "ncduVersion": "ncdu 2.9.2",
+  "binarySHA256": {
+    "dirlume": "533d9272be86c6eab659aef105932df29c4a17b9185d8207f2e1dcb813e04f31",
+    "ncdu": "ca27c5f7c23ad46acc332f46de67c675917fda22d7b600b9d0741b47de84e302"
+  },
+  "sourceSHA256": {
+    "Sources/ActionPlanning/Executor.swift": "f4728ac923b8991a6a1a31c66901e662574d57f594bc81da5f00946e8c366264",
+    "Sources/ActionPlanning/Plans.swift": "b988616cfbbba498281549b66915f18c1a7398d70cb2665b1dcb0c8de9fa5925",
+    "Sources/BackupAudit/Coverage.swift": "92b76cbc1930ed3423cf2eec7950c987bb877616135f18539558419ff9dd5f98",
+    "Sources/BackupAudit/ResticDefinition.swift": "dff767c1eb139785ba0662b09296c7cd73a8da50f37a0e3a0e76c9a3b6de6f4e",
+    "Sources/BackupAudit/ResticPolicy.swift": "69c781c799c25c50ba7350d5bf4be7243585a2e2deb0c25cd224b4338a05872b",
+    "Sources/BackupAudit/Snapshots.swift": "1e32b0f96ab5b6fb91878b17e65d29269e5a6d59dc53ccb727a547a24463e756",
+    "Sources/BackupAudit/TimeMachine.swift": "fd87b0c15db1dd27211bf8f3b461f3cfa64bed5ac56450a1693230ffb214a36a",
+    "Sources/CSQLite/shim.h": "b052d8e561e942f97b503033ecd2eaa2b35213bdbf374983efe9e68eabdfc024",
+    "Sources/Classification/Classifier.swift": "f74eba4c41a2197d4e348a027fddb23eff7b05da31978daeba95da83dc1b74a1",
+    "Sources/DirlumeApp/AppModel.swift": "6fb437fb332188a341602db84e02335426479980b1aa1672c3971ec15c7e0e05",
+    "Sources/DirlumeApp/DirlumeApp.swift": "742c094804dd2af7dc5ccdc317f7c13b437f86dd697228423fd2a02e2ff10dc2",
+    "Sources/DirlumeApp/ExplorerView.swift": "f033201061ac26eb1688ecc833a5492a34b86e6c98b7871840150254996eb05a",
+    "Sources/DirlumeApp/ReviewAndActivity.swift": "bf47a2b5bfe5733f950ef289aa8286e2ad7689cc0c5b5aaf53e1b338185d6c76",
+    "Sources/DirlumeApp/ScanStatusView.swift": "b79c0487dda0e372a9ab02d4351d379cdbddca73b77233ee4164d765858d592b",
+    "Sources/DirlumeApp/Treemap.swift": "cf166411c6614c6d886bc1f721bf974ac2101155abdcf3ba8a92779738ff2ad7",
+    "Sources/DirlumeApp/Workflows.swift": "0ffb0c0537b7925395d467039159a5dbb34c7710c9355e8dbc3ca2b80bdb703b",
+    "Sources/DirlumeCLI/Benchmark.swift": "d61dbdeba783b1bdba62e02a530dca476d06abef1577a474c20ac4fd00408629",
+    "Sources/DirlumeCLI/CLI.swift": "c755d63b30b47c9e9579d1108191167ba83e9aba5a7ab055b8f20d928d2190e9",
+    "Sources/DirlumeCore/BoundedRead.swift": "1f0eeead5fcd7ba14a5e11b5f17e31af24ba7b5e9117818c8b9af89d8d704d03",
+    "Sources/DirlumeCore/Metadata.swift": "74e5056c5e8c745b89093b7e71f29a1524010154a29da333d9900267c2914f2c",
+    "Sources/DirlumeCore/Models.swift": "8416113662a163d40d3bfe9c071f22e1bae34de47150915f4791b03c928e1225",
+    "Sources/DirlumeCore/PathPresentation.swift": "8c1d69d64765074aadfd61e75eb3c675b7e8c23d891ad8ea9eb8dc7368a4c4b2",
+    "Sources/DirlumeCore/ProcessRunner.swift": "40b04b6df5e506928f47d21031cefb1e22b61b1506615f2dcb86fe2f50b1e258",
+    "Sources/DuplicateAnalysis/ContentHasher.swift": "3910c242c2d190db8dff65f6bbacc3a2ba89160333b48556937a603950c9141d",
+    "Sources/FilesystemIndex/IndexStore.swift": "5d7885e9849d8169d68908d60aa4102deb830d4fd98326ce027d18e7e83c49a7",
+    "Sources/FilesystemIndex/NativeScan.swift": "20193f0b9681b63031947ad486a1e9f487434add794195f600a908ba156de866",
+    "Sources/FilesystemIndex/Scanner.swift": "3ce6d10982de6e0a2e3211a524a091bc97c8966829f88c84d24ba555af12c01a",
+    "Sources/NativeIndex/attributes.c": "7893180e38ca0bf54f6852a787216609fa0a12b83793e8290d6c601d899355f9",
+    "Sources/NativeIndex/include/dirlume_native.h": "75360ff9333b778c703e15bbe857820de555a7d9979d9d5106f6c11f36de5574",
+    "Sources/NativeIndex/internal.h": "cf2e79d7ea76c6530323b7eaadee665fe9d21de0edb7e5dcfb5b622ba3e5c700",
+    "Sources/NativeIndex/interrupt.c": "488ac92fa281369e3b041c9d5ec242b5124da97084d358fea994d74a084c3360",
+    "Sources/NativeIndex/scan.c": "284deb76d9925241be1a5ab55eef68239a01680497e3126acbf92a48f554d69a",
+    "Sources/NativeIndex/snapshot.c": "ea909f8a4d62d68528cfc7aab186d1904d4d71deb612c72e45cd3ee42daa7b31",
+    "Sources/NativeIndex/sqlite.c": "6cc9aaa4ed7d71e9a499ec4afdfe09df08cbe0c6f99a573202ee7fb99d4f3042",
+    "Sources/Recommendations/Recommendations.swift": "e934739d7b2036625cd1ee8193aeb65d0129b2d1681f51902d5de8307c607045",
+    "Sources/Reporting/Reports.swift": "e4bf770e754d38ce9668a2a70bacb39f9464e064a2e4f572195ec5ab5f2205a1",
+    "Package.swift": "5738d983ddc600b54dc652a5150117d3dfa6f7e650602e429bb41d8c4a219c06"
+  },
+  "runs": [
+    {
+      "program": "dirlume-t1",
+      "round": 1,
+      "seconds": 0.14708087500184774,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 1,
+        "metadataReaders": 1
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-t12",
+      "round": 1,
+      "seconds": 0.0673607918433845,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 12,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-auto",
+      "round": 1,
+      "seconds": 0.0709212920628488,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 8,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "ncdu-t1",
+      "round": 1,
+      "seconds": 0.19193574995733798
+    },
+    {
+      "program": "ncdu-t12",
+      "round": 1,
+      "seconds": 0.08672237512655556
+    },
+    {
+      "program": "dirlume-t12",
+      "round": 2,
+      "seconds": 0.07383854081854224,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 12,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-auto",
+      "round": 2,
+      "seconds": 0.0765629590023309,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 8,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "ncdu-t1",
+      "round": 2,
+      "seconds": 0.18672912498004735
+    },
+    {
+      "program": "ncdu-t12",
+      "round": 2,
+      "seconds": 0.08688983297906816
+    },
+    {
+      "program": "dirlume-t1",
+      "round": 2,
+      "seconds": 0.14114933391101658,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 1,
+        "metadataReaders": 1
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-auto",
+      "round": 3,
+      "seconds": 0.07349675009027123,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 8,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "ncdu-t1",
+      "round": 3,
+      "seconds": 0.18882170808501542
+    },
+    {
+      "program": "ncdu-t12",
+      "round": 3,
+      "seconds": 0.0858985420782119
+    },
+    {
+      "program": "dirlume-t1",
+      "round": 3,
+      "seconds": 0.14640887500718236,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 1,
+        "metadataReaders": 1
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-t12",
+      "round": 3,
+      "seconds": 0.07289695809595287,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 12,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "ncdu-t1",
+      "round": 4,
+      "seconds": 0.1946694168727845
+    },
+    {
+      "program": "ncdu-t12",
+      "round": 4,
+      "seconds": 0.08530187490396202
+    },
+    {
+      "program": "dirlume-t1",
+      "round": 4,
+      "seconds": 0.14389070798642933,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 1,
+        "metadataReaders": 1
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-t12",
+      "round": 4,
+      "seconds": 0.0752678751014173,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 12,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-auto",
+      "round": 4,
+      "seconds": 0.07512037502601743,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 8,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "ncdu-t12",
+      "round": 5,
+      "seconds": 0.08511624997481704
+    },
+    {
+      "program": "dirlume-t1",
+      "round": 5,
+      "seconds": 0.14270187495276332,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 1,
+        "metadataReaders": 1
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-t12",
+      "round": 5,
+      "seconds": 0.07150312513113022,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 12,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-auto",
+      "round": 5,
+      "seconds": 0.07543979212641716,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 8,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "ncdu-t1",
+      "round": 5,
+      "seconds": 0.19150454201735556
+    },
+    {
+      "program": "dirlume-t1",
+      "round": 6,
+      "seconds": 0.15147766703739762,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 1,
+        "metadataReaders": 1
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-t12",
+      "round": 6,
+      "seconds": 0.08395504206418991,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 12,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-auto",
+      "round": 6,
+      "seconds": 0.08822958404198289,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 8,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "ncdu-t1",
+      "round": 6,
+      "seconds": 0.22084654099307954
+    },
+    {
+      "program": "ncdu-t12",
+      "round": 6,
+      "seconds": 0.08700079098343849
+    },
+    {
+      "program": "dirlume-t12",
+      "round": 7,
+      "seconds": 0.1276315830182284,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 12,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "dirlume-auto",
+      "round": 7,
+      "seconds": 0.0827559579629451,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 8,
+        "metadataReaders": 4
+      },
+      "filesystem": "apfs"
+    },
+    {
+      "program": "ncdu-t1",
+      "round": 7,
+      "seconds": 0.19343662494793534
+    },
+    {
+      "program": "ncdu-t12",
+      "round": 7,
+      "seconds": 0.10465150000527501
+    },
+    {
+      "program": "dirlume-t1",
+      "round": 7,
+      "seconds": 0.24782158294692636,
+      "entries": 100211,
+      "errors": 0,
+      "state": "completed",
+      "databaseBytes": 4096,
+      "sqliteIncludingWALBytes": 73976,
+      "snapshotBytes": 19689820,
+      "totalIndexBytes": 19763796,
+      "configuration": {
+        "engine": "APFS native bulk / compact snapshot v2",
+        "maximumWorkers": 1,
+        "metadataReaders": 1
+      },
+      "filesystem": "apfs"
+    }
+  ],
+  "medianSeconds": {
+    "dirlume-auto": 0.07543979212641716,
+    "dirlume-t1": 0.14640887500718236,
+    "dirlume-t12": 0.07383854081854224,
+    "ncdu-t1": 0.19193574995733798,
+    "ncdu-t12": 0.08672237512655556
+  }
+}

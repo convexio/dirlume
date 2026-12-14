@@ -1,0 +1,760 @@
+{
+  "schema_version": 1,
+  "pack_version": "sp005.1",
+  "rules": [
+    {
+      "id": "js.dependencies",
+      "version": 1,
+      "family": "javascript",
+      "selector": "node_modules",
+      "context_markers": [
+        "package.json"
+      ],
+      "structure_any": [
+        ".package-lock.json",
+        ".pnpm/lock.yaml",
+        "sample/package.json"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "npm"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "js.next",
+      "version": 1,
+      "family": "javascript",
+      "selector": ".next/cache",
+      "context_markers": [
+        "package.json"
+      ],
+      "structure_any": [
+        "webpack/cache.pack"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "next"
+      ],
+      "scope": "project",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "js.turbo",
+      "version": 1,
+      "family": "javascript",
+      "selector": ".turbo/cache",
+      "context_markers": [
+        "package.json",
+        "turbo.json"
+      ],
+      "structure_any": [
+        "cache-item.tar.zst"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "turbo"
+      ],
+      "scope": "project",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "js.vite",
+      "version": 1,
+      "family": "javascript",
+      "selector": "node_modules/.vite",
+      "context_markers": [
+        "package.json"
+      ],
+      "structure_any": [
+        "deps/_metadata.json"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "vite"
+      ],
+      "scope": "project",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "rust.target",
+      "version": 1,
+      "family": "rust",
+      "selector": "target",
+      "context_markers": [
+        "Cargo.toml"
+      ],
+      "structure_any": [
+        ".rustc_info.json",
+        "debug/.cargo-lock"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "cargo-config"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "python.venv",
+      "version": 1,
+      "family": "python",
+      "selector": ".venv",
+      "context_markers": [
+        "pyproject.toml"
+      ],
+      "structure_any": [
+        "pyvenv.cfg"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "python-venv"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "python.venv-named",
+      "version": 1,
+      "family": "python",
+      "selector": "venv",
+      "context_markers": [
+        "pyproject.toml"
+      ],
+      "structure_any": [
+        "pyvenv.cfg"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "python-venv"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "python.bytecode",
+      "version": 1,
+      "family": "python",
+      "selector": "__pycache__",
+      "context_markers": [
+        "pyproject.toml"
+      ],
+      "structure_any": [
+        "sample.cpython-315.pyc"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "python-bytecode"
+      ],
+      "scope": "project",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "python.pytest",
+      "version": 1,
+      "family": "python",
+      "selector": ".pytest_cache",
+      "context_markers": [
+        "pyproject.toml"
+      ],
+      "structure_any": [
+        "CACHEDIR.TAG",
+        "README.md"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "pytest"
+      ],
+      "scope": "project",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "python.mypy",
+      "version": 1,
+      "family": "python",
+      "selector": ".mypy_cache",
+      "context_markers": [
+        "pyproject.toml"
+      ],
+      "structure_any": [
+        "CACHEDIR.TAG",
+        "3.15/cache.db"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "mypy"
+      ],
+      "scope": "project",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "python.ruff",
+      "version": 1,
+      "family": "python",
+      "selector": ".ruff_cache",
+      "context_markers": [
+        "pyproject.toml"
+      ],
+      "structure_any": [
+        "CACHEDIR.TAG"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "ruff"
+      ],
+      "scope": "project",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "python.tox",
+      "version": 1,
+      "family": "python",
+      "selector": ".tox",
+      "context_markers": [
+        "tox.ini"
+      ],
+      "structure_any": [
+        "py/pyvenv.cfg"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "python-venv"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "python.nox",
+      "version": 1,
+      "family": "python",
+      "selector": ".nox",
+      "context_markers": [
+        "noxfile.py"
+      ],
+      "structure_any": [
+        "tests/pyvenv.cfg"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "python-venv"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "swift.build",
+      "version": 1,
+      "family": "swift",
+      "selector": ".build",
+      "context_markers": [
+        "Package.swift"
+      ],
+      "structure_any": [
+        "workspace-state.json"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "swift"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "gradle.build",
+      "version": 1,
+      "family": "gradle",
+      "selector": "build",
+      "context_markers": [
+        "build.gradle.kts",
+        "build.gradle"
+      ],
+      "structure_any": [
+        "classes/Main.class"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "gradle"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "gradle.project-cache",
+      "version": 1,
+      "family": "gradle",
+      "selector": ".gradle",
+      "context_markers": [
+        "settings.gradle.kts",
+        "settings.gradle"
+      ],
+      "structure_any": [
+        "buildOutputCleanup/cache.properties"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "gradle"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "maven.target",
+      "version": 1,
+      "family": "maven",
+      "selector": "target",
+      "context_markers": [
+        "pom.xml"
+      ],
+      "structure_any": [
+        "maven-status/compiler/status"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "maven"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "dotnet.obj",
+      "version": 1,
+      "family": "dotnet",
+      "selector": "obj",
+      "context_markers": [
+        "Example.csproj"
+      ],
+      "structure_any": [
+        "project.assets.json"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "dotnet"
+      ],
+      "scope": "project",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "dotnet.bin",
+      "version": 1,
+      "family": "dotnet",
+      "selector": "bin",
+      "context_markers": [
+        "Example.csproj"
+      ],
+      "structure_any": [
+        "Debug/Example.dll"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "dotnet"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "npm.download",
+      "version": 1,
+      "family": "javascript",
+      "selector": "npm/_cacache",
+      "context_markers": [],
+      "structure_any": [
+        "index-v5/entry"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "npm"
+      ],
+      "scope": "bound_global",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "pnpm.store",
+      "version": 1,
+      "family": "javascript",
+      "selector": "pnpm/store",
+      "context_markers": [],
+      "structure_any": [
+        "files/ab/content"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "pnpm"
+      ],
+      "scope": "bound_global",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "yarn.download",
+      "version": 1,
+      "family": "javascript",
+      "selector": "yarn/cache",
+      "context_markers": [],
+      "structure_any": [
+        "package.zip"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "yarn",
+        "yarn-offline"
+      ],
+      "scope": "bound_global",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "cargo.registry",
+      "version": 1,
+      "family": "rust",
+      "selector": "cargo/registry/cache",
+      "context_markers": [],
+      "structure_any": [
+        "registry/example-1.0.crate"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "cargo"
+      ],
+      "scope": "bound_global",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "cargo.git",
+      "version": 1,
+      "family": "rust",
+      "selector": "cargo/git/db",
+      "context_markers": [],
+      "structure_any": [
+        "repo/HEAD"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "cargo"
+      ],
+      "scope": "bound_global",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "rust.temporary",
+      "version": 1,
+      "family": "rust",
+      "selector": "target/tmp",
+      "context_markers": [
+        "Cargo.toml"
+      ],
+      "structure_any": [
+        "compile-object.tmp"
+      ],
+      "category": "temporary_artifact",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "cargo-build"
+      ],
+      "scope": "project",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "pip.download",
+      "version": 1,
+      "family": "python",
+      "selector": "pip/http-v2",
+      "context_markers": [],
+      "structure_any": [
+        "a/b/cache.body"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "pip"
+      ],
+      "scope": "bound_global",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "poetry.download",
+      "version": 1,
+      "family": "python",
+      "selector": "pypoetry/artifacts",
+      "context_markers": [],
+      "structure_any": [
+        "artifact.whl"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "poetry"
+      ],
+      "scope": "bound_global",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "go.build",
+      "version": 1,
+      "family": "go",
+      "selector": "go-build",
+      "context_markers": [],
+      "structure_any": [
+        "README",
+        "ab/cache-d"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "go"
+      ],
+      "scope": "bound_global",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "go.modules",
+      "version": 1,
+      "family": "go",
+      "selector": "go/pkg/mod/cache/download",
+      "context_markers": [],
+      "structure_any": [
+        "example.org/pkg/@v/v1.0.zip"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "go"
+      ],
+      "scope": "bound_global",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "gradle.global-cache",
+      "version": 1,
+      "family": "gradle",
+      "selector": "gradle/caches",
+      "context_markers": [],
+      "structure_any": [
+        "modules-2/files-2.1/dependency.jar"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "gradle"
+      ],
+      "scope": "bound_global",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "maven.repository",
+      "version": 1,
+      "family": "maven",
+      "selector": "maven/repository",
+      "context_markers": [],
+      "structure_any": [
+        "example/library/1.0/library-1.0.pom"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "reference_ids": [
+        "maven"
+      ],
+      "scope": "bound_global",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "xcode.derived-build",
+      "version": 1,
+      "family": "xcode",
+      "selector": "xcode/DerivedData/Example/Build/Intermediates.noindex",
+      "context_markers": [],
+      "structure_any": [
+        "Example.build/object.o"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "xcode"
+      ],
+      "scope": "bound_global",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "xcode.derived-index",
+      "version": 1,
+      "family": "xcode",
+      "selector": "xcode/DerivedData/Example/Index.noindex",
+      "context_markers": [],
+      "structure_any": [
+        "DataStore/record"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool",
+      "reference_ids": [
+        "xcode"
+      ],
+      "scope": "bound_global",
+      "always_review": false,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "app.chrome.cache",
+      "version": 1,
+      "family": "chrome",
+      "selector": "Chrome/Default/Cache",
+      "context_markers": [],
+      "structure_any": [
+        "Cache_Data/index"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "application_rebuild",
+      "reference_ids": [
+        "chromium"
+      ],
+      "scope": "bound_application",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "app.chromium.cache",
+      "version": 1,
+      "family": "chromium",
+      "selector": "Chromium/Default/Cache",
+      "context_markers": [],
+      "structure_any": [
+        "Cache_Data/index"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "application_rebuild",
+      "reference_ids": [
+        "chromium"
+      ],
+      "scope": "bound_application",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "app.idea.caches",
+      "version": 1,
+      "family": "intellij",
+      "selector": "JetBrains/IntelliJIdea2026.2/caches",
+      "context_markers": [],
+      "structure_any": [
+        "index-record"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "application_rebuild",
+      "reference_ids": [
+        "jetbrains",
+        "jetbrains-history"
+      ],
+      "scope": "bound_application",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    },
+    {
+      "id": "app.xcode.index",
+      "version": 1,
+      "family": "xcode",
+      "selector": "Xcode/DerivedData/Example/Index.noindex",
+      "context_markers": [],
+      "structure_any": [
+        "DataStore/record"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "application_rebuild",
+      "reference_ids": [
+        "xcode"
+      ],
+      "scope": "bound_application",
+      "always_review": true,
+      "fixture_layout_version": "synthetic-v1",
+      "max_manifest_bytes": 65536
+    }
+  ]
+}

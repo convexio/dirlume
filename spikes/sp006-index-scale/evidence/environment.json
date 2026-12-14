@@ -1,0 +1,49 @@
+{
+  "architecture": "arm64",
+  "background_load": "uncontrolled shared development machine; other investigation processes may run",
+  "build": "26A434",
+  "cache_state": "warm repeated queries; first sample not guaranteed disk-cold",
+  "collected_at_utc": "2026-10-27T07:12:25.629632+00:00",
+  "filesystem": "apfs",
+  "grdb": {
+    "build_seconds": 8.480013791937381,
+    "revision": "b83108d10f42680d78f23fe4d4d80fc88dab3212",
+    "tested": true,
+    "version": "7.11.1"
+  },
+  "hardware_model": "Mac16,5",
+  "limits": [
+    "each process RSS is not total app RSS",
+    "offscreen view probes do not verify input-to-display or VoiceOver",
+    "full normalized schema/observation delivery not implemented"
+  ],
+  "macOS": "27.0.1",
+  "native_compile_seconds": 12.094073666958138,
+  "physical_memory_bytes": 137438953472,
+  "recovery_note": null,
+  "runs": [
+    {
+      "database_removed_after_collection": true,
+      "entries": 1000000,
+      "summary": "completed 1000000 entries; 190050304 bytes; peak RSS 246562816",
+      "wall_seconds": 39.35757100000046
+    },
+    {
+      "database_removed_after_collection": true,
+      "entries": 5000000,
+      "summary": "completed 5000000 entries; 943325184 bytes; peak RSS 213991424",
+      "wall_seconds": 262.84766366682015
+    }
+  ],
+  "source_sha256": {
+    "GRDBProbe.swift": "8c1cbb53d6834bbf35c62c3ea38e0844fa17c5033a075d44dcd2780c496e4f2c",
+    "IndexProbe.swift": "ea0233aacc5a0547ccb11c999964bb451d69ea1e9daa04e67e0abcbad876d96a",
+    "ViewProbe.swift": "4292d29aa5e8ecb5da94f1046a45cedefe2f2d50a070c5a168ebeea713b3bd48",
+    "run.py": "6edb557f15288ebaeb0265303218bcd10006fe4843b248d5842943c045bb2f18",
+    "verify.py": "42e49ed25e81cbea8d4288d14841af6a1f5afbfd3a06413da052980fcdd5d3eb"
+  },
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "views_tested": true,
+  "workload": "generated SQLite entries, no disk-file scan/content reads",
+  "wrapper_finalization_recovered": false
+}

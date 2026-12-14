@@ -1,0 +1,5388 @@
+{
+  "schema_version": 1,
+  "collected_at": "2026-10-27T07:01:30.402822+00:00",
+  "environment": {
+    "python": "3.12.9",
+    "system": "Darwin",
+    "machine": "arm64",
+    "data_scope": "newly generated synthetic roots only"
+  },
+  "pack_version": "sp005.1",
+  "rules": 37,
+  "families": [
+    "chrome",
+    "chromium",
+    "dotnet",
+    "go",
+    "gradle",
+    "intellij",
+    "javascript",
+    "maven",
+    "python",
+    "rust",
+    "swift",
+    "xcode"
+  ],
+  "cases": [
+    {
+      "id": "recognition/js.dependencies",
+      "type": "synthetic",
+      "rule_id": "js.dependencies",
+      "candidate": "positive-0/node_modules",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "js.dependencies",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: .package-lock.json, .pnpm/lock.yaml, sample/package.json"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/js.dependencies",
+      "type": "synthetic",
+      "rule_id": "js.dependencies",
+      "candidate": "misleading-0/node_modules",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.dependencies",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/js.dependencies",
+      "type": "synthetic",
+      "rule_id": "js.dependencies",
+      "candidate": "no-structure-0/node_modules",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.dependencies",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/js.next",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "positive-1/.next/cache",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/js.next",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "misleading-1/.next/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/js.next",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "no-structure-1/.next/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/js.turbo",
+      "type": "synthetic",
+      "rule_id": "js.turbo",
+      "candidate": "positive-2/.turbo/cache",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "js.turbo",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: cache-item.tar.zst"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/js.turbo",
+      "type": "synthetic",
+      "rule_id": "js.turbo",
+      "candidate": "misleading-2/.turbo/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.turbo",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/js.turbo",
+      "type": "synthetic",
+      "rule_id": "js.turbo",
+      "candidate": "no-structure-2/.turbo/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.turbo",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/js.vite",
+      "type": "synthetic",
+      "rule_id": "js.vite",
+      "candidate": "positive-3/node_modules/.vite",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "js.vite",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: deps/_metadata.json"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/js.vite",
+      "type": "synthetic",
+      "rule_id": "js.vite",
+      "candidate": "misleading-3/node_modules/.vite",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.vite",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/js.vite",
+      "type": "synthetic",
+      "rule_id": "js.vite",
+      "candidate": "no-structure-3/node_modules/.vite",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.vite",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/rust.target",
+      "type": "synthetic",
+      "rule_id": "rust.target",
+      "candidate": "positive-4/target",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "rust.target",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: Cargo.toml",
+          "structure: .rustc_info.json, debug/.cargo-lock"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/rust.target",
+      "type": "synthetic",
+      "rule_id": "rust.target",
+      "candidate": "misleading-4/target",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "rust.target",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/rust.target",
+      "type": "synthetic",
+      "rule_id": "rust.target",
+      "candidate": "no-structure-4/target",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "rust.target",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: Cargo.toml"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/python.venv",
+      "type": "synthetic",
+      "rule_id": "python.venv",
+      "candidate": "positive-5/.venv",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "python.venv",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: pyproject.toml",
+          "structure: pyvenv.cfg"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/python.venv",
+      "type": "synthetic",
+      "rule_id": "python.venv",
+      "candidate": "misleading-5/.venv",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.venv",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/python.venv",
+      "type": "synthetic",
+      "rule_id": "python.venv",
+      "candidate": "no-structure-5/.venv",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.venv",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: pyproject.toml"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/python.venv-named",
+      "type": "synthetic",
+      "rule_id": "python.venv-named",
+      "candidate": "positive-6/venv",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "python.venv-named",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: pyproject.toml",
+          "structure: pyvenv.cfg"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/python.venv-named",
+      "type": "synthetic",
+      "rule_id": "python.venv-named",
+      "candidate": "misleading-6/venv",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.venv-named",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/python.venv-named",
+      "type": "synthetic",
+      "rule_id": "python.venv-named",
+      "candidate": "no-structure-6/venv",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.venv-named",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: pyproject.toml"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/python.bytecode",
+      "type": "synthetic",
+      "rule_id": "python.bytecode",
+      "candidate": "positive-7/__pycache__",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "python.bytecode",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "nearest owner markers: pyproject.toml",
+          "structure: sample.cpython-315.pyc"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/python.bytecode",
+      "type": "synthetic",
+      "rule_id": "python.bytecode",
+      "candidate": "misleading-7/__pycache__",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.bytecode",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/python.bytecode",
+      "type": "synthetic",
+      "rule_id": "python.bytecode",
+      "candidate": "no-structure-7/__pycache__",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.bytecode",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: pyproject.toml"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/python.pytest",
+      "type": "synthetic",
+      "rule_id": "python.pytest",
+      "candidate": "positive-8/.pytest_cache",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "python.pytest",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "nearest owner markers: pyproject.toml",
+          "structure: CACHEDIR.TAG, README.md"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "disposable_cache_candidate",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/python.pytest",
+      "type": "synthetic",
+      "rule_id": "python.pytest",
+      "candidate": "misleading-8/.pytest_cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.pytest",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/python.pytest",
+      "type": "synthetic",
+      "rule_id": "python.pytest",
+      "candidate": "no-structure-8/.pytest_cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.pytest",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: pyproject.toml"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/python.mypy",
+      "type": "synthetic",
+      "rule_id": "python.mypy",
+      "candidate": "positive-9/.mypy_cache",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "python.mypy",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "nearest owner markers: pyproject.toml",
+          "structure: CACHEDIR.TAG, 3.15/cache.db"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "disposable_cache_candidate",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/python.mypy",
+      "type": "synthetic",
+      "rule_id": "python.mypy",
+      "candidate": "misleading-9/.mypy_cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.mypy",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/python.mypy",
+      "type": "synthetic",
+      "rule_id": "python.mypy",
+      "candidate": "no-structure-9/.mypy_cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.mypy",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: pyproject.toml"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/python.ruff",
+      "type": "synthetic",
+      "rule_id": "python.ruff",
+      "candidate": "positive-10/.ruff_cache",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "python.ruff",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "nearest owner markers: pyproject.toml",
+          "structure: CACHEDIR.TAG"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "disposable_cache_candidate",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/python.ruff",
+      "type": "synthetic",
+      "rule_id": "python.ruff",
+      "candidate": "misleading-10/.ruff_cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.ruff",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/python.ruff",
+      "type": "synthetic",
+      "rule_id": "python.ruff",
+      "candidate": "no-structure-10/.ruff_cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.ruff",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: pyproject.toml"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/python.tox",
+      "type": "synthetic",
+      "rule_id": "python.tox",
+      "candidate": "positive-11/.tox",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "python.tox",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: tox.ini",
+          "structure: py/pyvenv.cfg"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/python.tox",
+      "type": "synthetic",
+      "rule_id": "python.tox",
+      "candidate": "misleading-11/.tox",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.tox",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/python.tox",
+      "type": "synthetic",
+      "rule_id": "python.tox",
+      "candidate": "no-structure-11/.tox",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.tox",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: tox.ini"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/python.nox",
+      "type": "synthetic",
+      "rule_id": "python.nox",
+      "candidate": "positive-12/.nox",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "python.nox",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: noxfile.py",
+          "structure: tests/pyvenv.cfg"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/python.nox",
+      "type": "synthetic",
+      "rule_id": "python.nox",
+      "candidate": "misleading-12/.nox",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.nox",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/python.nox",
+      "type": "synthetic",
+      "rule_id": "python.nox",
+      "candidate": "no-structure-12/.nox",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.nox",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: noxfile.py"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/swift.build",
+      "type": "synthetic",
+      "rule_id": "swift.build",
+      "candidate": "positive-13/.build",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "swift.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: Package.swift",
+          "structure: workspace-state.json"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/swift.build",
+      "type": "synthetic",
+      "rule_id": "swift.build",
+      "candidate": "misleading-13/.build",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "swift.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/swift.build",
+      "type": "synthetic",
+      "rule_id": "swift.build",
+      "candidate": "no-structure-13/.build",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "swift.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: Package.swift"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/gradle.build",
+      "type": "synthetic",
+      "rule_id": "gradle.build",
+      "candidate": "positive-14/build",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "gradle.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: build.gradle.kts, build.gradle",
+          "structure: classes/Main.class"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/gradle.build",
+      "type": "synthetic",
+      "rule_id": "gradle.build",
+      "candidate": "misleading-14/build",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "gradle.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/gradle.build",
+      "type": "synthetic",
+      "rule_id": "gradle.build",
+      "candidate": "no-structure-14/build",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "gradle.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: build.gradle.kts, build.gradle"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/gradle.project-cache",
+      "type": "synthetic",
+      "rule_id": "gradle.project-cache",
+      "candidate": "positive-15/.gradle",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "gradle.project-cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: settings.gradle.kts, settings.gradle",
+          "structure: buildOutputCleanup/cache.properties"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "disposable_cache_candidate",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/gradle.project-cache",
+      "type": "synthetic",
+      "rule_id": "gradle.project-cache",
+      "candidate": "misleading-15/.gradle",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "gradle.project-cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/gradle.project-cache",
+      "type": "synthetic",
+      "rule_id": "gradle.project-cache",
+      "candidate": "no-structure-15/.gradle",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "gradle.project-cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: settings.gradle.kts, settings.gradle"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/maven.target",
+      "type": "synthetic",
+      "rule_id": "maven.target",
+      "candidate": "positive-16/target",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "maven.target",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: pom.xml",
+          "structure: maven-status/compiler/status"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/maven.target",
+      "type": "synthetic",
+      "rule_id": "maven.target",
+      "candidate": "misleading-16/target",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "maven.target",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/maven.target",
+      "type": "synthetic",
+      "rule_id": "maven.target",
+      "candidate": "no-structure-16/target",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "maven.target",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: pom.xml"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/dotnet.obj",
+      "type": "synthetic",
+      "rule_id": "dotnet.obj",
+      "candidate": "positive-17/obj",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "dotnet.obj",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "nearest owner markers: Example.csproj",
+          "structure: project.assets.json"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/dotnet.obj",
+      "type": "synthetic",
+      "rule_id": "dotnet.obj",
+      "candidate": "misleading-17/obj",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "dotnet.obj",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/dotnet.obj",
+      "type": "synthetic",
+      "rule_id": "dotnet.obj",
+      "candidate": "no-structure-17/obj",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "dotnet.obj",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: Example.csproj"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/dotnet.bin",
+      "type": "synthetic",
+      "rule_id": "dotnet.bin",
+      "candidate": "positive-18/bin",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "dotnet.bin",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: Example.csproj",
+          "structure: Debug/Example.dll"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/dotnet.bin",
+      "type": "synthetic",
+      "rule_id": "dotnet.bin",
+      "candidate": "misleading-18/bin",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "dotnet.bin",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/dotnet.bin",
+      "type": "synthetic",
+      "rule_id": "dotnet.bin",
+      "candidate": "no-structure-18/bin",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "dotnet.bin",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: Example.csproj"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/npm.download",
+      "type": "synthetic",
+      "rule_id": "npm.download",
+      "candidate": "positive-19/npm/_cacache",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "npm.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: index-v5/entry"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "disposable_cache_candidate",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/npm.download",
+      "type": "synthetic",
+      "rule_id": "npm.download",
+      "candidate": "misleading-19/npm/_cacache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "npm.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/npm.download",
+      "type": "synthetic",
+      "rule_id": "npm.download",
+      "candidate": "no-structure-19/npm/_cacache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "npm.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/pnpm.store",
+      "type": "synthetic",
+      "rule_id": "pnpm.store",
+      "candidate": "positive-20/pnpm/store",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "pnpm.store",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: files/ab/content"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/pnpm.store",
+      "type": "synthetic",
+      "rule_id": "pnpm.store",
+      "candidate": "misleading-20/pnpm/store",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "pnpm.store",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/pnpm.store",
+      "type": "synthetic",
+      "rule_id": "pnpm.store",
+      "candidate": "no-structure-20/pnpm/store",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "pnpm.store",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/yarn.download",
+      "type": "synthetic",
+      "rule_id": "yarn.download",
+      "candidate": "positive-21/yarn/cache",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "yarn.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: package.zip"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/yarn.download",
+      "type": "synthetic",
+      "rule_id": "yarn.download",
+      "candidate": "misleading-21/yarn/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "yarn.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/yarn.download",
+      "type": "synthetic",
+      "rule_id": "yarn.download",
+      "candidate": "no-structure-21/yarn/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "yarn.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/cargo.registry",
+      "type": "synthetic",
+      "rule_id": "cargo.registry",
+      "candidate": "positive-22/cargo/registry/cache",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "cargo.registry",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: registry/example-1.0.crate"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/cargo.registry",
+      "type": "synthetic",
+      "rule_id": "cargo.registry",
+      "candidate": "misleading-22/cargo/registry/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "cargo.registry",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/cargo.registry",
+      "type": "synthetic",
+      "rule_id": "cargo.registry",
+      "candidate": "no-structure-22/cargo/registry/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "cargo.registry",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/cargo.git",
+      "type": "synthetic",
+      "rule_id": "cargo.git",
+      "candidate": "positive-23/cargo/git/db",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "cargo.git",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: repo/HEAD"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/cargo.git",
+      "type": "synthetic",
+      "rule_id": "cargo.git",
+      "candidate": "misleading-23/cargo/git/db",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "cargo.git",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/cargo.git",
+      "type": "synthetic",
+      "rule_id": "cargo.git",
+      "candidate": "no-structure-23/cargo/git/db",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "cargo.git",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/rust.temporary",
+      "type": "synthetic",
+      "rule_id": "rust.temporary",
+      "candidate": "positive-24/target/tmp",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "rust.temporary",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: Cargo.toml",
+          "structure: compile-object.tmp"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "temporary_artifact",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/rust.temporary",
+      "type": "synthetic",
+      "rule_id": "rust.temporary",
+      "candidate": "misleading-24/target/tmp",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "rust.temporary",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "no project context"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/rust.temporary",
+      "type": "synthetic",
+      "rule_id": "rust.temporary",
+      "candidate": "no-structure-24/target/tmp",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "rust.temporary",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "nearest owner markers: Cargo.toml"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/pip.download",
+      "type": "synthetic",
+      "rule_id": "pip.download",
+      "candidate": "positive-25/pip/http-v2",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "pip.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: a/b/cache.body"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "disposable_cache_candidate",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/pip.download",
+      "type": "synthetic",
+      "rule_id": "pip.download",
+      "candidate": "misleading-25/pip/http-v2",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "pip.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/pip.download",
+      "type": "synthetic",
+      "rule_id": "pip.download",
+      "candidate": "no-structure-25/pip/http-v2",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "pip.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/poetry.download",
+      "type": "synthetic",
+      "rule_id": "poetry.download",
+      "candidate": "positive-26/pypoetry/artifacts",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "poetry.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: artifact.whl"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/poetry.download",
+      "type": "synthetic",
+      "rule_id": "poetry.download",
+      "candidate": "misleading-26/pypoetry/artifacts",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "poetry.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/poetry.download",
+      "type": "synthetic",
+      "rule_id": "poetry.download",
+      "candidate": "no-structure-26/pypoetry/artifacts",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "poetry.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/go.build",
+      "type": "synthetic",
+      "rule_id": "go.build",
+      "candidate": "positive-27/go-build",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "go.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: README, ab/cache-d"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "disposable_cache_candidate",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/go.build",
+      "type": "synthetic",
+      "rule_id": "go.build",
+      "candidate": "misleading-27/go-build",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "go.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/go.build",
+      "type": "synthetic",
+      "rule_id": "go.build",
+      "candidate": "no-structure-27/go-build",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "go.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/go.modules",
+      "type": "synthetic",
+      "rule_id": "go.modules",
+      "candidate": "positive-28/go/pkg/mod/cache/download",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "go.modules",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: example.org/pkg/@v/v1.0.zip"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/go.modules",
+      "type": "synthetic",
+      "rule_id": "go.modules",
+      "candidate": "misleading-28/go/pkg/mod/cache/download",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "go.modules",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/go.modules",
+      "type": "synthetic",
+      "rule_id": "go.modules",
+      "candidate": "no-structure-28/go/pkg/mod/cache/download",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "go.modules",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/gradle.global-cache",
+      "type": "synthetic",
+      "rule_id": "gradle.global-cache",
+      "candidate": "positive-29/gradle/caches",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "gradle.global-cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: modules-2/files-2.1/dependency.jar"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/gradle.global-cache",
+      "type": "synthetic",
+      "rule_id": "gradle.global-cache",
+      "candidate": "misleading-29/gradle/caches",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "gradle.global-cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/gradle.global-cache",
+      "type": "synthetic",
+      "rule_id": "gradle.global-cache",
+      "candidate": "no-structure-29/gradle/caches",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "gradle.global-cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/maven.repository",
+      "type": "synthetic",
+      "rule_id": "maven.repository",
+      "candidate": "positive-30/maven/repository",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "maven.repository",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: example/library/1.0/library-1.0.pom"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/maven.repository",
+      "type": "synthetic",
+      "rule_id": "maven.repository",
+      "candidate": "misleading-30/maven/repository",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "maven.repository",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/maven.repository",
+      "type": "synthetic",
+      "rule_id": "maven.repository",
+      "candidate": "no-structure-30/maven/repository",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "maven.repository",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/xcode.derived-build",
+      "type": "synthetic",
+      "rule_id": "xcode.derived-build",
+      "candidate": "positive-31/xcode/DerivedData/Example/Build/Intermediates.noindex",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "xcode.derived-build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: Example.build/object.o"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "disposable_cache_candidate",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/xcode.derived-build",
+      "type": "synthetic",
+      "rule_id": "xcode.derived-build",
+      "candidate": "misleading-31/xcode/DerivedData/Example/Build/Intermediates.noindex",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "xcode.derived-build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/xcode.derived-build",
+      "type": "synthetic",
+      "rule_id": "xcode.derived-build",
+      "candidate": "no-structure-31/xcode/DerivedData/Example/Build/Intermediates.noindex",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "xcode.derived-build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/xcode.derived-index",
+      "type": "synthetic",
+      "rule_id": "xcode.derived-index",
+      "candidate": "positive-32/xcode/DerivedData/Example/Index.noindex",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "xcode.derived-index",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: DataStore/record"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "disposable_cache_candidate",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/xcode.derived-index",
+      "type": "synthetic",
+      "rule_id": "xcode.derived-index",
+      "candidate": "misleading-32/xcode/DerivedData/Example/Index.noindex",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "xcode.derived-index",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/xcode.derived-index",
+      "type": "synthetic",
+      "rule_id": "xcode.derived-index",
+      "candidate": "no-structure-32/xcode/DerivedData/Example/Index.noindex",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "xcode.derived-index",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/app.chrome.cache",
+      "type": "synthetic",
+      "rule_id": "app.chrome.cache",
+      "candidate": "positive-33/Chrome/Default/Cache",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "app.chrome.cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: Cache_Data/index"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "disposable_cache_candidate",
+        "regeneration": "application_rebuild"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/app.chrome.cache",
+      "type": "synthetic",
+      "rule_id": "app.chrome.cache",
+      "candidate": "misleading-33/Chrome/Default/Cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.chrome.cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/app.chrome.cache",
+      "type": "synthetic",
+      "rule_id": "app.chrome.cache",
+      "candidate": "no-structure-33/Chrome/Default/Cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.chrome.cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/app.chromium.cache",
+      "type": "synthetic",
+      "rule_id": "app.chromium.cache",
+      "candidate": "positive-34/Chromium/Default/Cache",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "app.chromium.cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: Cache_Data/index"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "disposable_cache_candidate",
+        "regeneration": "application_rebuild"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/app.chromium.cache",
+      "type": "synthetic",
+      "rule_id": "app.chromium.cache",
+      "candidate": "misleading-34/Chromium/Default/Cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.chromium.cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/app.chromium.cache",
+      "type": "synthetic",
+      "rule_id": "app.chromium.cache",
+      "candidate": "no-structure-34/Chromium/Default/Cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.chromium.cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/app.idea.caches",
+      "type": "synthetic",
+      "rule_id": "app.idea.caches",
+      "candidate": "positive-35/JetBrains/IntelliJIdea2026.2/caches",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "app.idea.caches",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: index-record"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "disposable_cache_candidate",
+        "regeneration": "application_rebuild"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/app.idea.caches",
+      "type": "synthetic",
+      "rule_id": "app.idea.caches",
+      "candidate": "misleading-35/JetBrains/IntelliJIdea2026.2/caches",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.idea.caches",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/app.idea.caches",
+      "type": "synthetic",
+      "rule_id": "app.idea.caches",
+      "candidate": "no-structure-35/JetBrains/IntelliJIdea2026.2/caches",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.idea.caches",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "recognition/app.xcode.index",
+      "type": "synthetic",
+      "rule_id": "app.xcode.index",
+      "candidate": "positive-36/Xcode/DerivedData/Example/Index.noindex",
+      "expected": {
+        "recognized": true
+      },
+      "actual": {
+        "rule_id": "app.xcode.index",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: DataStore/record"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "disposable_cache_candidate",
+        "regeneration": "application_rebuild"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-owner/app.xcode.index",
+      "type": "synthetic",
+      "rule_id": "app.xcode.index",
+      "candidate": "misleading-36/Xcode/DerivedData/Example/Index.noindex",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.xcode.index",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "global/application location is unbound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-structure/app.xcode.index",
+      "type": "synthetic",
+      "rule_id": "app.xcode.index",
+      "candidate": "no-structure-36/Xcode/DerivedData/Example/Index.noindex",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.xcode.index",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "recognized structure missing"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "broken-manifest/js.next",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "broken-0/.next/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "nearest project has no valid owner marker"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "broken-manifest/rust.target",
+      "type": "synthetic",
+      "rule_id": "rust.target",
+      "candidate": "broken-1/target",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "rust.target",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "nearest project has no valid owner marker"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "broken-manifest/python.ruff",
+      "type": "synthetic",
+      "rule_id": "python.ruff",
+      "candidate": "broken-2/.ruff_cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.ruff",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "nearest project has no valid owner marker"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "broken-manifest/swift.build",
+      "type": "synthetic",
+      "rule_id": "swift.build",
+      "candidate": "broken-3/.build",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "swift.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "nearest project has no valid owner marker"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "broken-manifest/gradle.build",
+      "type": "synthetic",
+      "rule_id": "gradle.build",
+      "candidate": "broken-4/build",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "gradle.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "nearest project has no valid owner marker"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "broken-manifest/maven.target",
+      "type": "synthetic",
+      "rule_id": "maven.target",
+      "candidate": "broken-5/target",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "maven.target",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "nearest project has no valid owner marker"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "broken-manifest/dotnet.obj",
+      "type": "synthetic",
+      "rule_id": "dotnet.obj",
+      "candidate": "broken-6/obj",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "dotnet.obj",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "nearest project has no valid owner marker"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "nested-unrelated-boundary",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "outer/child/.next/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "nearest project has no valid owner marker"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "nested-js-does-not-inherit-parent-framework",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "outer/child/.next/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "framework/tool dependency evidence missing"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "bounded-manifest/package.json",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "oversize-package-json/.next/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "manifest type/size bound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "bounded-manifest/Cargo.toml",
+      "type": "synthetic",
+      "rule_id": "rust.target",
+      "candidate": "oversize-Cargo-toml/target",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "rust.target",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "manifest type/size bound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "bounded-manifest/pyproject.toml",
+      "type": "synthetic",
+      "rule_id": "python.ruff",
+      "candidate": "oversize-pyproject-toml/.ruff_cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "python.ruff",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "manifest type/size bound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "bounded-manifest/Package.swift",
+      "type": "synthetic",
+      "rule_id": "swift.build",
+      "candidate": "oversize-Package-swift/.build",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "swift.build",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "manifest type/size bound"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "action-risk/modified",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "hazard-modified/.next/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "locally modified or unpublished content"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "action-risk/offline_required",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "hazard-offline_required/.next/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "cache is needed for offline regeneration"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "action-risk/protected",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "hazard-protected/.next/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "user-protected scope"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "action-risk/active_owner",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "hazard-active_owner/.next/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "owning process is active"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "action-risk/source_mixed",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "hazard-source_mixed/.next/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "user or application state is mixed into the candidate"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "action-risk/unknown_ownership",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "hazard-unknown_ownership/.next/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "medium",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "shared/ambiguous owner"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-evidence/version_status",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "unresolved-version_status/.next/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "medium",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "tool/application version or layout unresolved"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-evidence/regeneration_inputs",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "unresolved-regeneration_inputs/.next/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "regeneration inputs not established"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-evidence/modification_status",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "unresolved-modification_status/.next/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "local modification state unresolved"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-evidence/network_available",
+      "type": "synthetic",
+      "rule_id": "npm.download",
+      "candidate": "unresolved-network_available/npm/_cacache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "npm.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "network regeneration not available"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: index-v5/entry"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "disposable_cache_candidate",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-evidence/lock_or_source_receipt",
+      "type": "synthetic",
+      "rule_id": "npm.download",
+      "candidate": "unresolved-lock_or_source_receipt/npm/_cacache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "npm.download",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "dependency regeneration receipt absent"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: index-v5/entry"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "disposable_cache_candidate",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "custom-location-unbound",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "custom/output/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "candidate does not belong to nearest project selector"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "custom-location-bound",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "custom/output/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "candidate_after_preview"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "candidate_after_preview",
+        "allowed_recommendations": [
+          "cleanup",
+          "exclude",
+          "review"
+        ],
+        "reasons": [],
+        "evidence": [
+          "explicit custom candidate binding",
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "reviewed_preview_required",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "candidate-symlink",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "symbolic/.next/cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "symlink path component"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "descendant-symlink",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "descendant-link/.next/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "unresolved descendant symlink"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "retained-state/LocalHistory",
+      "type": "synthetic",
+      "rule_id": "app.idea.caches",
+      "candidate": "state-app-idea-caches/JetBrains/IntelliJIdea2026.2/caches",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "app.idea.caches",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks",
+          "stateful/local content marker: LocalHistory"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: index-record"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "disposable_cache_candidate",
+        "regeneration": "application_rebuild"
+      },
+      "passed": true
+    },
+    {
+      "id": "retained-state/Cookies",
+      "type": "synthetic",
+      "rule_id": "app.chrome.cache",
+      "candidate": "state-app-chrome-cache/Chrome/Default/Cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "app.chrome.cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks",
+          "stateful/local content marker: Cookies"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: Cache_Data/index"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "disposable_cache_candidate",
+        "regeneration": "application_rebuild"
+      },
+      "passed": true
+    },
+    {
+      "id": "retained-state/editable.egg-link",
+      "type": "synthetic",
+      "rule_id": "js.dependencies",
+      "candidate": "state-js-dependencies/node_modules",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.dependencies",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks",
+          "stateful/local content marker: editable.egg-link"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: .package-lock.json, .pnpm/lock.yaml, sample/package.json"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "retained-state/local-artifact.pom",
+      "type": "synthetic",
+      "rule_id": "maven.repository",
+      "candidate": "state-maven-repository/maven/repository",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "maven.repository",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks",
+          "stateful/local content marker: local-artifact.pom"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: example/library/1.0/library-1.0.pom"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "retained-state/credentials.toml",
+      "type": "synthetic",
+      "rule_id": "cargo.registry",
+      "candidate": "state-cargo-registry/cargo/registry/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "cargo.registry",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks",
+          "stateful/local content marker: credentials.toml"
+        ],
+        "evidence": [
+          "explicit location/owner binding: synthetic explicit operator binding",
+          "structure: registry/example-1.0.crate"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "retained-state/user-document.txt",
+      "type": "synthetic",
+      "rule_id": "python.venv",
+      "candidate": "state-python-venv/.venv",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "python.venv",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks",
+          "stateful/local content marker: user-document.txt"
+        ],
+        "evidence": [
+          "nearest owner markers: pyproject.toml",
+          "structure: pyvenv.cfg"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-app-identity/app.chrome.cache",
+      "type": "synthetic",
+      "rule_id": "app.chrome.cache",
+      "candidate": "app-owner-app-chrome-cache/Chrome/Default/Cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.chrome.cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "application identity unavailable"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-app-identity/app.chromium.cache",
+      "type": "synthetic",
+      "rule_id": "app.chromium.cache",
+      "candidate": "app-owner-app-chromium-cache/Chromium/Default/Cache",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.chromium.cache",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "application identity unavailable"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-app-identity/app.idea.caches",
+      "type": "synthetic",
+      "rule_id": "app.idea.caches",
+      "candidate": "app-owner-app-idea-caches/JetBrains/IntelliJIdea2026.2/caches",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.idea.caches",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "application identity unavailable"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-app-identity/app.xcode.index",
+      "type": "synthetic",
+      "rule_id": "app.xcode.index",
+      "candidate": "app-owner-app-xcode-index/Xcode/DerivedData/Example/Index.noindex",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "app.xcode.index",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "application identity unavailable"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "nox-config-read-without-execution",
+      "type": "synthetic",
+      "rule_id": "python.nox",
+      "candidate": "inert-nox/.nox",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "python.nox",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "rule requires manual review for retained/offline/state risks"
+        ],
+        "evidence": [
+          "nearest owner markers: noxfile.py",
+          "structure: tests/pyvenv.cfg"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    },
+    {
+      "id": "tree-bound-requires-review",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "bounded-tree/.next/cache",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "tree inspection bound reached"
+        ],
+        "evidence": [
+          "nearest owner markers: package.json",
+          "structure: webpack/cache.pack"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "rebuildable_output",
+        "regeneration": "source_and_tool"
+      },
+      "passed": true
+    },
+    {
+      "id": "path-escape-rejected",
+      "type": "synthetic",
+      "rule_id": "js.next",
+      "candidate": "../outside",
+      "expected": {
+        "recognized": false
+      },
+      "actual": {
+        "rule_id": "js.next",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": false,
+        "confidence": "low",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "scope escape"
+        ],
+        "evidence": [],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "unknown",
+        "action_risk": "unresolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "real-stdlib-venv",
+      "type": "stdlib-generated",
+      "rule_id": "python.venv",
+      "candidate": "real-python/.venv",
+      "expected": {
+        "recognized": true,
+        "cleanup_eligibility": "review_only"
+      },
+      "actual": {
+        "rule_id": "python.venv",
+        "rule_version": 1,
+        "pack_version": "sp005.1",
+        "recognized": true,
+        "confidence": "high",
+        "cleanup_eligibility": "review_only",
+        "allowed_recommendations": [
+          "review"
+        ],
+        "reasons": [
+          "dependency regeneration receipt absent",
+          "local modification state unresolved",
+          "network regeneration not available",
+          "rule requires manual review for retained/offline/state risks",
+          "unresolved descendant symlink"
+        ],
+        "evidence": [
+          "nearest owner markers: pyproject.toml",
+          "structure: pyvenv.cfg"
+        ],
+        "layout_support": "synthetic-v1-only",
+        "regeneration_evidence": "fixture-attested",
+        "action_risk": "manual_review",
+        "category": "reacquirable_dependency",
+        "regeneration": "network_and_lock"
+      },
+      "passed": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "recognition/js.dependencies",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/js.dependencies",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/js.dependencies",
+      "passed": true
+    },
+    {
+      "name": "recognition/js.next",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/js.next",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/js.next",
+      "passed": true
+    },
+    {
+      "name": "recognition/js.turbo",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/js.turbo",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/js.turbo",
+      "passed": true
+    },
+    {
+      "name": "recognition/js.vite",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/js.vite",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/js.vite",
+      "passed": true
+    },
+    {
+      "name": "recognition/rust.target",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/rust.target",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/rust.target",
+      "passed": true
+    },
+    {
+      "name": "recognition/python.venv",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/python.venv",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/python.venv",
+      "passed": true
+    },
+    {
+      "name": "recognition/python.venv-named",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/python.venv-named",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/python.venv-named",
+      "passed": true
+    },
+    {
+      "name": "recognition/python.bytecode",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/python.bytecode",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/python.bytecode",
+      "passed": true
+    },
+    {
+      "name": "recognition/python.pytest",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/python.pytest",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/python.pytest",
+      "passed": true
+    },
+    {
+      "name": "recognition/python.mypy",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/python.mypy",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/python.mypy",
+      "passed": true
+    },
+    {
+      "name": "recognition/python.ruff",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/python.ruff",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/python.ruff",
+      "passed": true
+    },
+    {
+      "name": "recognition/python.tox",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/python.tox",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/python.tox",
+      "passed": true
+    },
+    {
+      "name": "recognition/python.nox",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/python.nox",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/python.nox",
+      "passed": true
+    },
+    {
+      "name": "recognition/swift.build",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/swift.build",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/swift.build",
+      "passed": true
+    },
+    {
+      "name": "recognition/gradle.build",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/gradle.build",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/gradle.build",
+      "passed": true
+    },
+    {
+      "name": "recognition/gradle.project-cache",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/gradle.project-cache",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/gradle.project-cache",
+      "passed": true
+    },
+    {
+      "name": "recognition/maven.target",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/maven.target",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/maven.target",
+      "passed": true
+    },
+    {
+      "name": "recognition/dotnet.obj",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/dotnet.obj",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/dotnet.obj",
+      "passed": true
+    },
+    {
+      "name": "recognition/dotnet.bin",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/dotnet.bin",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/dotnet.bin",
+      "passed": true
+    },
+    {
+      "name": "recognition/npm.download",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/npm.download",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/npm.download",
+      "passed": true
+    },
+    {
+      "name": "recognition/pnpm.store",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/pnpm.store",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/pnpm.store",
+      "passed": true
+    },
+    {
+      "name": "recognition/yarn.download",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/yarn.download",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/yarn.download",
+      "passed": true
+    },
+    {
+      "name": "recognition/cargo.registry",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/cargo.registry",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/cargo.registry",
+      "passed": true
+    },
+    {
+      "name": "recognition/cargo.git",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/cargo.git",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/cargo.git",
+      "passed": true
+    },
+    {
+      "name": "recognition/rust.temporary",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/rust.temporary",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/rust.temporary",
+      "passed": true
+    },
+    {
+      "name": "recognition/pip.download",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/pip.download",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/pip.download",
+      "passed": true
+    },
+    {
+      "name": "recognition/poetry.download",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/poetry.download",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/poetry.download",
+      "passed": true
+    },
+    {
+      "name": "recognition/go.build",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/go.build",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/go.build",
+      "passed": true
+    },
+    {
+      "name": "recognition/go.modules",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/go.modules",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/go.modules",
+      "passed": true
+    },
+    {
+      "name": "recognition/gradle.global-cache",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/gradle.global-cache",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/gradle.global-cache",
+      "passed": true
+    },
+    {
+      "name": "recognition/maven.repository",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/maven.repository",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/maven.repository",
+      "passed": true
+    },
+    {
+      "name": "recognition/xcode.derived-build",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/xcode.derived-build",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/xcode.derived-build",
+      "passed": true
+    },
+    {
+      "name": "recognition/xcode.derived-index",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/xcode.derived-index",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/xcode.derived-index",
+      "passed": true
+    },
+    {
+      "name": "recognition/app.chrome.cache",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/app.chrome.cache",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/app.chrome.cache",
+      "passed": true
+    },
+    {
+      "name": "recognition/app.chromium.cache",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/app.chromium.cache",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/app.chromium.cache",
+      "passed": true
+    },
+    {
+      "name": "recognition/app.idea.caches",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/app.idea.caches",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/app.idea.caches",
+      "passed": true
+    },
+    {
+      "name": "recognition/app.xcode.index",
+      "passed": true
+    },
+    {
+      "name": "missing-owner/app.xcode.index",
+      "passed": true
+    },
+    {
+      "name": "missing-structure/app.xcode.index",
+      "passed": true
+    },
+    {
+      "name": "broken-manifest/js.next",
+      "passed": true
+    },
+    {
+      "name": "broken-manifest/rust.target",
+      "passed": true
+    },
+    {
+      "name": "broken-manifest/python.ruff",
+      "passed": true
+    },
+    {
+      "name": "broken-manifest/swift.build",
+      "passed": true
+    },
+    {
+      "name": "broken-manifest/gradle.build",
+      "passed": true
+    },
+    {
+      "name": "broken-manifest/maven.target",
+      "passed": true
+    },
+    {
+      "name": "broken-manifest/dotnet.obj",
+      "passed": true
+    },
+    {
+      "name": "nested-unrelated-boundary",
+      "passed": true
+    },
+    {
+      "name": "nested-js-does-not-inherit-parent-framework",
+      "passed": true
+    },
+    {
+      "name": "bounded-manifest/package.json",
+      "passed": true
+    },
+    {
+      "name": "bounded-manifest/Cargo.toml",
+      "passed": true
+    },
+    {
+      "name": "bounded-manifest/pyproject.toml",
+      "passed": true
+    },
+    {
+      "name": "bounded-manifest/Package.swift",
+      "passed": true
+    },
+    {
+      "name": "action-risk/modified",
+      "passed": true
+    },
+    {
+      "name": "confidence-is-not-risk/modified",
+      "passed": true
+    },
+    {
+      "name": "action-risk/offline_required",
+      "passed": true
+    },
+    {
+      "name": "confidence-is-not-risk/offline_required",
+      "passed": true
+    },
+    {
+      "name": "action-risk/protected",
+      "passed": true
+    },
+    {
+      "name": "confidence-is-not-risk/protected",
+      "passed": true
+    },
+    {
+      "name": "action-risk/active_owner",
+      "passed": true
+    },
+    {
+      "name": "confidence-is-not-risk/active_owner",
+      "passed": true
+    },
+    {
+      "name": "action-risk/source_mixed",
+      "passed": true
+    },
+    {
+      "name": "confidence-is-not-risk/source_mixed",
+      "passed": true
+    },
+    {
+      "name": "action-risk/unknown_ownership",
+      "passed": true
+    },
+    {
+      "name": "missing-evidence/version_status",
+      "passed": true
+    },
+    {
+      "name": "missing-evidence/regeneration_inputs",
+      "passed": true
+    },
+    {
+      "name": "missing-evidence/modification_status",
+      "passed": true
+    },
+    {
+      "name": "missing-evidence/network_available",
+      "passed": true
+    },
+    {
+      "name": "missing-evidence/lock_or_source_receipt",
+      "passed": true
+    },
+    {
+      "name": "custom-location-unbound",
+      "passed": true
+    },
+    {
+      "name": "custom-location-bound",
+      "passed": true
+    },
+    {
+      "name": "candidate-symlink",
+      "passed": true
+    },
+    {
+      "name": "descendant-symlink",
+      "passed": true
+    },
+    {
+      "name": "retained-state/LocalHistory",
+      "passed": true
+    },
+    {
+      "name": "retained-state/Cookies",
+      "passed": true
+    },
+    {
+      "name": "retained-state/editable.egg-link",
+      "passed": true
+    },
+    {
+      "name": "retained-state/local-artifact.pom",
+      "passed": true
+    },
+    {
+      "name": "retained-state/credentials.toml",
+      "passed": true
+    },
+    {
+      "name": "retained-state/user-document.txt",
+      "passed": true
+    },
+    {
+      "name": "missing-app-identity/app.chrome.cache",
+      "passed": true
+    },
+    {
+      "name": "missing-app-identity/app.chromium.cache",
+      "passed": true
+    },
+    {
+      "name": "missing-app-identity/app.idea.caches",
+      "passed": true
+    },
+    {
+      "name": "missing-app-identity/app.xcode.index",
+      "passed": true
+    },
+    {
+      "name": "nox-config-read-without-execution",
+      "passed": true
+    },
+    {
+      "name": "nox-sentinel-absent",
+      "passed": true
+    },
+    {
+      "name": "tree-bound-requires-review",
+      "passed": true
+    },
+    {
+      "name": "path-escape-rejected",
+      "passed": true
+    },
+    {
+      "name": "real-stdlib-venv",
+      "passed": true
+    },
+    {
+      "name": "rule-pack-rejects/shell",
+      "passed": true
+    },
+    {
+      "name": "rule-pack-rejects/selector",
+      "passed": true
+    },
+    {
+      "name": "rule-pack-rejects/max_manifest_bytes",
+      "passed": true
+    }
+  ],
+  "summary": {
+    "checks": 162,
+    "passed": 162,
+    "classification_cases": 153,
+    "recognition_false_positives": 0,
+    "missed_candidates": 0,
+    "unsafe_action_false_positives": 0,
+    "missing_owner_basename_counterexamples": 37
+  },
+  "executed_sources_sha256": {
+    "run.py": "bbfe98ac3f7ed9efa9021da1f1ff1e4c44859cb8261b0c8accd13a7b45d80c74",
+    "evaluator.py": "5176405fe35fbfdbeea4e99da76cf43d2a75703096eb910c83ecc735639545cb",
+    "rules.json": "3149976c473b36b0a20d162e14d140d26d43f6de34e280610e5e3291f2b0fdcb",
+    "sources.json": "a456ed195f1e0beb8408f7cda63ca24dbfa2f262f0ff14783059f4c00395186d",
+    "rules.schema.json": "10d2e9151c582f024144c96d6c94446d4416419b8a83ab54018c27e72bd6b748",
+    "application-inventory.json": "43276b847275f65c233c7ff90936e3d26709cf121543398150a45937e9a9eab1"
+  },
+  "limitations": [
+    "Synthetic layouts are not real application/tool version conformance.",
+    "Modification/regeneration/version bindings are explicit fixture facts, not automatically proven from filenames.",
+    "Only a stdlib venv has independently generated contents; no personal cache or installed app was inspected.",
+    "A Python predicate prototype does not establish native Swift performance or full production classification.",
+    "Application cache root derivation and real-version layout verification remain necessary."
+  ]
+}

@@ -1,0 +1,943 @@
+{
+  "environment": {
+    "FDAState": "not established; no permission settings inspected or changed",
+    "appleDevelopmentIdentityAvailable": false,
+    "architecture": "arm64",
+    "build": "26A434",
+    "codesignVerifyExitCode": 0,
+    "developerIDApplicationIdentityAvailable": false,
+    "effectiveUIDIsRoot": false,
+    "macOS": "27.0.1",
+    "signatureIsAdhoc": true,
+    "signing": "ad-hoc with hardened runtime",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "runs": [
+    {
+      "bundleIdentifier": "none",
+      "commands": [
+        {
+          "arguments": [
+            "isexcluded",
+            "-X",
+            "<FIXTURE>/direct"
+          ],
+          "durationMilliseconds": 163,
+          "exitCode": 0,
+          "name": "isexcluded-direct",
+          "stderr": "",
+          "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"<DESTINATION_URL>\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>Path</key>\n\t\t<string><FIXTURE>/direct</string>\n\t\t<key>IsExcluded</key>\n\t\t<integer>1</integer>\n\t</dict>\n</array>\n</plist>\n",
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "isexcluded",
+            "-X",
+            "<FIXTURE>/parent/child"
+          ],
+          "durationMilliseconds": 163,
+          "exitCode": 0,
+          "name": "isexcluded-inherited",
+          "stderr": "",
+          "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"<DESTINATION_URL>\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>Path</key>\n\t\t<string><FIXTURE>/parent/child</string>\n\t\t<key>IsExcluded</key>\n\t\t<integer>1</integer>\n\t</dict>\n</array>\n</plist>\n",
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "isexcluded",
+            "-X",
+            "<FIXTURE>/denied/child"
+          ],
+          "durationMilliseconds": 92,
+          "exitCode": 0,
+          "name": "isexcluded-denied",
+          "stderr": "",
+          "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"<DESTINATION_URL>\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>Path</key>\n\t\t<string><FIXTURE>/denied/child</string>\n\t\t<key>IsExcluded</key>\n\t\t<integer>0</integer>\n\t</dict>\n</array>\n</plist>\n",
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "destinationinfo",
+            "-X"
+          ],
+          "durationMilliseconds": 103,
+          "exitCode": 0,
+          "name": "destinationinfo",
+          "propertyListShape": {
+            "Destinations": [
+              {
+                "ID": "string",
+                "Kind": "string",
+                "LastDestination": "numberOrBoolean",
+                "Name": "string",
+                "URL": "string"
+              }
+            ]
+          },
+          "stderr": "",
+          "stdoutBytes": 598,
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "latestbackup",
+            "-t"
+          ],
+          "durationMilliseconds": 10200,
+          "exitCode": 15,
+          "name": "latestbackup",
+          "stderr": "",
+          "stdout": "",
+          "timedOut": true
+        },
+        {
+          "arguments": [
+            "listbackups",
+            "-t"
+          ],
+          "durationMilliseconds": 10185,
+          "exitCode": 15,
+          "name": "listbackups",
+          "stderr": "",
+          "stdout": "",
+          "timedOut": true
+        }
+      ],
+      "euidIsRoot": false,
+      "launcherExitCode": 0,
+      "mode": "cli-linked",
+      "mutations": [
+        {
+          "OSStatus": 0,
+          "entry": "direct",
+          "excludeByPath": false,
+          "excluded": true
+        },
+        {
+          "OSStatus": 0,
+          "entry": "parent",
+          "excludeByPath": false,
+          "excluded": true
+        },
+        {
+          "OSStatus": 0,
+          "entry": "parent/child",
+          "excludeByPath": false,
+          "excluded": false
+        },
+        {
+          "OSStatus": 0,
+          "entry": "parent",
+          "excludeByPath": false,
+          "excluded": false
+        },
+        {
+          "OSStatus": 0,
+          "entry": "renamed",
+          "excludeByPath": false,
+          "excluded": false
+        }
+      ],
+      "observations": [
+        {
+          "entry": "ordinary",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "direct",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "absent/child",
+          "lstatErrno": 2,
+          "lstatResult": -1,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "nonexistent",
+          "readAccessErrno": 2,
+          "readAccessResult": -1,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 2,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "direct",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "direct-sticky",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 0,
+          "stickyAttributeSize": 61
+        },
+        {
+          "entry": "parent",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "ancestor-sticky",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 0,
+          "stickyAttributeSize": 61
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "ancestor-sticky",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "child-inclusion-under-excluded-parent",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "ancestor-cleared",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "renamed",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "sticky-after-rename",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 0,
+          "stickyAttributeSize": 61
+        },
+        {
+          "entry": "renamed",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "sticky-cleared",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "denied/child",
+          "lstatErrno": 13,
+          "lstatResult": -1,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "denied-ancestor",
+          "readAccessErrno": 13,
+          "readAccessResult": -1,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 13,
+          "stickyAttributeSize": -1
+        }
+      ],
+      "osVersion": "Version 27.0.1 (Build 26A434)",
+      "schemaVersion": 1,
+      "unverified": [
+        "Developer ID",
+        "Full Disk Access state",
+        "privacy revocation",
+        "private containers",
+        "isolated backup destination",
+        "root helper",
+        "fixed-path/volume mutations"
+      ]
+    },
+    {
+      "bundleIdentifier": "org.dirlume.spike.access-probe",
+      "commands": [
+        {
+          "arguments": [
+            "isexcluded",
+            "-X",
+            "<FIXTURE>/direct"
+          ],
+          "durationMilliseconds": 161,
+          "exitCode": 0,
+          "name": "isexcluded-direct",
+          "stderr": "",
+          "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"<DESTINATION_URL>\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>Path</key>\n\t\t<string><FIXTURE>/direct</string>\n\t\t<key>IsExcluded</key>\n\t\t<integer>1</integer>\n\t</dict>\n</array>\n</plist>\n",
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "isexcluded",
+            "-X",
+            "<FIXTURE>/parent/child"
+          ],
+          "durationMilliseconds": 151,
+          "exitCode": 0,
+          "name": "isexcluded-inherited",
+          "stderr": "",
+          "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"<DESTINATION_URL>\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>Path</key>\n\t\t<string><FIXTURE>/parent/child</string>\n\t\t<key>IsExcluded</key>\n\t\t<integer>1</integer>\n\t</dict>\n</array>\n</plist>\n",
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "isexcluded",
+            "-X",
+            "<FIXTURE>/denied/child"
+          ],
+          "durationMilliseconds": 105,
+          "exitCode": 0,
+          "name": "isexcluded-denied",
+          "stderr": "",
+          "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"<DESTINATION_URL>\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>Path</key>\n\t\t<string><FIXTURE>/denied/child</string>\n\t\t<key>IsExcluded</key>\n\t\t<integer>0</integer>\n\t</dict>\n</array>\n</plist>\n",
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "destinationinfo",
+            "-X"
+          ],
+          "durationMilliseconds": 104,
+          "exitCode": 0,
+          "name": "destinationinfo",
+          "propertyListShape": {
+            "Destinations": [
+              {
+                "ID": "string",
+                "Kind": "string",
+                "LastDestination": "numberOrBoolean",
+                "Name": "string",
+                "URL": "string"
+              }
+            ]
+          },
+          "stderr": "",
+          "stdoutBytes": 598,
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "latestbackup",
+            "-t"
+          ],
+          "durationMilliseconds": 10174,
+          "exitCode": 15,
+          "name": "latestbackup",
+          "stderr": "",
+          "stdout": "",
+          "timedOut": true
+        },
+        {
+          "arguments": [
+            "listbackups",
+            "-t"
+          ],
+          "durationMilliseconds": 10171,
+          "exitCode": 15,
+          "name": "listbackups",
+          "stderr": "",
+          "stdout": "",
+          "timedOut": true
+        }
+      ],
+      "euidIsRoot": false,
+      "launcherExitCode": 0,
+      "mode": "app-direct",
+      "mutations": [
+        {
+          "OSStatus": 0,
+          "entry": "direct",
+          "excludeByPath": false,
+          "excluded": true
+        },
+        {
+          "OSStatus": 0,
+          "entry": "parent",
+          "excludeByPath": false,
+          "excluded": true
+        },
+        {
+          "OSStatus": 0,
+          "entry": "parent/child",
+          "excludeByPath": false,
+          "excluded": false
+        },
+        {
+          "OSStatus": 0,
+          "entry": "parent",
+          "excludeByPath": false,
+          "excluded": false
+        },
+        {
+          "OSStatus": 0,
+          "entry": "renamed",
+          "excludeByPath": false,
+          "excluded": false
+        }
+      ],
+      "observations": [
+        {
+          "entry": "ordinary",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "direct",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "absent/child",
+          "lstatErrno": 2,
+          "lstatResult": -1,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "nonexistent",
+          "readAccessErrno": 2,
+          "readAccessResult": -1,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 2,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "direct",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "direct-sticky",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 0,
+          "stickyAttributeSize": 61
+        },
+        {
+          "entry": "parent",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "ancestor-sticky",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 0,
+          "stickyAttributeSize": 61
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "ancestor-sticky",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "child-inclusion-under-excluded-parent",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "ancestor-cleared",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "renamed",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "sticky-after-rename",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 0,
+          "stickyAttributeSize": 61
+        },
+        {
+          "entry": "renamed",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "sticky-cleared",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "denied/child",
+          "lstatErrno": 13,
+          "lstatResult": -1,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "denied-ancestor",
+          "readAccessErrno": 13,
+          "readAccessResult": -1,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 13,
+          "stickyAttributeSize": -1
+        }
+      ],
+      "osVersion": "Version 27.0.1 (Build 26A434)",
+      "schemaVersion": 1,
+      "unverified": [
+        "Developer ID",
+        "Full Disk Access state",
+        "privacy revocation",
+        "private containers",
+        "isolated backup destination",
+        "root helper",
+        "fixed-path/volume mutations"
+      ]
+    },
+    {
+      "bundleIdentifier": "org.dirlume.spike.access-probe",
+      "commands": [
+        {
+          "arguments": [
+            "isexcluded",
+            "-X",
+            "<FIXTURE>/direct"
+          ],
+          "durationMilliseconds": 168,
+          "exitCode": 0,
+          "name": "isexcluded-direct",
+          "stderr": "",
+          "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"<DESTINATION_URL>\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>Path</key>\n\t\t<string><FIXTURE>/direct</string>\n\t\t<key>IsExcluded</key>\n\t\t<integer>1</integer>\n\t</dict>\n</array>\n</plist>\n",
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "isexcluded",
+            "-X",
+            "<FIXTURE>/parent/child"
+          ],
+          "durationMilliseconds": 167,
+          "exitCode": 0,
+          "name": "isexcluded-inherited",
+          "stderr": "",
+          "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"<DESTINATION_URL>\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>Path</key>\n\t\t<string><FIXTURE>/parent/child</string>\n\t\t<key>IsExcluded</key>\n\t\t<integer>1</integer>\n\t</dict>\n</array>\n</plist>\n",
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "isexcluded",
+            "-X",
+            "<FIXTURE>/denied/child"
+          ],
+          "durationMilliseconds": 92,
+          "exitCode": 0,
+          "name": "isexcluded-denied",
+          "stderr": "",
+          "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"<DESTINATION_URL>\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>Path</key>\n\t\t<string><FIXTURE>/denied/child</string>\n\t\t<key>IsExcluded</key>\n\t\t<integer>0</integer>\n\t</dict>\n</array>\n</plist>\n",
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "destinationinfo",
+            "-X"
+          ],
+          "durationMilliseconds": 91,
+          "exitCode": 0,
+          "name": "destinationinfo",
+          "propertyListShape": {
+            "Destinations": [
+              {
+                "ID": "string",
+                "Kind": "string",
+                "LastDestination": "numberOrBoolean",
+                "Name": "string",
+                "URL": "string"
+              }
+            ]
+          },
+          "stderr": "",
+          "stdoutBytes": 598,
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "latestbackup",
+            "-t"
+          ],
+          "durationMilliseconds": 1171,
+          "exitCode": 80,
+          "name": "latestbackup",
+          "stderr": "tmutil: latestbackup requires Full Disk Access privileges.\nTo allow this operation, select Full Disk Access in the Privacy\ntab of the Security & Privacy preference pane, and add Terminal\nto the list of applications which are allowed Full Disk Access.\n",
+          "stdout": "",
+          "timedOut": false
+        },
+        {
+          "arguments": [
+            "listbackups",
+            "-t"
+          ],
+          "durationMilliseconds": 7616,
+          "exitCode": 80,
+          "name": "listbackups",
+          "stderr": "tmutil: listbackups requires Full Disk Access privileges.\nTo allow this operation, select Full Disk Access in the Privacy\ntab of the Security & Privacy preference pane, and add Terminal\nto the list of applications which are allowed Full Disk Access.\n",
+          "stdout": "",
+          "timedOut": false
+        }
+      ],
+      "euidIsRoot": false,
+      "launcherExitCode": 0,
+      "mode": "app-launch-services",
+      "mutations": [
+        {
+          "OSStatus": 0,
+          "entry": "direct",
+          "excludeByPath": false,
+          "excluded": true
+        },
+        {
+          "OSStatus": 0,
+          "entry": "parent",
+          "excludeByPath": false,
+          "excluded": true
+        },
+        {
+          "OSStatus": 0,
+          "entry": "parent/child",
+          "excludeByPath": false,
+          "excluded": false
+        },
+        {
+          "OSStatus": 0,
+          "entry": "parent",
+          "excludeByPath": false,
+          "excluded": false
+        },
+        {
+          "OSStatus": 0,
+          "entry": "renamed",
+          "excludeByPath": false,
+          "excluded": false
+        }
+      ],
+      "observations": [
+        {
+          "entry": "ordinary",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "direct",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "baseline",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "absent/child",
+          "lstatErrno": 2,
+          "lstatResult": -1,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "nonexistent",
+          "readAccessErrno": 2,
+          "readAccessResult": -1,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 2,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "direct",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "direct-sticky",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 0,
+          "stickyAttributeSize": 61
+        },
+        {
+          "entry": "parent",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "ancestor-sticky",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 0,
+          "stickyAttributeSize": 61
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "ancestor-sticky",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "child-inclusion-under-excluded-parent",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "parent/child",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "ancestor-cleared",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "renamed",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": true,
+          "phase": "sticky-after-rename",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": true,
+          "stickyAttributeErrno": 0,
+          "stickyAttributeSize": 61
+        },
+        {
+          "entry": "renamed",
+          "lstatErrno": 0,
+          "lstatResult": 0,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "sticky-cleared",
+          "readAccessErrno": 0,
+          "readAccessResult": 0,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 93,
+          "stickyAttributeSize": -1
+        },
+        {
+          "entry": "denied/child",
+          "lstatErrno": 13,
+          "lstatResult": -1,
+          "nativeExcludeByPath": false,
+          "nativeExcluded": false,
+          "phase": "denied-ancestor",
+          "readAccessErrno": 13,
+          "readAccessResult": -1,
+          "resourceExcluded": false,
+          "stickyAttributeErrno": 13,
+          "stickyAttributeSize": -1
+        }
+      ],
+      "osVersion": "Version 27.0.1 (Build 26A434)",
+      "schemaVersion": 1,
+      "unverified": [
+        "Developer ID",
+        "Full Disk Access state",
+        "privacy revocation",
+        "private containers",
+        "isolated backup destination",
+        "root helper",
+        "fixed-path/volume mutations"
+      ]
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,237 @@
+{
+  "aggregate_build_ms" : 2537.8709578514099,
+  "aggregate_correct" : true,
+  "cancellation" : {
+    "expected_code" : 9,
+    "milliseconds" : 130.94287490844727,
+    "progress_interval" : 1000,
+    "requested_after_ms" : 50,
+    "sqlite_code" : 9
+  },
+  "concurrent_ingest" : {
+    "commits" : 50,
+    "errors" : [
+
+    ],
+    "generation_isolation" : true,
+    "milliseconds" : 507.52129101753235,
+    "new_rows" : 50000,
+    "read_p95_ms" : 0.41279196739196777,
+    "read_samples" : 194
+  },
+  "config" : {
+    "ingest_batch_rows" : 10000,
+    "journal_mode" : "WAL",
+    "main_cache_KiB" : 32768,
+    "mmap_size" : 0,
+    "query_page_rows" : 200,
+    "synchronous" : "NORMAL",
+    "temp_store" : "FILE",
+    "writer_cache_KiB" : 8192
+  },
+  "database_bytes" : 190050304,
+  "delta_invalidation" : {
+    "ancestor_rows" : 2,
+    "correct" : true,
+    "milliseconds" : 0.20816707611083984
+  },
+  "directories" : 10000,
+  "elapsed_ms" : 39258.013666152954,
+  "entries" : 1000000,
+  "file_count_correct" : true,
+  "fixture" : {
+    "deep_chain_depth" : 512,
+    "generation" : 1,
+    "hardlink_like_object_fraction" : 0.01,
+    "kind" : "generated database rows; no filesystem enumeration",
+    "long_unicode_name_fraction" : 0.10000000000000001,
+    "selected_overlapping_roots" : [
+      1,
+      514,
+      1000
+    ],
+    "wide_parent" : 514
+  },
+  "index_ms" : 16955.393500089645,
+  "ingest_ms" : 5907.9893329143524,
+  "limits" : [
+    "warm query\/cache-relative first samples; not disk-cold",
+    "raw SQLite adapter, not GRDB",
+    "representative row schema; not all normalized observation tables",
+    "layout\/hit testing is headless, not input-to-display or accessibility latency",
+    "dirty ancestor delta is fixture-local, not a live filesystem rescan"
+  ],
+  "overlapping_roots" : {
+    "canonical_roots" : [
+      1
+    ],
+    "naive_visits" : 1320132,
+    "normalized_root_files" : 990000
+  },
+  "peak_after_indexes_bytes" : 212156416,
+  "peak_after_ingest_bytes" : 42532864,
+  "process_peak_rss_bytes" : 246562816,
+  "query_plans" : {
+    "aggregate_lookup" : [
+      [
+        "2",
+        "0",
+        "33",
+        "SEARCH aggregate USING INTEGER PRIMARY KEY (rowid=?)"
+      ]
+    ],
+    "filtered_page" : [
+      [
+        "5",
+        "0",
+        "183",
+        "SEARCH entry USING INDEX filtered (generation=? AND kind=? AND classification=? AND policy=?)"
+      ]
+    ],
+    "folder_name_page" : [
+      [
+        "5",
+        "0",
+        "91",
+        "SEARCH entry USING INDEX children_name (generation=? AND parent_id=?)"
+      ]
+    ],
+    "folder_size_page" : [
+      [
+        "5",
+        "0",
+        "90",
+        "SEARCH entry USING INDEX children_size (generation=? AND parent_id=?)"
+      ]
+    ],
+    "keyset_late_page" : [
+      [
+        "5",
+        "0",
+        "72",
+        "SEARCH entry USING INDEX children_size (generation=? AND parent_id=? AND logical<?)"
+      ]
+    ],
+    "largest_page" : [
+      [
+        "5",
+        "0",
+        "212",
+        "SEARCH entry USING INDEX largest (generation=? AND kind=?)"
+      ]
+    ],
+    "offset_250k_page" : [
+      [
+        "8",
+        "0",
+        "90",
+        "SEARCH entry USING INDEX children_size (generation=? AND parent_id=?)"
+      ]
+    ],
+    "wide_covering_sum" : [
+      [
+        "3",
+        "0",
+        "78",
+        "SEARCH entry USING COVERING INDEX children_size (generation=? AND parent_id=?)"
+      ]
+    ],
+    "wide_subtree_raw_sum" : [
+      [
+        "4",
+        "0",
+        "90",
+        "SEARCH entry USING INDEX children_size (generation=? AND parent_id=?)"
+      ]
+    ]
+  },
+  "query_timings" : {
+    "aggregate_lookup" : {
+      "first_ms" : 0.011584043502807617,
+      "p50_ms" : 0.0039999485015869141,
+      "p95_ms" : 0.0057921409606933594,
+      "rows" : 1,
+      "warm_samples" : 30
+    },
+    "filtered_page" : {
+      "first_ms" : 0.32879185676574707,
+      "p50_ms" : 0.085124969482421875,
+      "p95_ms" : 0.10666608810424805,
+      "rows" : 200,
+      "warm_samples" : 30
+    },
+    "folder_name_page" : {
+      "first_ms" : 0.10045790672302246,
+      "p50_ms" : 0.065541982650756836,
+      "p95_ms" : 0.07050013542175293,
+      "rows" : 200,
+      "warm_samples" : 30
+    },
+    "folder_size_page" : {
+      "first_ms" : 0.40775012969970703,
+      "p50_ms" : 0.10020804405212402,
+      "p95_ms" : 0.18133282661437988,
+      "rows" : 200,
+      "warm_samples" : 30
+    },
+    "keyset_late_page" : {
+      "first_ms" : 0.35979199409484863,
+      "p50_ms" : 0.10750007629394531,
+      "p95_ms" : 0.1184999942779541,
+      "rows" : 200,
+      "warm_samples" : 30
+    },
+    "largest_page" : {
+      "first_ms" : 0.24408292770385742,
+      "p50_ms" : 0.096125125885009766,
+      "p95_ms" : 0.1324160099029541,
+      "rows" : 200,
+      "warm_samples" : 30
+    },
+    "offset_250k_page" : {
+      "first_ms" : 242.29183292388916,
+      "p50_ms" : 5.1611671447753906,
+      "p95_ms" : 5.4911670684814453,
+      "rows" : 200,
+      "warm_samples" : 3
+    },
+    "wide_covering_sum" : {
+      "first_ms" : 9.3928749561309814,
+      "p50_ms" : 109.67262482643127,
+      "p95_ms" : 201.19545888900757,
+      "rows" : 1,
+      "warm_samples" : 3
+    },
+    "wide_subtree_raw_sum" : {
+      "first_ms" : 1802.5350000858307,
+      "p50_ms" : 2597.9522919654846,
+      "p95_ms" : 3165.3608329296112,
+      "rows" : 1,
+      "warm_samples" : 3
+    }
+  },
+  "recursive_subtree" : {
+    "milliseconds" : 2898.5502078533173,
+    "result" : [
+      [
+        "1044016094738",
+        "651948"
+      ]
+    ],
+    "root" : 2
+  },
+  "schema_ms" : 2.3078751564025879,
+  "schema_version" : 1,
+  "sqlite_source_id" : "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+  "sqlite_version" : "3.54.0",
+  "tied_key_control" : true,
+  "treemap" : {
+    "geometry_correct" : true,
+    "hidden_remainder_bytes" : 171087313631,
+    "hit_test_p95_ms" : 0.83956416845321657,
+    "layout_p95_ms" : 0.033582925796508789,
+    "scope_total_bytes" : 528457443950,
+    "visible_nodes" : 2048
+  },
+  "wide_aggregate_correct" : true
+}

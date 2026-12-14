@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "appVersion": "1.0.0",
+  "platform": {
+    "minimumMacOS": "15.0",
+    "architecture": "arm64",
+    "swiftLanguageMode": "6",
+    "testedOS": "27.2.1"
+  },
+  "indexSchema": 3,
+  "rulePack": "1.3.0",
+  "ruleFamilies": [
+    "javascript",
+    "rust",
+    "python",
+    "swift",
+    "xcode",
+    "go",
+    "gradle",
+    "maven",
+    "dotnet",
+    "chrome",
+    "chromium",
+    "intellij",
+    "homebrew",
+    "uv",
+    "playwright"
+  ],
+  "classification": {
+    "actionEligibility": "reviewRequired",
+    "typedSignatures": [
+      "CPython 3.12\u20133.15 pinned release tag/magic, full header flags and adjacent source",
+      "JVM class signature",
+      "cacache index-v5/content-v2 checksum/integrity",
+      "pnpm v11 SQLite index and file roles",
+      "Homebrew download-key filename and regular-file role (not payload integrity)",
+      "Gradle/Go/Maven regular artifacts with ZIP/POM/module-header evidence; no full payload integrity",
+      "uv regular cache tag/lock, archive-v0 and wheels-v6/v7 buckets; no payload integrity",
+      "Playwright registry/completion markers and current mac-arm64/mac-x64 Chromium/headless executable path/header; no payload integrity"
+    ],
+    "applicationVersionConformance": "requires controlled fresh-profile evidence",
+    "safari": "inventory candidate, no actionable rule",
+    "cacheDiscovery": "Conventional/environment Go build and module-download roles, npm, Cargo, pip, pnpm, Homebrew, narrow Gradle downloads, Maven mixed state, standard Chrome/Chromium profile cache subtrees, uv and Playwright managed roots; no producer commands",
+    "applicationState": "Maven local repository may contain unique unpublished artifacts; recognition produces no cleanup suggestion",
+    "toolManagedCaches": "uv shared caches and supported Playwright Chromium installations; toolMaintenance findings, no generic cleanup/Spotlight suggestions; direct app Trash planning/execution refused for recognized overlaps",
+    "diagnostics": "On-demand inspection reasons; full indexed classification keeps its lightweight classification-only API",
+    "indexPerformance": "Cheap path candidate prefilter before payload/metadata work; direct native walks when no overrides exist; exact manifest lookup plus bounded wildcard matching; CLI --profile separates index/filter, metadata, rules, persistence and output"
+  },
+  "duplicates": {
+    "definition": "dirlume-forks-v1",
+    "algorithm": "SHA-256",
+    "metadata": "mode, ownership, flags, bounded xattrs and extended ACL",
+    "onlineOnly": "skipped"
+  },
+  "actions": {
+    "filesystems": [
+      "apfs",
+      "hfs"
+    ],
+    "maximumManifestEntries": 10000,
+    "permanentDeletion": false,
+    "capturesAreContentSnapshots": false,
+    "quiescenceRequired": true,
+    "packagesCloudHardlinks": "manual review",
+    "durability": "atomic journal replacement, fsync and attempted F_FULLFSYNC; power-loss validation remains open",
+    "maximumOperations": 256,
+    "maximumPlanManifestEntries": 20000,
+    "maximumPlanBytes": 16777216,
+    "journalFormat": 2,
+    "journalStorage": "One immutable plan with digest-bound compact operation outcomes; legacy embedded plans remain readable",
+    "toolManagedCaches": "Direct app Trash planning/execution refuses freshly recognized root/descendant/ancestor overlaps; unsupported or unresolved roles are not exhaustively protected"
+  },
+  "releaseCertification": "pending signed/privacy/provider/accessibility/human/full-application evidence",
+  "scan": {
+    "nativeBackend": "local APFS getattrlistbulk",
+    "snapshotFormat": 2,
+    "workerLimit": [
+      1,
+      32
+    ],
+    "automaticLimit": 8,
+    "bulkMetadataReaderCap": 4,
+    "attributeBufferBytes": 262144,
+    "attributeBatchCapacity": 4096,
+    "supportingDetails": "Package/provider URL properties refresh on inspection; actions obtain fresh full metadata",
+    "fallback": "Conservative observer for unsupported roots, parent/volume queries or filesystems",
+    "publication": "SHA-256, file fsync, exclusive rename, directory fsync before catalog completion",
+    "checkpointIntervalSeconds": 60,
+    "checkpointRecovery": "Validated provisional observations, interrupted scope, no automatic resume",
+    "retention": "New installations keep the latest completed usable scan; failed/cancelled refreshes preserve it; saved pins and unresolved recovery references retained; existing retention choices preserved",
+    "checkpointPolicy": "Append only newly observed records/names and earlier-directory error updates in SHA-256 chained, ordered payload/commit frames; 60-second adaptive cadence; a failed periodic save disables further saves without failing healthy collection",
+    "checkpointFormat": "append-only recovery journal v1; legacy observation-checkpoint v1 and indexed v2 checkpoints remain recoverable; completed snapshot format remains v2",
+    "completedWithWarnings": "Finalized observations with local collection warnings are usable when something below the selected roots was observed; interrupted/cancelled/failed/root-only unavailable scopes retain fallback. Post-scan retention failure never discards a completed result.",
+    "observationStorage": "Record buffers stay on the heap through a 256 MiB allocation budget; larger buffers spill to preallocated unlinked local APFS work files; name buffers use a 64 MiB budget; unsupported allocation backends retain heap storage",
+    "memoryLimits": "Work and read mappings recycle in bounded passes; sorting uses compact keys. Index arrays, name sort keys, allocator caches and active pages still grow with workload; not a fixed process RAM limit.",
+    "journalRecovery": "Only complete verified prefix frames are reconstructed. A short incomplete final frame is ignored; complete corrupt, reordered, cross-generation or invalid-path frames prevent promotion. No scan resumption."
+  },
+  "spotlight": {
+    "suggestionKind": "spotlightExclusionReview",
+    "minimumMeasuredUniqueFiles": 1000,
+    "ranking": "Observed file count descending; indexing activity, churn and savings unmeasured",
+    "filesystems": [
+      "apfs",
+      "hfs"
+    ],
+    "scanScope": "Completed finalized counts, contextual generated/dependency/cache/temporary roles",
+    "excludedScopes": "Broad/system/user roots, hidden/noindex paths, known packages/providers, unknown counts or identity",
+    "policyAction": "Manual System Settings > Spotlight > Search Privacy handoff only",
+    "settingsNavigation": "Best-effort installed Spotlight extension link, fallback to System Settings; manual walkthrough pending",
+    "statusesEmitted": [
+      "unknown",
+      "userConfirmed"
+    ],
+    "verifiedPolicyReader": false,
+    "manualReceiptBinding": "Exact path, object, volume and boot; fresh folder validation before review/record",
+    "historySchema": 1,
+    "maximumReviews": 10000,
+    "maximumHistoryBytes": 8388608,
+    "searchAbsenceProvesExclusion": false,
+    "changesBackupPolicy": false,
+    "scanTimeQueries": false
+  },
+  "startup": {
+    "firstLaunch": "Home-preselected location chooser",
+    "returningLaunch": "Rescan remembered available local location once per app process; configurable",
+    "explicitFolderOpen": "Overrides remembered scope; cancels and queues after an active scan",
+    "unavailableOrCancelled": "Dated read-only completed-scan fallback, location choice and explicit refresh",
+    "automaticWork": "Metadata scan, then cancellable per-context-bounded classification; no duplicate hashing or repository inspection",
+    "cachedChanges": "Fresh scan required before action or Spotlight review"
+  },
+  "browser": {
+    "defaultMeasure": "Reported allocated bytes, labeled Size on disk",
+    "sorting": "Clickable Name and measure headers, both directions, query-bound paging",
+    "treemap": "Independent unfiltered top-200 folder summary plus measured Other items remainder; independent of table pages and filters",
+    "inspector": "Collapsible side pane in wide windows, details popover below 1000 points of browser width",
+    "minimumWindowPoints": [
+      1000,
+      680
+    ],
+    "defaultWindowPoints": [
+      1280,
+      820
+    ]
+  },
+  "homebrewCleanup": {
+    "rule": "homebrew.downloads",
+    "scope": "Exact downloads subtree under conventional, environment-configured or explicitly bound cache roots; SHA-256-shaped filenames and regular-file roles, not content integrity",
+    "automaticWork": "No producer commands during discovery or classification",
+    "previewArguments": [
+      "cleanup",
+      "--dry-run"
+    ],
+    "controls": [
+      "Explicit executable selection",
+      "Selected HOMEBREW_CACHE",
+      "HOMEBREW_NO_AUTO_UPDATE=1",
+      "HOMEBREW_NO_ANALYTICS=1",
+      "HOMEBREW_NO_AUTOREMOVE=1",
+      "Controlled copied environment"
+    ],
+    "execution": "Dry-run only in Dirlume; actual cleanup command copied for external review/execution",
+    "effects": "Can include old installed versions/logs/links outside the download cache; no Dirlume Trash recovery",
+    "previewTimeoutSeconds": 60,
+    "maximumStdoutBytes": 2097152,
+    "maximumStderrBytes": 65536
+  }
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Dirlume</string>
+<key>CFBundleDisplayName</key><string>Dirlume</string>
+<key>CFBundleIdentifier</key><string>de.convexio.dirlume</string>
+<key>CFBundleExecutable</key><string>Dirlume</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSMinimumSystemVersion</key><string>15.0</string>
+<key>LSArchitecturePriority</key><array><string>arm64</string></array>
+<key>CFBundleDocumentTypes</key><array><dict>
+<key>CFBundleTypeName</key><string>Folder</string>
+<key>CFBundleTypeRole</key><string>Viewer</string>
+<key>LSHandlerRank</key><string>Alternate</string>
+<key>LSItemContentTypes</key><array><string>public.folder</string></array>
+</dict></array>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSDocumentsFolderUsageDescription</key><string>Dirlume scans folders you select to explain disk usage and backup evidence.</string>
+<key>NSDesktopFolderUsageDescription</key><string>Dirlume scans selected Desktop folders.</string>
+<key>NSDownloadsFolderUsageDescription</key><string>Dirlume scans selected Downloads folders.</string>
+<key>NSRemovableVolumesUsageDescription</key><string>Dirlume scans selected removable volumes to explain disk usage.</string>
+<key>NSNetworkVolumesUsageDescription</key><string>Dirlume scans selected network folders with explicit incomplete and offline states.</string>
+</dict></plist>

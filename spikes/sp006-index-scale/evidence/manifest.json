@@ -1,0 +1,25 @@
+{
+  "artifact_sha256": {
+    "environment.json": "4b5618cd99823e7e681ac386e30d7b01e3e33974a531421e5910525479c0b6c7",
+    "grdb-1000000.json": "9efde0024ccf5753b4e9d8419c2a582f840acbe93fc26d4e84bdcf1cda2d3f16",
+    "grdb-5000000.json": "6e44f586fa90d9200d93aa1d9eb1070306d684f7cb6bf709b195da7c541fbd13",
+    "index-1000000.json": "a30bc5359d094fd017a92961fac1d7fb8f6c4ac91d4b9dd9dbdcf261672ad98d",
+    "index-5000000.json": "c5110ced71059f80818b29dc20e307e81493372fcb46bc6a3e918cb5bdb402c2",
+    "table-appkit-200.png": "c88694a0b102b51c17833b69f670d0d3beea749366cc4c3b5aa1efc352b7ca63",
+    "table-appkit-2000.png": "c88694a0b102b51c17833b69f670d0d3beea749366cc4c3b5aa1efc352b7ca63",
+    "table-swiftui-200.png": "8829aaee8c03dd8f0f3719bfaa380f63d3e71f63623404ca5400aff0164f38e3",
+    "table-swiftui-2000.png": "8829aaee8c03dd8f0f3719bfaa380f63d3e71f63623404ca5400aff0164f38e3",
+    "treemap-appkit.png": "9af70ba0eb44ab69ab2af3176c8fe5aecd8a009b541988e9d8a984673d2930de",
+    "treemap-swiftui.png": "09012e095db1fd6e26723b3911bc2efc421b0992a99f75f718a9ed55305aac6d",
+    "views-build-overlap.json": "a75caf0a875ec8d873b6cafe030b3b45ecf0800cda3fafae766b4b78f8c5327c",
+    "views.json": "0714614f6048ca8ba451803fb7a10ea10f6e66e7d17be801a6dd7322a754144c"
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "GRDBProbe.swift": "8c1cbb53d6834bbf35c62c3ea38e0844fa17c5033a075d44dcd2780c496e4f2c",
+    "IndexProbe.swift": "ea0233aacc5a0547ccb11c999964bb451d69ea1e9daa04e67e0abcbad876d96a",
+    "ViewProbe.swift": "4292d29aa5e8ecb5da94f1046a45cedefe2f2d50a070c5a168ebeea713b3bd48",
+    "run.py": "6edb557f15288ebaeb0265303218bcd10006fe4843b248d5842943c045bb2f18",
+    "verify.py": "42e49ed25e81cbea8d4288d14841af6a1f5afbfd3a06413da052980fcdd5d3eb"
+  }
+}

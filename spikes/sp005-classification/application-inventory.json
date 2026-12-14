@@ -1,0 +1,62 @@
+{
+  "inventory_version": "sp005.1",
+  "apps": [
+    {
+      "name": "Apple Xcode",
+      "owner": "com.apple.dt.Xcode",
+      "candidate": "Bound DerivedData project Index.noindex or Build/Intermediates.noindex",
+      "rule_ids": [
+        "app.xcode.index",
+        "xcode.derived-index",
+        "xcode.derived-build"
+      ],
+      "documentation_boundary": "Apple build settings / explicit DerivedData binding; subtree layout remains fixture-only",
+      "retained_data": "Archives, dSYM, diagnostics, project sources and unknown DerivedData subtrees",
+      "default_action": "manual review"
+    },
+    {
+      "name": "Google Chrome",
+      "owner": "com.google.Chrome",
+      "candidate": "Bound profile cache root / Cache subtree",
+      "rule_ids": [
+        "app.chrome.cache"
+      ],
+      "documentation_boundary": "Chromium user_data_dir current documentation, synthetic Cache_Data fixture only",
+      "retained_data": "Profile history, cookies, logins, bookmarks and custom profile/cache colocation",
+      "default_action": "manual review"
+    },
+    {
+      "name": "Chromium",
+      "owner": "org.chromium.Chromium",
+      "candidate": "Bound profile cache root / Cache subtree",
+      "rule_ids": [
+        "app.chromium.cache"
+      ],
+      "documentation_boundary": "Chromium user_data_dir current documentation, synthetic Cache_Data fixture only",
+      "retained_data": "Same profile/state distinction as Chrome",
+      "default_action": "manual review"
+    },
+    {
+      "name": "IntelliJ IDEA",
+      "owner": "com.jetbrains.intellij",
+      "candidate": "Bound system directory / caches subtree",
+      "rule_ids": [
+        "app.idea.caches"
+      ],
+      "documentation_boundary": "IntelliJ 2026.2 docs; synthetic subdirectory only",
+      "retained_data": "LocalHistory, configuration, plugins, JCEF cookies and the rest of system root",
+      "default_action": "manual review"
+    },
+    {
+      "name": "Apple Safari",
+      "owner": "com.apple.Safari",
+      "candidate": "No hard-coded actionable subtree yet",
+      "rule_ids": [],
+      "documentation_boundary": "Apple cache-directory semantics only; no Safari 27 cache-layout fixture verified",
+      "retained_data": "Website data, profiles, cookies, state and shared containers",
+      "default_action": "unresolved inventory candidate; no cleanup rule"
+    }
+  ],
+  "real_binary_versions_tested": [],
+  "fixture_layout_version": "synthetic-v1"
+}

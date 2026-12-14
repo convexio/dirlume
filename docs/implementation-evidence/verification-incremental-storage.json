@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-10-28T10:05:05.965225+00:00",
+  "baseCommit": "63dd2f8c139e6055bc422c0992911fd4124614ae",
+  "environment": {
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "build": "26A434",
+    "cpu": "Apple M4 Max",
+    "physicalMemoryBytes": 137438953472,
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+  },
+  "scope": "Append-only recovery and large-observation/read residency. Owned mutation/recovery fixtures; authorized read-only Home metadata scan and classification into a separate private test catalog. No cleanup, action-executor/rule changes, user-catalog replacement or provider hydration.",
+  "changes": [
+    "256 MiB scanner record and 64 MiB name allocation budgets, spilling to preallocated immediately unlinked private local APFS work files; unsupported backends keep heap storage",
+    "Bounded work/read mapping replacement; compact numeric/parent/name/hard-link keys, stable browse orders and deterministic hard-link ownership",
+    "Append-only SHA-256 chained frames for newly observed records/names and earlier-directory error patches; ordered payload/footer fsync and exclusive initial publication",
+    "Recovery ignores only a physically short last frame after a committed prefix; complete corrupt/reordered/cross-generation/invalid-path/topology frames prevent promotion",
+    "Legacy observation-v1/indexed-v2 checkpoint recovery and completed snapshot v2/schema 3 compatibility, provisional interrupted status and recovered-ID reservation",
+    "Periodic IO failure remains nonfatal with 60-second adaptive cadence; final durable publication required",
+    "SQLite mapped values copied with SQLITE_TRANSIENT before cursor-triggered map replacement; tested with interleaved cursors",
+    "Updated recovery explanation and whole-source-tree benchmark compatibility"
+  ],
+  "checks": {
+    "swiftTests": {
+      "command": "swift test --scratch-path .build/check",
+      "passed": 107,
+      "seconds": 6.948,
+      "logSHA256": "21c27f103f8c3452188dbb3567045302cdae5d9d043ec2a095a2a9fa48712eb8"
+    },
+    "cli": {
+      "checks": 70,
+      "hostCacheMutations": 0,
+      "status": "passed",
+      "logSHA256": "28dc0eb405268346d55aab39354bd5600462ea217bc877445a1002e5a2eb06a5"
+    },
+    "nativeAddressUndefined": {
+      "command": "./scripts/check-native-safety.sh",
+      "status": "passed",
+      "logSHA256": "82dccd7e46c9e6e654bc2e447a9d2a9de3dbc3fd962024e6af3f191199f58e00"
+    },
+    "nativeThread": {
+      "command": "SANITIZER=thread ./scripts/check-native-safety.sh",
+      "status": "passed",
+      "logSHA256": "32e881c2b50a68b0ab224e8349d14dce4efd21fe748063b862bd8c96635b820d"
+    },
+    "recoveryCases": [
+      "new observations/name deltas and patch-only frame byte equivalence",
+      "short third-frame cuts at 11-byte intervals preserve the second commit",
+      "uncommitted first frame refused",
+      "complete header/order/root/footer corruption refused",
+      "wrong generation refused",
+      "checksummed file-as-directory patch refused",
+      "checksummed traversal child and unlisted absolute root refused",
+      "staged complete commit promoted",
+      "RLIMIT_FSIZE allocation failure preserves heap buffer",
+      "450k to 700k unlinked work mapping growth and reconstruction",
+      "held SQLite result survives interleaved full cursor/map recycling",
+      "instrumented process exit after two committed large frames, real IndexStore recovery and next-ID 700001"
+    ],
+    "build": {
+      "command": "./scripts/build-app.sh",
+      "status": "passed",
+      "logSHA256": "84c498dcc6096024434ca46e2fd7006f41331fcd4c2658227f71eca4c35e979d"
+    },
+    "swiftFormat": {
+      "command": "swift format lint --strict <three modified Swift files>",
+      "status": "passed",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clangFormat": {
+      "style": {
+        "BasedOnStyle": "LLVM",
+        "IndentWidth": 4,
+        "ColumnLimit": 110,
+        "SortIncludes": "Never"
+      },
+      "scope": "new C files and modified lines in existing native files",
+      "status": "passed",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modifiedLineLogSHA256": "abc07078597158b78506ec468bafc9ea7fe7ec1c82e2559e5766f823634bf85e"
+    },
+    "pythonCompilation": {
+      "files": [
+        "scripts/benchmark-storage.py",
+        "scripts/benchmark-checkpoints.py"
+      ],
+      "status": "passed"
+    },
+    "adHocSignature": {
+      "command": "codesign --verify --deep --strict .build/Dirlume.app",
+      "status": "passed",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "propertyList": {
+      "status": "passed",
+      "logSHA256": "d116d67f096f081aa537722e408fca3275ecf5227d17088e9d1978720db84f98"
+    },
+    "legacyCheckpointBenchmarkSmoke": {
+      "entries": 1000,
+      "rounds": 1,
+      "status": "passed",
+      "rawSHA256": "adc5c6c30a6c5e33b3f621b44104e4025174253f2685359d04c7fc5d16c83de6",
+      "scope": "Earlier compatibility harness smoke, not production incremental performance"
+    }
+  },
+  "controlledStorage": {
+    "manifest": "storage-incremental-ten-million.json",
+    "sha256": "5348a36151c8c5f9c6cc7086ebe01a17dbb442756243e00862cdeae3343aae54",
+    "entries": 10000000,
+    "rounds": 3,
+    "checkpointsPerRun": 4,
+    "medianWallSeconds": {
+      "before": 9.410786791937426,
+      "after": 6.770106208045036
+    },
+    "medianPeakResidentBytes": {
+      "before": 3805118464,
+      "after": 794525696
+    },
+    "checkpointBytes": {
+      "before": 4151289872,
+      "after": 1660004770
+    },
+    "identicalFinalSnapshots": true,
+    "finalSnapshotSHA256": "a22b1a273803f901e723f9febeb256dd834a495c7a31a9a77b6313d50ae8b8c5",
+    "scope": "Owned synthetic native observations with varied sizes, raw reverse name order and hard links; four increasing checkpoints, deterministic final aggregation/indexing/publication and full validation/reopen. No filesystem metadata enumeration, host contents, UI or cold-cache claim.",
+    "captureNote": "Final record/path/root guards are included. Native source formatting was normalized after capture; exact measured source hashes are in this manifest and final hashes are below."
+  },
+  "controlledFilesystem": {
+    "manifest": "scan-incremental-million-empty.json",
+    "sha256": "3968e6d854eb9be300d68a82e9a048305da083b79d62a4f8f3d21cb4b5e673a9",
+    "fixture": {
+      "files": 1000000,
+      "directories": 1001,
+      "bytesPerFile": 0,
+      "expectedUniqueDataBytes": 0,
+      "shape": "uniform",
+      "cache": "warm; freshly created files; no cache purge",
+      "specialCases": "No hard links, resource forks, cloud placeholders or mount boundaries"
+    },
+    "rounds": 3,
+    "medianSeconds": {
+      "dirlume-auto": 1.2186602500732988,
+      "dirlume-before": 1.2937961660791188,
+      "dirlume-t1": 2.498282124986872,
+      "dirlume-t12": 1.2525630418676883
+    },
+    "maximumResidentBytesByProgram": {
+      "dirlume-auto": 211288064,
+      "dirlume-before": 202276864,
+      "dirlume-t1": 210255872,
+      "dirlume-t12": 213434368
+    },
+    "scope": "CLI scan wall time including process startup, fork-aware native measures/change tokens/placeholder flags, hard-link reconciliation, directory aggregation, browse indexes, checksummed durable snapshot publication and SQLite session persistence. Package/provider URL details are refreshed on inspection; non-APFS uses the conservative observer. ncdu scans into memory. No graphical UI or content analysis. This is not a home-directory or cold-cache acceptance benchmark.",
+    "captureNote": "Captured binary/source hashes retained in the fixture manifest; this run precedes final parser hardening and formatting. No ncdu run in this capture."
+  },
+  "liveHome": {
+    "exit": 0,
+    "binarySHA256": "befeeb6821f9d61a76fa9607e9115138d320dfcba9ea18c5cdbcbd9c48764815",
+    "wallSeconds": 99.73916833288968,
+    "entries": 11626705,
+    "errors": 5,
+    "state": "completed",
+    "statistics": {
+      "allocatedBytes": 3590497824768,
+      "cloudItems": 22,
+      "dataBytes": 9204619312207,
+      "directories": 1834564,
+      "files": 9687458,
+      "filesystemBoundaries": 2,
+      "logicalBytes": 9204620804999,
+      "otherItems": 104683,
+      "totalsFinalized": true,
+      "uniqueFiles": 9645057,
+      "unmeasuredFiles": 0
+    },
+    "performance": {
+      "aggregationSeconds": 1.7306540000718087,
+      "checkpointBytes": 1323846100,
+      "checkpointCount": 1,
+      "checkpointSeconds": 0.7284989999607205,
+      "enumerationSeconds": 92.7816570000723,
+      "indexSeconds": 3.750282999826595,
+      "persistenceSeconds": 1.3419180000200868
+    },
+    "peakResidentBytes": 660619264,
+    "maximumWorkers": 12,
+    "nativeReaders": 4,
+    "indexOutsideHome": true,
+    "cleanupExecuted": false,
+    "rawSummarySHA256": "1dfca1e2f4f93ce52e9c84c6d50bb4a451c792869c251692d5a4b117bb20e6df",
+    "comparison": {
+      "previousManifest": "verification-scan-robustness.json",
+      "previousEntries": 11663965,
+      "previousPeakResidentBytes": 2502574080,
+      "previousWallSeconds": 131.13,
+      "controlledSpeedRatio": false
+    },
+    "scope": "Live selected Home metadata scan into a private dedicated index outside Home; counts/cache/activity differ from preceding runs. CLI RSS only. Captured binary precedes final record/root validation hardening and source formatting."
+  },
+  "liveReads": {
+    "browse": {
+      "exit": 0,
+      "wallSeconds": 3.30351800005883,
+      "peakResidentBytes": 97714176,
+      "binarySHA256": "befeeb6821f9d61a76fa9607e9115138d320dfcba9ea18c5cdbcbd9c48764815",
+      "returnedEntries": 200
+    },
+    "classification": {
+      "exit": 0,
+      "wallSeconds": 33.480848666979,
+      "peakResidentBytes": 143671296,
+      "binarySHA256": "befeeb6821f9d61a76fa9607e9115138d320dfcba9ea18c5cdbcbd9c48764815",
+      "counts": {
+        "candidateLocations": 26606,
+        "locations": 6107,
+        "matches": 6107,
+        "skippedLocations": 1807958,
+        "staleLocations": 15
+      },
+      "profile": {
+        "indexAndFilteringSeconds": 5.237628709292039,
+        "metadataSeconds": 3.3710243538953364,
+        "outputSeconds": 0.699087591143325,
+        "persistenceSeconds": 5.140639042714611,
+        "ruleSeconds": 18.984159344807267,
+        "totalSeconds": 33.43253904185258
+      }
+    },
+    "rawSummarySHA256": "648c622c05de3d42251ef598f266022f9c775123ca83e58322651d78decd8e13",
+    "scope": "Separate processes over the newly captured Home index. Includes snapshot opening/checksum/record validation. Not warm-navigation p95, app RSS, controlled classifier speed or recognition-rate evidence; rules unchanged."
+  },
+  "finalHomeValidation": {
+    "exit": 0,
+    "returnedEntries": 1,
+    "wallSeconds": 4.171599416993558,
+    "nativeSnapshotBytes": 2379558940,
+    "nativeSnapshotSHA256": "097db7f8fea8ba330323ba835e2c303b52b436d54201768e73ba2dcbbde5c5e3",
+    "binarySHA256": "805928321ebb4f8634c921a54d262e186c293a8f9de3bdf56d71a658dcf38ba5",
+    "scope": "Final stricter-validator build opens the retained live Home snapshot; wall includes a separate full artifact hash and is not a performance measurement."
+  },
+  "ownedRenders": [
+    {
+      "artifact": ".build/incremental-storage/issues-light.png",
+      "flags": [
+        "--scan-issues-preview",
+        "--minimum-preview"
+      ],
+      "pixelDimensions": [
+        2000,
+        1360
+      ],
+      "sha256": "a586ae58950d0675f756017884abe4094ba354f2dd75f98cdfd7c2a54558abca",
+      "inspected": true,
+      "scope": "Owned NSHostingView content, expanded synthetic timing/recovery explanation; minimum 1000x680 points. No global desktop capture, input, sheet focus or VoiceOver evidence."
+    },
+    {
+      "artifact": ".build/incremental-storage/issues-dark.png",
+      "flags": [
+        "--scan-issues-preview",
+        "--minimum-preview",
+        "--dark-preview"
+      ],
+      "pixelDimensions": [
+        2000,
+        1360
+      ],
+      "sha256": "b71fb39c945b1f17fcf7d8ba888a9755531ecc7206bf9f635a27539ab3ca4493",
+      "inspected": true,
+      "scope": "Owned NSHostingView content, expanded synthetic timing/recovery explanation; minimum 1000x680 points. No global desktop capture, input, sheet focus or VoiceOver evidence."
+    }
+  ],
+  "sourceSHA256": {
+    ".swift-format": "bd76f80cb47e96d65b46896d54816d26996fdda48304dffcc53dcb2d3c82671b",
+    "App/compatibility.json": "304fd03878cb5420d35cf37a9ba9af51a12c7f130a8164017d5cf59c07c7801a",
+    "Package.swift": "129baa2749aaa14939be6a2b520f0568c833fe8fc905ee7975d4df9bfd8e4a29",
+    "README.md": "521e285458d5fa2dcf0b0d9b75cc4d81803787c8a14abd00a450f08901f0033f",
+    "Sources/DirlumeApp/DirlumeApp.swift": "ccb572e643d4d15dd488bbb959975dc38fff53eaed6a7e79b5109af50c778f62",
+    "Sources/DirlumeApp/ScanIssuesView.swift": "7358ffc39f24cd5ddd5bfc2473d41a60982b9ac4bd20dc0b0410a769e4b25fde",
+    "Sources/NativeIndex/attributes.c": "7893180e38ca0bf54f6852a787216609fa0a12b83793e8290d6c601d899355f9",
+    "Sources/NativeIndex/include/dirlume_native.h": "949fe2e592b95ae557d3c08c3ebf0da3f7f9a1f2ae2e253714229de24fabe270",
+    "Sources/NativeIndex/internal.h": "12d48b116c61700bd71e9a5ec2c1fef0afba5870a68860ce679747b0168d2421",
+    "Sources/NativeIndex/interrupt.c": "ba0ea1255481a2c3b498cc7eb86b323edf0154ad2c1f83614afaaa061158baf4",
+    "Sources/NativeIndex/journal.c": "07385125dfc31bba27f2dd065e8a4b523dac95c2eeba716d15c274d36f0266a5",
+    "Sources/NativeIndex/scan.c": "d32643416afe2dfdbaa2ca4f216e0f0ce7b06aa7fa339564bd08386fcff4dd4d",
+    "Sources/NativeIndex/snapshot.c": "713ab6f8350c6c4e593ef3bfcf1af24a66be13ab5e601758c7812b458c98b1bf",
+    "Sources/NativeIndex/sqlite.c": "02782a5178f4194b945db66bb106f48826fbec56b724b5db0fa1ac46a1e4697a",
+    "Sources/NativeIndex/storage.c": "03ea9710b6ee22cfecd9490704d3d9265732e5c20e136735685c71c6e2483e14",
+    "Tests/DirlumeTests/StorageTests.swift": "682323bae7e858d354279b578b6040dd3989d0239af58443a3085f51611bb26f",
+    "Tests/NativeIndexSafety/checkpoint-format.c": "0f777b702628360f85c92956b64c231671c6da62f367ac0ef2b6eb9d4342c633",
+    "Tests/NativeIndexSafety/journal.c": "6fc1aee290575546207d763b684a2c4bd6ea5e2f91581b34e630845a0b084aae",
+    "Tests/NativeIndexSafety/storage-benchmark.c": "176d4f2f4896af890b70e6adea3d6a3c38a3a59c044401535d02c71986a78ff7",
+    "docs/decisions/0018-scan-warnings-checkpoints-and-classification-performance.md": "915497db077f686d7172e0db1a3cb51a23e4783f6266454dd781028f79b147d1",
+    "docs/decisions/0019-incremental-recovery-and-file-backed-observations.md": "761f8d718361e2a8e6fc6059eba42ec8e9503a9c69beabe98a12506939b4509e",
+    "docs/decisions/README.md": "aeba05793d2abb72a4bc335e08cb588e7b793420eb3648de8e47213b20f354ba",
+    "docs/implementation-status.md": "83bba83ad7433eecc5efbe849d8766435c2a0fbd3d0156f722a835f748af9619",
+    "docs/verification.md": "d3f62225e25e1a3f1fc081c9875903f3057717a427f02416cc78b02776ba2856",
+    "scripts/benchmark-checkpoints.py": "91317aa8ff5349c0b1d46621b01e374a79ab3be26e16e565229dda7327c72569",
+    "scripts/benchmark-storage.py": "eb12e3a7af9a637cf0afcfee5d21392cedacd51ba7881339711f64d2f59118e4",
+    "scripts/check-native-safety.sh": "1508929331281d6ca343f1da45335441fb377d0d25e7b38eca57d72da6c0559a"
+  },
+  "artifactsSHA256": {
+    ".build/Dirlume.app/Contents/MacOS/Dirlume": "eee35a5841b30a680e976c085fb5f768a8aac2bf30f0d12d3800f69e70fb03d0",
+    ".build/Dirlume.app/Contents/Helpers/dirlume-policy": "31a6abc600a07de20320b3ca9d1110556c826ad9a0642902af1889ec465a6366",
+    ".build/app/out/Products/Release/dirlume-cli": "805928321ebb4f8634c921a54d262e186c293a8f9de3bdf56d71a658dcf38ba5",
+    ".build/Dirlume.app/Contents/Info.plist": "c4edbcc83a6315335ed196d944a0e7b333a4268d802a63766035438eef5ebf5a",
+    ".build/Dirlume.app/Contents/Resources/compatibility.json": "304fd03878cb5420d35cf37a9ba9af51a12c7f130a8164017d5cf59c07c7801a"
+  },
+  "compatibility": {
+    "indexSchema": 3,
+    "completedSnapshot": 2,
+    "newRecoveryJournal": 1,
+    "legacyRecovery": [
+      "observation-v1",
+      "indexed-v2"
+    ],
+    "rulePack": "1.3.0",
+    "ruleCount": 41,
+    "automaticScanResumption": false
+  },
+  "limits": [
+    "Compact arrays, active pages and allocator caches still grow with workload; no fixed process RAM limit",
+    "Local APFS work files reserve disk space and add IO; unsupported backends keep heap storage",
+    "Mapping recycling bounds process residency, not total OS filesystem-cache usage",
+    "Process-death/truncation checks do not establish physical power-loss durability",
+    "Live counts/cache/activity differ; no controlled Home speed ratio, full-host recall or reclaimable-space claim",
+    "Native keyboard/focus/VoiceOver, signed installation, provider/removable matrices and full-application performance gates remain open"
+  ],
+  "privacy": {
+    "hostCacheMutations": 0,
+    "cleanupExecuted": false,
+    "userCatalogReplaced": false,
+    "hostPathsRetained": false,
+    "rawHostIndexAndOutputs": "Private local ignored build directory and dedicated temporary test index; not committed",
+    "globalAccessibilityScreenRecordingAutomationUsed": false
+  }
+}

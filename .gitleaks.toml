@@ -1,0 +1,9 @@
+title = "Dirlume gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Documentation prose phrase 'tokens, mount/placeholder' falsely matched by generic-api-key"
+paths = ['''^docs/implementation-status\.md$''']
+regexes = ['''tokens, mount/placeholder''']

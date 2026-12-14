@@ -1,0 +1,1091 @@
+{
+  "schema_version": 2,
+  "pack_version": "1.4.0",
+  "project_markers": [
+    {
+      "name": "package.json",
+      "boundary": true,
+      "check": {
+        "json_object": true
+      }
+    },
+    {
+      "name": "Cargo.toml",
+      "boundary": true,
+      "check": {
+        "contains_any": [
+          "[package]",
+          "[workspace]"
+        ]
+      }
+    },
+    {
+      "name": "pyproject.toml",
+      "boundary": true,
+      "check": {
+        "contains_any": [
+          "[project]",
+          "[build-system]",
+          "[tool."
+        ]
+      }
+    },
+    {
+      "name": "setup.py",
+      "boundary": true
+    },
+    {
+      "name": "setup.cfg",
+      "boundary": true
+    },
+    {
+      "name": "requirements.txt",
+      "boundary": true
+    },
+    {
+      "name": "tox.ini",
+      "boundary": true
+    },
+    {
+      "name": "noxfile.py",
+      "boundary": true
+    },
+    {
+      "name": "Package.swift",
+      "boundary": true,
+      "check": {
+        "contains_all": [
+          "swift-tools-version:",
+          "Package("
+        ]
+      }
+    },
+    {
+      "name": "go.mod",
+      "boundary": true,
+      "check": {
+        "contains_any": [
+          "module "
+        ]
+      }
+    },
+    {
+      "name": "go.work",
+      "boundary": true
+    },
+    {
+      "name": "build.gradle",
+      "boundary": true,
+      "check": {
+        "contains_any": [
+          "plugins",
+          "apply plugin",
+          "rootProject",
+          "include(",
+          "include ",
+          "repositories"
+        ]
+      }
+    },
+    {
+      "name": "build.gradle.kts",
+      "boundary": true,
+      "check": {
+        "contains_any": [
+          "plugins",
+          "apply plugin",
+          "rootProject",
+          "include(",
+          "include ",
+          "repositories"
+        ]
+      }
+    },
+    {
+      "name": "settings.gradle",
+      "boundary": true,
+      "check": {
+        "contains_any": [
+          "plugins",
+          "apply plugin",
+          "rootProject",
+          "include(",
+          "include ",
+          "repositories"
+        ]
+      }
+    },
+    {
+      "name": "settings.gradle.kts",
+      "boundary": true,
+      "check": {
+        "contains_any": [
+          "plugins",
+          "apply plugin",
+          "rootProject",
+          "include(",
+          "include ",
+          "repositories"
+        ]
+      }
+    },
+    {
+      "name": "pom.xml",
+      "boundary": true,
+      "check": {
+        "contains_any": [
+          "<project"
+        ]
+      }
+    },
+    {
+      "name": "*.csproj",
+      "boundary": true,
+      "check": {
+        "contains_any": [
+          "<Project"
+        ]
+      }
+    },
+    {
+      "name": "*.fsproj",
+      "boundary": true,
+      "check": {
+        "contains_any": [
+          "<Project"
+        ]
+      }
+    },
+    {
+      "name": "*.sln",
+      "boundary": true
+    },
+    {
+      "name": "*.xcodeproj",
+      "boundary": true,
+      "check": {
+        "directory": true
+      }
+    },
+    {
+      "name": "*.xcworkspace",
+      "boundary": true,
+      "check": {
+        "directory": true
+      }
+    },
+    {
+      "name": "turbo.json",
+      "boundary": false,
+      "check": {
+        "json_object": true
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "js.dependencies",
+      "version": 3,
+      "family": "javascript",
+      "scope": "project",
+      "selector": "node_modules",
+      "context_markers": [
+        "package.json"
+      ],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        ".package-lock.json",
+        ".pnpm/lock.yaml",
+        "*/package.json"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock"
+    },
+    {
+      "id": "js.next",
+      "version": 3,
+      "family": "javascript",
+      "scope": "project",
+      "selector": ".next/cache",
+      "context_markers": [
+        "package.json"
+      ],
+      "context_match": "all",
+      "requires_dependency": "next",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "webpack/*",
+        "swc/*",
+        "images/*"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "js.turbo",
+      "version": 3,
+      "family": "javascript",
+      "scope": "project",
+      "selector": ".turbo/cache",
+      "context_markers": [
+        "package.json",
+        "turbo.json"
+      ],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "*.tar.zst",
+        "*.json"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "js.vite",
+      "version": 3,
+      "family": "javascript",
+      "scope": "project",
+      "selector": "node_modules/.vite",
+      "context_markers": [
+        "package.json"
+      ],
+      "context_match": "all",
+      "requires_dependency": "vite",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "deps/_metadata.json"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "rust.target",
+      "version": 3,
+      "family": "rust",
+      "scope": "project",
+      "selector": "target",
+      "context_markers": [
+        "Cargo.toml"
+      ],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        ".rustc_info.json",
+        "debug/.cargo-lock"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "python.venv",
+      "version": 3,
+      "family": "python",
+      "scope": "project",
+      "selector": ".venv",
+      "context_markers": [
+        "pyproject.toml",
+        "setup.py",
+        "setup.cfg",
+        "requirements.txt"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "pyvenv.cfg"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock"
+    },
+    {
+      "id": "python.venv-named",
+      "version": 3,
+      "family": "python",
+      "scope": "project",
+      "selector": "venv",
+      "context_markers": [
+        "pyproject.toml",
+        "setup.py",
+        "setup.cfg",
+        "requirements.txt"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "pyvenv.cfg"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock"
+    },
+    {
+      "id": "python.bytecode",
+      "version": 4,
+      "family": "python",
+      "scope": "project",
+      "selector": "**/__pycache__",
+      "context_markers": [
+        "pyproject.toml",
+        "setup.py",
+        "setup.cfg",
+        "requirements.txt"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "*.cpython-3*.pyc"
+      ],
+      "signature_note": "CPython 3.12–3.15 pinned tag/magic, complete header flags and adjacent source; source freshness unverified",
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "python.pytest",
+      "version": 4,
+      "family": "python",
+      "scope": "project",
+      "selector": ".pytest_cache",
+      "context_markers": [
+        "pyproject.toml",
+        "setup.py",
+        "setup.cfg",
+        "requirements.txt"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "CACHEDIR.TAG",
+        "README.md"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "python.mypy",
+      "version": 4,
+      "family": "python",
+      "scope": "project",
+      "selector": ".mypy_cache",
+      "context_markers": [
+        "pyproject.toml",
+        "setup.py",
+        "setup.cfg",
+        "requirements.txt"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "CACHEDIR.TAG",
+        "3.15/cache.db"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "python.ruff",
+      "version": 4,
+      "family": "python",
+      "scope": "project",
+      "selector": ".ruff_cache",
+      "context_markers": [
+        "pyproject.toml",
+        "setup.py",
+        "setup.cfg",
+        "requirements.txt"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "CACHEDIR.TAG"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "python.tox",
+      "version": 3,
+      "family": "python",
+      "scope": "project",
+      "selector": ".tox",
+      "context_markers": [
+        "tox.ini"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "py/pyvenv.cfg"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock"
+    },
+    {
+      "id": "python.nox",
+      "version": 3,
+      "family": "python",
+      "scope": "project",
+      "selector": ".nox",
+      "context_markers": [
+        "noxfile.py"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "tests/pyvenv.cfg"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock"
+    },
+    {
+      "id": "swift.build",
+      "version": 3,
+      "family": "swift",
+      "scope": "project",
+      "selector": ".build",
+      "context_markers": [
+        "Package.swift"
+      ],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "workspace-state.json"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "gradle.build",
+      "version": 3,
+      "family": "gradle",
+      "scope": "project",
+      "selector": "build",
+      "context_markers": [
+        "build.gradle.kts",
+        "build.gradle"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "classes/java/*/**/*.class",
+        "classes/kotlin/*/**/*.class",
+        "generated/sources/*"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "gradle.project-cache",
+      "version": 3,
+      "family": "gradle",
+      "scope": "project",
+      "selector": ".gradle",
+      "context_markers": [
+        "settings.gradle.kts",
+        "settings.gradle"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "buildOutputCleanup/cache.properties"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "maven.target",
+      "version": 3,
+      "family": "maven",
+      "scope": "project",
+      "selector": "target",
+      "context_markers": [
+        "pom.xml"
+      ],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "classes/**/*.class",
+        "*.jar"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "dotnet.obj",
+      "version": 3,
+      "family": "dotnet",
+      "scope": "project",
+      "selector": "obj",
+      "context_markers": [
+        "*.csproj",
+        "*.fsproj"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "project.assets.json",
+        "*/**/*.cache"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "dotnet.bin",
+      "version": 3,
+      "family": "dotnet",
+      "scope": "project",
+      "selector": "bin",
+      "context_markers": [
+        "*.csproj",
+        "*.fsproj"
+      ],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "*/*/*.dll",
+        "*/*.dll"
+      ],
+      "category": "rebuildable_output",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "npm.download",
+      "version": 3,
+      "family": "javascript",
+      "scope": "bound_global",
+      "selector": "npm/_cacache",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "index-v5/*/*/*"
+      ],
+      "validator": "npm_cacache_integrity",
+      "signature_note": "cacache index-v5/content-v2: bounded index checksum and content integrity association",
+      "category": "disposable_cache_candidate",
+      "regeneration": "network_and_lock",
+      "locators": [
+        {
+          "env": [
+            {
+              "name": "npm_config_cache"
+            },
+            {
+              "name": "NPM_CONFIG_CACHE"
+            }
+          ],
+          "fallback": "~/.npm",
+          "append": "_cacache",
+          "provenance": "Discovered npm conventional/environment download-cache role"
+        }
+      ]
+    },
+    {
+      "id": "pnpm.store",
+      "version": 3,
+      "family": "javascript",
+      "scope": "bound_global",
+      "selector": "pnpm/store",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "v*/files/*/*",
+        "v*/index/*/*.json",
+        "files/*/*"
+      ],
+      "validator": "pnpm_v11_store",
+      "signature_note": "pnpm v11 store: SQLite index and hashed file buckets; links/projects are retained state",
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "locators": [
+        {
+          "fallback": "~/Library/pnpm/store",
+          "provenance": "Discovered pnpm macOS store location"
+        }
+      ]
+    },
+    {
+      "id": "yarn.download",
+      "version": 3,
+      "family": "javascript",
+      "scope": "bound_global",
+      "selector": "yarn/cache",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "*.zip",
+        "v6/*/node_modules/*/package.json"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock"
+    },
+    {
+      "id": "cargo.registry",
+      "version": 3,
+      "family": "rust",
+      "scope": "bound_global",
+      "selector": "cargo/registry/cache",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "*/*.crate"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "locators": [
+        {
+          "env": [
+            {
+              "name": "CARGO_HOME"
+            }
+          ],
+          "fallback": "~/.cargo",
+          "append": "registry/cache",
+          "provenance": "Discovered Cargo conventional/environment registry-cache role"
+        }
+      ]
+    },
+    {
+      "id": "cargo.git",
+      "version": 3,
+      "family": "rust",
+      "scope": "bound_global",
+      "selector": "cargo/git/db",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "*/HEAD"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock",
+      "locators": [
+        {
+          "env": [
+            {
+              "name": "CARGO_HOME"
+            }
+          ],
+          "fallback": "~/.cargo",
+          "append": "git/db",
+          "provenance": "Discovered Cargo conventional/environment git-cache role"
+        }
+      ]
+    },
+    {
+      "id": "rust.temporary",
+      "version": 3,
+      "family": "rust",
+      "scope": "project",
+      "selector": "target/tmp",
+      "context_markers": [
+        "Cargo.toml"
+      ],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "*"
+      ],
+      "category": "temporary_artifact",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "pip.download",
+      "version": 3,
+      "family": "python",
+      "scope": "bound_global",
+      "selector": "pip/http-v2",
+      "context_markers": [],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "*/*/*/*/*/*.body"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "network_and_lock",
+      "locators": [
+        {
+          "env": [
+            {
+              "name": "PIP_CACHE_DIR"
+            }
+          ],
+          "fallback": "~/Library/Caches/pip",
+          "append": "http-v2",
+          "provenance": "Discovered pip conventional/environment HTTP-cache role"
+        },
+        {
+          "unless_env": [
+            "PIP_CACHE_DIR"
+          ],
+          "env": [
+            {
+              "name": "XDG_CACHE_HOME",
+              "append": "pip"
+            }
+          ],
+          "append": "http-v2",
+          "provenance": "Discovered pip XDG HTTP-cache role"
+        }
+      ]
+    },
+    {
+      "id": "poetry.download",
+      "version": 3,
+      "family": "python",
+      "scope": "bound_global",
+      "selector": "pypoetry/artifacts",
+      "context_markers": [],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "**/*.whl",
+        "**/*.tar.gz"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_lock"
+    },
+    {
+      "id": "go.build",
+      "version": 3,
+      "family": "go",
+      "scope": "bound_global",
+      "selector": "go-build",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "??/*-d",
+        "??/*-a"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool",
+      "locators": [
+        {
+          "env": [
+            {
+              "name": "GOCACHE"
+            }
+          ],
+          "fallback": "~/Library/Caches/go-build",
+          "provenance": "Discovered macOS Go build-cache location",
+          "env_provenance": "Discovered GOCACHE environment location"
+        }
+      ]
+    },
+    {
+      "id": "go.modules",
+      "version": 4,
+      "family": "go",
+      "scope": "bound_global",
+      "selector": "go/pkg/mod/cache/download",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "**/@v/*.mod",
+        "**/@v/*.zip"
+      ],
+      "structure_validator": "artifact_header",
+      "signature_note": "Regular artifact with ZIP/POM/module-header evidence; payload integrity and remote availability unverified",
+      "category": "reacquirable_dependency",
+      "regeneration": "source_and_tool",
+      "locators": [
+        {
+          "env": [
+            {
+              "name": "GOMODCACHE"
+            },
+            {
+              "name": "GOPATH",
+              "first_list_item": true,
+              "append": "pkg/mod"
+            }
+          ],
+          "fallback": "~/go/pkg/mod",
+          "append": "cache/download",
+          "provenance": "Discovered Go module-download role from GOMODCACHE, first GOPATH or conventional location"
+        }
+      ]
+    },
+    {
+      "id": "gradle.global-cache",
+      "version": 3,
+      "family": "gradle",
+      "scope": "bound_global",
+      "selector": "gradle/caches",
+      "context_markers": [],
+      "context_match": "any",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "modules-2/files-2.1/**/*",
+        "*/generated-gradle-jars/*"
+      ],
+      "category": "reacquirable_dependency",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "maven.repository",
+      "version": 4,
+      "family": "maven",
+      "scope": "bound_global",
+      "selector": "maven/repository",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "**/*.pom",
+        "**/*.jar"
+      ],
+      "structure_validator": "artifact_header",
+      "signature_note": "Regular artifact with ZIP/POM/module-header evidence; payload integrity and remote availability unverified",
+      "category": "application_state",
+      "regeneration": "Downloaded and locally installed unpublished artifacts can coexist; recovery is not established",
+      "title": "Maven local artifact repository",
+      "guidance": "May mix downloaded dependencies with unique locally installed or unpublished artifacts. Preserve it unless every artifact's recovery is understood.",
+      "locators": [
+        {
+          "fallback": "~/.m2/repository",
+          "provenance": "Discovered conventional Maven local repository; may contain unpublished local artifacts"
+        }
+      ]
+    },
+    {
+      "id": "xcode.derived-build",
+      "version": 3,
+      "family": "xcode",
+      "scope": "bound_global",
+      "selector": "xcode/DerivedData/*/Build/Intermediates.noindex",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "**/*.o",
+        "**/*.build"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "xcode.derived-index",
+      "version": 3,
+      "family": "xcode",
+      "scope": "bound_global",
+      "selector": "xcode/DerivedData/*/Index.noindex",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "DataStore/*"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "source_and_tool"
+    },
+    {
+      "id": "app.chrome.cache",
+      "version": 3,
+      "family": "chrome",
+      "scope": "bound_application",
+      "selector": "Chrome/Default/Cache",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "Cache_Data/index"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "application_rebuild",
+      "locators": [
+        {
+          "fallback": "~/Library/Caches/Google/Chrome/Default/Cache",
+          "provenance": "Discovered Chrome default-profile cache subtree"
+        }
+      ],
+      "profile_locator": {
+        "owner": "~/Library/Caches/Google/Chrome",
+        "provenance": "Discovered standard Chrome profile cache subtree; profile state not inspected"
+      }
+    },
+    {
+      "id": "app.chromium.cache",
+      "version": 3,
+      "family": "chromium",
+      "scope": "bound_application",
+      "selector": "Chromium/Default/Cache",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "Cache_Data/index"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "application_rebuild",
+      "locators": [
+        {
+          "fallback": "~/Library/Caches/Chromium/Default/Cache",
+          "provenance": "Discovered Chromium default-profile cache subtree"
+        }
+      ],
+      "profile_locator": {
+        "owner": "~/Library/Caches/Chromium",
+        "provenance": "Discovered standard Chromium profile cache subtree; profile state not inspected"
+      }
+    },
+    {
+      "id": "app.idea.caches",
+      "version": 3,
+      "family": "intellij",
+      "scope": "bound_application",
+      "selector": "JetBrains/IntelliJIdea*/caches",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "**/*"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "application_rebuild"
+    },
+    {
+      "id": "app.xcode.index",
+      "version": 3,
+      "family": "xcode",
+      "scope": "bound_application",
+      "selector": "Xcode/DerivedData/*/Index.noindex",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "DataStore/*"
+      ],
+      "category": "disposable_cache_candidate",
+      "regeneration": "application_rebuild"
+    },
+    {
+      "id": "homebrew.downloads",
+      "version": 1,
+      "family": "homebrew",
+      "scope": "bound_global",
+      "selector": "Homebrew/downloads",
+      "root_name": "downloads",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "*--*"
+      ],
+      "structure_validator": "homebrew_download_key",
+      "signature_note": "Homebrew SHA-256-shaped download keys (filenames only; payload integrity and regeneration unverified)",
+      "category": "reacquirable_dependency",
+      "regeneration": "network_and_package_availability",
+      "guidance": "Downloaded Homebrew packages. Prefer a Homebrew cleanup preview; future installs may download again, and old artifacts may no longer be available.",
+      "locators": [
+        {
+          "env": [
+            {
+              "name": "HOMEBREW_CACHE"
+            }
+          ],
+          "fallback": "~/Library/Caches/Homebrew",
+          "append": "downloads",
+          "provenance": "Discovered Homebrew conventional/environment download-cache role"
+        }
+      ]
+    },
+    {
+      "id": "gradle.downloads",
+      "version": 1,
+      "family": "gradle",
+      "scope": "bound_global",
+      "selector": "gradle/caches/modules-2/files-2.1",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "*/*/*/*/*.jar",
+        "*/*/*/*/*.pom"
+      ],
+      "structure_validator": "artifact_header",
+      "signature_note": "Regular artifact with ZIP/POM/module-header evidence; payload integrity and remote availability unverified",
+      "category": "reacquirable_dependency",
+      "regeneration": "repository_access_and_artifact_availability",
+      "guidance": "Downloaded Gradle dependencies. Private repositories and offline artifacts may be unavailable later; prefer Gradle's own cache maintenance.",
+      "locators": [
+        {
+          "env": [
+            {
+              "name": "GRADLE_USER_HOME"
+            }
+          ],
+          "fallback": "~/.gradle",
+          "append": "caches/modules-2/files-2.1",
+          "provenance": "Discovered Gradle downloaded-artifact subtree; global configuration/state excluded"
+        }
+      ]
+    },
+    {
+      "id": "uv.cache",
+      "version": 1,
+      "family": "uv",
+      "scope": "bound_global",
+      "selector": "uv",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        "CACHEDIR.TAG"
+      ],
+      "validator": "uv_cache_layout",
+      "category": "tool_managed_cache",
+      "regeneration": "Owning tool manages locks, shared state and client requirements; regeneration and offline availability unverified",
+      "title": "uv shared dependency cache",
+      "guidance": "Use uv's cache maintenance so its locking and shared storage are respected. Pruning can remove unused entries and centralized project environments; offline artifacts may be unavailable later. Run the installed tool externally if you choose to maintain this cache.",
+      "maintenance_command": "uv --cache-dir {root} cache prune",
+      "locators": [
+        {
+          "env": [
+            {
+              "name": "UV_CACHE_DIR"
+            },
+            {
+              "name": "XDG_CACHE_HOME",
+              "append": "uv"
+            }
+          ],
+          "fallback": "~/.cache/uv",
+          "provenance": "Discovered uv UV_CACHE_DIR/XDG/conventional cache role; tool-managed shared storage"
+        }
+      ]
+    },
+    {
+      "id": "playwright.browsers",
+      "version": 1,
+      "family": "playwright",
+      "scope": "bound_global",
+      "selector": "ms-playwright",
+      "context_markers": [],
+      "context_match": "all",
+      "max_manifest_bytes": 65536,
+      "structure_any": [
+        ".links"
+      ],
+      "validator": "playwright_registry",
+      "category": "tool_managed_cache",
+      "regeneration": "Owning tool manages locks, shared state and client requirements; regeneration and offline availability unverified",
+      "title": "Playwright managed browser installations",
+      "guidance": "Browser revisions may still be required by different projects. Use your installed Playwright CLI to inventory them and let its client tracking manage old revisions. The inventory can include other Playwright installations; it is not an unused-browser verdict.",
+      "maintenance_command": "PLAYWRIGHT_BROWSERS_PATH={root} playwright install --list",
+      "locators": [
+        {
+          "env": [
+            {
+              "name": "PLAYWRIGHT_BROWSERS_PATH"
+            }
+          ],
+          "fallback": "~/Library/Caches/ms-playwright",
+          "provenance": "Discovered Playwright shared browser registry; client lifetimes require tool maintenance"
+        }
+      ]
+    }
+  ]
+}

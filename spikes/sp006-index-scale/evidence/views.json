@@ -1,0 +1,62 @@
+{
+  "framework_metrics" : {
+    "AppKit-table-200" : {
+      "accessibility_root_child_count" : 2,
+      "creation_p95_ms" : 344.22354102134705,
+      "layout_p95_ms" : 176.68820905685425,
+      "offscreen_raster_p95_ms" : 472.29674983024597,
+      "programmatic_selected_row" : 20,
+      "rows_in_model" : 200,
+      "visible_height_points" : 600,
+      "window_was_visible" : false
+    },
+    "AppKit-table-2000" : {
+      "accessibility_root_child_count" : 2,
+      "creation_p95_ms" : 257.47470808029175,
+      "layout_p95_ms" : 259.57220792770386,
+      "offscreen_raster_p95_ms" : 330.23879194259644,
+      "programmatic_selected_row" : 20,
+      "rows_in_model" : 2000,
+      "visible_height_points" : 600,
+      "window_was_visible" : false
+    },
+    "AppKit-treemap" : {
+      "offscreen_raster_p95_ms" : 62.276666879653931,
+      "rectangles" : 2000,
+      "window_was_visible" : false
+    },
+    "SwiftUI-table-200" : {
+      "accessibility_root_child_count" : 0,
+      "creation_p95_ms" : 551.38479089736938,
+      "layout_p95_ms" : 894.40979218482971,
+      "offscreen_raster_p95_ms" : 259.40529203414917,
+      "programmatic_selected_row" : -1,
+      "rows_in_model" : 200,
+      "visible_height_points" : 600,
+      "window_was_visible" : false
+    },
+    "SwiftUI-table-2000" : {
+      "accessibility_root_child_count" : 0,
+      "creation_p95_ms" : 383.3050000667572,
+      "layout_p95_ms" : 968.52974987030029,
+      "offscreen_raster_p95_ms" : 254.67608284950256,
+      "programmatic_selected_row" : -1,
+      "rows_in_model" : 2000,
+      "visible_height_points" : 600,
+      "window_was_visible" : false
+    },
+    "SwiftUI-treemap" : {
+      "offscreen_raster_p95_ms" : 3.520916223526001,
+      "rectangles" : 2000,
+      "window_was_visible" : false
+    }
+  },
+  "limits" : [
+    "offscreen NSWindow-attached views only",
+    "not input-to-display or actual display pacing",
+    "AX child count is not VoiceOver\/task usability acceptance",
+    "framework caches and shared process peak RSS cannot isolate each view's memory"
+  ],
+  "process_peak_rss_bytes" : 269467648,
+  "trials" : 15
+}

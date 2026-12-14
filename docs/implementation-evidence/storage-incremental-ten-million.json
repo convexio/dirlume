@@ -1,0 +1,108 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "baselineRef": "63dd2f8",
+  "entries": 10000000,
+  "runs": [
+    {
+      "entries": 10000000,
+      "collectionAndCheckpointsSeconds": 2.324683,
+      "finalizationAndSaveSeconds": 6.392784,
+      "reopenSeconds": 0.660069,
+      "journalBytes": 4151289872,
+      "checkpointCount": 4,
+      "program": "before",
+      "round": 1,
+      "wallSeconds": 9.39629583293572,
+      "peakResidentBytes": 3805134848,
+      "snapshotSHA256": "a22b1a273803f901e723f9febeb256dd834a495c7a31a9a77b6313d50ae8b8c5"
+    },
+    {
+      "entries": 10000000,
+      "collectionAndCheckpointsSeconds": 1.580219,
+      "finalizationAndSaveSeconds": 4.580805,
+      "reopenSeconds": 0.810945,
+      "journalBytes": 1660004770,
+      "checkpointCount": 4,
+      "program": "after",
+      "round": 1,
+      "wallSeconds": 6.980936582898721,
+      "peakResidentBytes": 794525696,
+      "snapshotSHA256": "a22b1a273803f901e723f9febeb256dd834a495c7a31a9a77b6313d50ae8b8c5"
+    },
+    {
+      "entries": 10000000,
+      "collectionAndCheckpointsSeconds": 1.544675,
+      "finalizationAndSaveSeconds": 4.354235,
+      "reopenSeconds": 0.800631,
+      "journalBytes": 1660004770,
+      "checkpointCount": 4,
+      "program": "after",
+      "round": 2,
+      "wallSeconds": 6.708450499922037,
+      "peakResidentBytes": 794525696,
+      "snapshotSHA256": "a22b1a273803f901e723f9febeb256dd834a495c7a31a9a77b6313d50ae8b8c5"
+    },
+    {
+      "entries": 10000000,
+      "collectionAndCheckpointsSeconds": 2.306352,
+      "finalizationAndSaveSeconds": 6.424245,
+      "reopenSeconds": 0.662154,
+      "journalBytes": 4151289872,
+      "checkpointCount": 4,
+      "program": "before",
+      "round": 2,
+      "wallSeconds": 9.410786791937426,
+      "peakResidentBytes": 3804315648,
+      "snapshotSHA256": "a22b1a273803f901e723f9febeb256dd834a495c7a31a9a77b6313d50ae8b8c5"
+    },
+    {
+      "entries": 10000000,
+      "collectionAndCheckpointsSeconds": 2.3708,
+      "finalizationAndSaveSeconds": 6.363832,
+      "reopenSeconds": 0.659694,
+      "journalBytes": 4151289872,
+      "checkpointCount": 4,
+      "program": "before",
+      "round": 3,
+      "wallSeconds": 9.414513958850875,
+      "peakResidentBytes": 3805118464,
+      "snapshotSHA256": "a22b1a273803f901e723f9febeb256dd834a495c7a31a9a77b6313d50ae8b8c5"
+    },
+    {
+      "entries": 10000000,
+      "collectionAndCheckpointsSeconds": 1.567852,
+      "finalizationAndSaveSeconds": 4.412308,
+      "reopenSeconds": 0.780781,
+      "journalBytes": 1660004770,
+      "checkpointCount": 4,
+      "program": "after",
+      "round": 3,
+      "wallSeconds": 6.770106208045036,
+      "peakResidentBytes": 794525696,
+      "snapshotSHA256": "a22b1a273803f901e723f9febeb256dd834a495c7a31a9a77b6313d50ae8b8c5"
+    }
+  ],
+  "medianWallSeconds": {
+    "before": 9.410786791937426,
+    "after": 6.770106208045036
+  },
+  "medianPeakResidentBytes": {
+    "before": 3805118464,
+    "after": 794525696
+  },
+  "identicalFinalSnapshots": true,
+  "scope": "Owned synthetic native observations with varied sizes, raw reverse name order and hard links; four increasing checkpoints, deterministic final aggregation/indexing/publication and full validation/reopen. No filesystem metadata enumeration, host contents, UI or cold-cache claim.",
+  "sourceSHA256": {
+    "scripts/benchmark-storage.py": "eb12e3a7af9a637cf0afcfee5d21392cedacd51ba7881339711f64d2f59118e4",
+    "Tests/NativeIndexSafety/storage-benchmark.c": "176d4f2f4896af890b70e6adea3d6a3c38a3a59c044401535d02c71986a78ff7",
+    "Sources/NativeIndex/internal.h": "12d48b116c61700bd71e9a5ec2c1fef0afba5870a68860ce679747b0168d2421",
+    "Sources/NativeIndex/interrupt.c": "ba0ea1255481a2c3b498cc7eb86b323edf0154ad2c1f83614afaaa061158baf4",
+    "Sources/NativeIndex/sqlite.c": "02782a5178f4194b945db66bb106f48826fbec56b724b5db0fa1ac46a1e4697a",
+    "Sources/NativeIndex/storage.c": "03ea9710b6ee22cfecd9490704d3d9265732e5c20e136735685c71c6e2483e14",
+    "Sources/NativeIndex/journal.c": "c026de9a22490cb42d3c3f88b60cf375708a9b793c4a0b4f60bc5e6fcd5ed839",
+    "Sources/NativeIndex/scan.c": "d32643416afe2dfdbaa2ca4f216e0f0ce7b06aa7fa339564bd08386fcff4dd4d",
+    "Sources/NativeIndex/snapshot.c": "f872660330ab68859fce6a0c0a91daed7d0642781ff23fe7f875da900efbddb0",
+    "Sources/NativeIndex/attributes.c": "7893180e38ca0bf54f6852a787216609fa0a12b83793e8290d6c601d899355f9",
+    "Sources/NativeIndex/include/dirlume_native.h": "949fe2e592b95ae557d3c08c3ebf0da3f7f9a1f2ae2e253714229de24fabe270"
+  }
+}

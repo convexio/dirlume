@@ -1,0 +1,10 @@
+{
+  "cases": 788,
+  "passed": 786,
+  "budgetOrOracleInconclusive": 2,
+  "failures": [],
+  "oracleSHA256": "d0cc5edbc6b2823befb6c2b30275f11d488d154e09d5dae563acac313b855a5e",
+  "helperSHA256": "be25f9cee09c017cf810d11ca27c61e1117b02193217846c977d8ea82dd70b45",
+  "go": "go version go1.27.1 darwin/arm64",
+  "os": "macOS-27.0.1-arm64-arm-64bit"
+}

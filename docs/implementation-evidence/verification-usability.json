@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-10-27T18:00:59.019942+00:00",
+  "baseCommit": "ba2b9b3c515e474eaa0de7b8eb4e79e02ec71dab",
+  "environment": {
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "hardware": "Mac16,5",
+    "cpu": "Apple M4 Max",
+    "memoryBytes": 137438953472,
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "go": "go version go1.27.1 darwin/arm64",
+    "sdk": "27.0"
+  },
+  "tests": {
+    "passed": 82,
+    "durationSeconds": 6.273,
+    "log": ".build/usability/verify.log",
+    "logSHA256": "9a254747310f198e62ed4cc36839775011edef62e5eebc0e588075626659d9b5",
+    "importsActualApplicationModule": true,
+    "usabilityTests": 10,
+    "firstLaunchAndIdempotentRememberedRefresh": true,
+    "explicitFolderAndQueuedSwitch": true,
+    "unavailableAndCancelledReadOnlyFallback": true,
+    "pinsAndSuccessfulCacheReplacement": true,
+    "restoreAfterNativeScanPruningAndStaleDisplay": true,
+    "automaticClassificationWithoutHashing": true,
+    "directionBoundNativeAndConservativePaging": true,
+    "mapScopeInvariantAcrossPagesAndFilters": true,
+    "otherItemsReconciled": true,
+    "invalidSizeAndHiddenSelectionRefusal": true,
+    "unrelatedSettingsPreserveEvidence": true,
+    "stressRepeats": [
+      {
+        "log": ".build/usability/stress-1.log",
+        "sha256": "903791ebe38c3e2c8d5ece9cdfab629873630f3e0d44575233e63d4a34a3cec0",
+        "passed": 82
+      },
+      {
+        "log": ".build/usability/stress-2.log",
+        "sha256": "68c1267b15546515944fa5dc52c7a947c3e137d862a965126727c2c4b3878eaa",
+        "passed": 82
+      },
+      {
+        "log": ".build/usability/stress-3.log",
+        "sha256": "67874362209aa7513ae036ad29c02ff284d55a76e627a4aa1e4f70f18b68d76b",
+        "passed": 82
+      }
+    ]
+  },
+  "observations": {
+    "browserCompletionRace": "Reproduced empty first page; scan now stays busy through initial load, then starts idle suggestion work synchronously",
+    "hashing": "Two exploratory runs refused an existing Unicode/resource-fork fixture hash because content or metadata changed. Guard acceptance unchanged; diagnostics split into descriptor token, path, fork length and extended metadata. Initial/plan fixture stage annotated. Three subsequent stress suites and final verification passed; earlier metadata-change source remains unestablished."
+  },
+  "policyConformance": {
+    "cases": 788,
+    "passed": 786,
+    "budgetOrOracleInconclusive": 2,
+    "oracleSHA256": "d0cc5edbc6b2823befb6c2b30275f11d488d154e09d5dae563acac313b855a5e",
+    "helperSHA256": "48dd62d972199ea1bf6d1051b268b752c74fe5512e881a9bb497774f1031b601",
+    "go": "go version go1.27.1 darwin/arm64",
+    "os": "macOS-27.0.1-arm64-arm-64bit"
+  },
+  "sanitizers": {
+    "addressAndUndefined": {
+      "passed": true,
+      "malformedBulkBuffers": 20000,
+      "checkpointProcessExitRecovery": true
+    },
+    "thread": "Not rerun; native C sources unchanged; historical lifecycle evidence retained"
+  },
+  "packaging": {
+    "signature": "ad hoc",
+    "strictDeepVerification": true,
+    "propertyListValid": true,
+    "notarized": false,
+    "buildLog": ".build/usability/build-release.log",
+    "buildLogSHA256": "bf55f1da21b42029be5983765bd1ca7c2ce3e921d2d30e9b3ab8516639a82fec",
+    "buildManifestSHA256": "739597b61e6d7d34ce13c15e380608c61940ae112016e00b23b0dcd5fe03d647"
+  },
+  "artifacts": {
+    ".build/app/out/Products/Release/dirlume-cli": {
+      "sha256": "aa654fadbf650bd13700d3d406e1a392e4751e4ef61d6aaeb38eacadcfcd5e17",
+      "bytes": 2620952
+    },
+    ".build/Dirlume.app/Contents/MacOS/Dirlume": {
+      "sha256": "de1112eac830d7053761a5520a9e0973f0c2970147f7a6697719f4ddb4e98ed8",
+      "bytes": 6045776
+    },
+    ".build/Dirlume.app/Contents/Helpers/dirlume-policy": {
+      "sha256": "6ab39a279e868f4c1dde935055508a35837aefa1a169117f2e5cb89ee47a5b5c",
+      "bytes": 3813424
+    }
+  },
+  "ownedViewRenders": {
+    ".build/usability/startup.png": "3a5a39cbf41a7f33814ee853abfbfabed085f99d3e2c72cc498548b9f9fcfda9",
+    ".build/usability/wide.png": "d9ace97e3bae20b95efb771fc012a0544571bde0913a893346ae1c45c09ff418",
+    ".build/usability/compact.png": "72406613d2d58b149797acad834e053049d8199a2f2fcc6379b161c588472071",
+    ".build/usability/cached.png": "a20dc38618888caf39bec40c9cdd5a70f4a2f35a60a91dbeaa0e86c80682a87c",
+    ".build/usability/map.png": "c3a233a774b620dc549b12968bc7ea9bdfe314577cc4ae98d4a0982026cda4d0",
+    ".build/usability/filtered.png": "43324b93bc611718ba9f3a61597f6196ac745e5f377964a116efb5205c33fdfc",
+    ".build/usability/display-options.png": "d6190d4e2e6475f999ec8f1a0490e6b35a5f991236e3988411c339cc81f113eb",
+    ".build/usability/dark.png": "a86b7f4678d7edd7bd4b54fb9098051d77ca06be728669dca132b95d1e7b9be3"
+  },
+  "renderScope": "Owned shared SwiftUI views via NSHostingView bitmap, visually inspected. Compact browser 1050x740 points, wide 1280x820. Popover contents rendered as shared components; no native input or desktop capture.",
+  "scanRegression": {
+    "file": "docs/implementation-evidence/scan-usability-20000.json",
+    "sha256": "ddaa53b93e250c80003d049bcd662e0e8f053708296f2acd8911e8b563c54b5d",
+    "fixture": {
+      "files": 20000,
+      "directories": 201,
+      "bytesPerFile": 1024,
+      "expectedUniqueDataBytes": 20480000,
+      "shape": "uniform",
+      "cache": "warm; freshly created files; no cache purge",
+      "specialCases": "No hard links, resource forks, cloud placeholders or mount boundaries"
+    },
+    "medianSeconds": {
+      "dirlume-auto": 0.023825583048164845,
+      "dirlume-t1": 0.03749658400192857,
+      "dirlume-t12": 0.024246499873697758,
+      "ncdu-t1": 0.042050041956827044,
+      "ncdu-t12": 0.021432667039334774
+    },
+    "collectorAndCLIUnchangedFromBase": true,
+    "scope": "CLI scan wall time including process startup, fork-aware native measures/change tokens/placeholder flags, hard-link reconciliation, directory aggregation, browse indexes, checksummed durable snapshot publication and SQLite session persistence. Package/provider URL details are refreshed on inspection; non-APFS uses the conservative observer. ncdu scans into memory. No graphical UI or content analysis. This is not a home-directory or cold-cache acceptance benchmark.",
+    "excludesAutomaticContextAnalysisAndGraphicalInteraction": true
+  },
+  "remainingAcceptance": [
+    "Native Finder folder-open delivery and compact popover focus",
+    "Keyboard/VoiceOver and participant interpretation tasks",
+    "Earlier transient fixture metadata changes remain unexplained; integrity refusals retained",
+    "Signed/FDA/provider/removable/power-loss/full-application release gates remain open"
+  ],
+  "sourceSHA256": {
+    ".github/workflows/verify.yml": "af08d3dbcdc2d58f09fa2c129994308258b5bee62c780fa444c0590b82d16599",
+    ".swift-format": "bd76f80cb47e96d65b46896d54816d26996fdda48304dffcc53dcb2d3c82671b",
+    "App/Info.plist": "c4edbcc83a6315335ed196d944a0e7b333a4268d802a63766035438eef5ebf5a",
+    "App/compatibility.json": "75d14c6617b1e14ed532159a5219215f0443243e2813c5dab74be718903210e9",
+    "Package.swift": "129baa2749aaa14939be6a2b520f0568c833fe8fc905ee7975d4df9bfd8e4a29",
+    "README.md": "56ce99c7db97f248491f4699c2c9f5409dd30533d34eabff3ec0b96ba706358b",
+    "Sources/ActionPlanning/Executor.swift": "65f88ebd11c6501ded368ef08d8ff4b9a828bc1ec1d45a8dcacacd427aae9fc1",
+    "Sources/ActionPlanning/Journal.swift": "b7a272c0972848293386899086847313f63bac14731631c9e3acafff2b846185",
+    "Sources/ActionPlanning/Plans.swift": "a4e0aeb0a9589d57e64e0232e4a22f21fcb58f6866fab930b4b2cc4a2934d337",
+    "Sources/BackupAudit/Coverage.swift": "92b76cbc1930ed3423cf2eec7950c987bb877616135f18539558419ff9dd5f98",
+    "Sources/BackupAudit/ResticDefinition.swift": "dff767c1eb139785ba0662b09296c7cd73a8da50f37a0e3a0e76c9a3b6de6f4e",
+    "Sources/BackupAudit/ResticPolicy.swift": "69c781c799c25c50ba7350d5bf4be7243585a2e2deb0c25cd224b4338a05872b",
+    "Sources/BackupAudit/Snapshots.swift": "1e32b0f96ab5b6fb91878b17e65d29269e5a6d59dc53ccb727a547a24463e756",
+    "Sources/BackupAudit/TimeMachine.swift": "fd87b0c15db1dd27211bf8f3b461f3cfa64bed5ac56450a1693230ffb214a36a",
+    "Sources/CSQLite/shim.h": "b052d8e561e942f97b503033ecd2eaa2b35213bdbf374983efe9e68eabdfc024",
+    "Sources/Classification/Classifier.swift": "39e1ddf897b3037a0a0e0aa31dc4b6cbf2882e88630656e70796d99e236964ee",
+    "Sources/Classification/Resources/rules.json": "a65203eecd303afd7a08e813db20f8098d0ae06350876c38510a9e20c15ac823",
+    "Sources/DirlumeApp/AppModel.swift": "845b2dafbfdab2c91ac203a70dcadc7a299f572456353e01f4edd30bc2ef0e4d",
+    "Sources/DirlumeApp/ApplicationDelegate.swift": "e4688b10ad6119ca668a61ac60101febb31ae8f9d0f3a11edbd354174233a662",
+    "Sources/DirlumeApp/BrowserControls.swift": "eaba92b5befc92b5e9cc89377fd04147a2fcbbae8e15dbc85c1755988229fe0d",
+    "Sources/DirlumeApp/DirlumeApp.swift": "6670ff7a84830f916c8fe25961b3768167d9a28058bd1f1f5f177d16acaaf97b",
+    "Sources/DirlumeApp/ExplorerView.swift": "5c63e857337a5992670c6fa6cd739433dff19050a254ef4d6637b49d2047b1de",
+    "Sources/DirlumeApp/ProtectionAssessment.swift": "bbbda7f8c316670919dd12e0aaa5b8f6acdfed0ec530380f525f4656a1ea0da3",
+    "Sources/DirlumeApp/ReviewAndActivity.swift": "f04cfeb7a5ed6340a7dd3c3c400ebdac53d8a318ff8b76d7086601caa01c0f95",
+    "Sources/DirlumeApp/ScanStatusView.swift": "b79c0487dda0e372a9ab02d4351d379cdbddca73b77233ee4164d765858d592b",
+    "Sources/DirlumeApp/SpotlightReview.swift": "70637402fecbecebec7179c1d63120b0c52a2e5dae04c98d0d57e7ed64a8c48e",
+    "Sources/DirlumeApp/Startup.swift": "b2b15a636a764b937f7267200cf73f008408a50fd190ecba65f5b919f3fc7d21",
+    "Sources/DirlumeApp/StorageView.swift": "de74cbd916e06280410a80555c7b0afe0f4713b0f9242ad7ed8240d3709ceacf",
+    "Sources/DirlumeApp/Treemap.swift": "921f76cffccb1f7821e2ce781d9d3d48fec6a24b3709b35b16f0b2314235c517",
+    "Sources/DirlumeApp/Workflows.swift": "1f9083d7523686c317b9c5862b80a201480dca0c5cc207b7751e38dd0f089849",
+    "Sources/DirlumeCLI/Benchmark.swift": "d61dbdeba783b1bdba62e02a530dca476d06abef1577a474c20ac4fd00408629",
+    "Sources/DirlumeCLI/CLI.swift": "f6d4ac3eccdd488031b6219106883c5d1b09001567983463bad8c723f54feecd",
+    "Sources/DirlumeCore/BoundedRead.swift": "1f0eeead5fcd7ba14a5e11b5f17e31af24ba7b5e9117818c8b9af89d8d704d03",
+    "Sources/DirlumeCore/Metadata.swift": "74e5056c5e8c745b89093b7e71f29a1524010154a29da333d9900267c2914f2c",
+    "Sources/DirlumeCore/Models.swift": "63db80987c11338723e6d2ed0ae0f9cb0e74f0b2f8606433d3db3e236c70423c",
+    "Sources/DirlumeCore/PathPresentation.swift": "8c1d69d64765074aadfd61e75eb3c675b7e8c23d891ad8ea9eb8dc7368a4c4b2",
+    "Sources/DirlumeCore/ProcessRunner.swift": "40b04b6df5e506928f47d21031cefb1e22b61b1506615f2dcb86fe2f50b1e258",
+    "Sources/DuplicateAnalysis/ContentHasher.swift": "341227784fad4dbf4ee7a1a90d152668fa4be723b3c41f0d417af3247fb8cbb3",
+    "Sources/FilesystemIndex/IndexStorage.swift": "ae844b70ecdcfaf3529b590d76d2f491d90690c7682c4b24482b3d08257d79da",
+    "Sources/FilesystemIndex/IndexStore.swift": "cd13308f327204f5db01280fd4b44fdb7753f9cd21f2dbd02f018fc9126e9728",
+    "Sources/FilesystemIndex/NativeScan.swift": "5e050b681b95629b1e905b1321eac698cd1a66aa2d6c0aad1e251f5e1b33ebd2",
+    "Sources/FilesystemIndex/Scanner.swift": "57758326325c793fc6b9dc824f614f508ebd728b969a7b61e26fd662d6552d7d",
+    "Sources/NativeIndex/attributes.c": "7893180e38ca0bf54f6852a787216609fa0a12b83793e8290d6c601d899355f9",
+    "Sources/NativeIndex/include/dirlume_native.h": "120b13ad73540e3d8e1ec1ad273d0996d63fc18275b0ba84a8e3f840987c4657",
+    "Sources/NativeIndex/internal.h": "a83f53057d4e6d72b93b2dadd77ddcdf086921e302d45d3935d4850026f805f5",
+    "Sources/NativeIndex/interrupt.c": "ba0ea1255481a2c3b498cc7eb86b323edf0154ad2c1f83614afaaa061158baf4",
+    "Sources/NativeIndex/scan.c": "6a845d374edfa780d51ce8dbd33088c537fad740793e4a4824dfc81af294131d",
+    "Sources/NativeIndex/snapshot.c": "951b058f204f813fbe65d010f04157bfa17698d969056c21ad08c8d39dd11520",
+    "Sources/NativeIndex/sqlite.c": "5643ae929f06171f031980b9e67c851c0f756c2df0685b82618bb37f5d214ef9",
+    "Sources/Recommendations/Recommendations.swift": "292b87bf232a07eb5ed67b20f693762a346c8ace0f1db9ade7bb113d29523bda",
+    "Sources/Recommendations/Spotlight.swift": "bed46b638610006998b35f80e8e80e61cc7062693da6a8908bcec77c192d7399",
+    "Sources/Reporting/Reports.swift": "89bd3891f2372ac57d0e840b5c52dc6f41b56dcbda95291768035c0c20017dc1",
+    "Tests/DirlumeTests/AcceptanceTests.swift": "a9ecf9064b3cd57d36717f43a736d0429e33ae449f1d72a78ff76ab2b3267e6e",
+    "Tests/DirlumeTests/NativeIndexTests.swift": "13d4ccf449231c70c268fb4f4c56cadc351f180a29d439e69b8b39ff1a514a77",
+    "Tests/DirlumeTests/ScanTests.swift": "1e6eedd7923c435b90f3d4c270c85d90206ada858e45a878fba0bfc70ffe2417",
+    "Tests/DirlumeTests/SpotlightTests.swift": "ae729e417f80a0c0cb7883fd1341da56f7ca9eccac8cb2aea2894118e331f6ed",
+    "Tests/DirlumeTests/StorageTests.swift": "6dd2577f6ee2c217e48dc86779e24dacd904858720e22cdef333a09971653119",
+    "Tests/DirlumeTests/UsabilityTests.swift": "9014179acd305602f5192c5b7cf9973e1d890e302e4db6f63ac215631e670c4b",
+    "Tests/DirlumeTests/WorkflowTests.swift": "b6a9f9315123c01dd25b085518d267cd41df75fdefb776637e3b9e8c815ec728",
+    "Tests/NativeIndexSafety/checkpoint-crash.c": "5cd110095c6cfacc412868faebf747dca45e5c1642adff7eaf82687fabdb9612",
+    "Tests/NativeIndexSafety/safety.c": "54b5537cb513acba8288a1e26a8e39421753c5c02e1308fa3a97bc20daf8493b",
+    "scripts/benchmark-scan.py": "71d8e60c3dde79b23ba628a57fcff3caa3ca708b6069a4189c2044ac07a84ac0",
+    "scripts/build-app.sh": "b858e5176031f4b79b5cabac83ff9d9a2f80eae38915459edaed2e715273f0ee",
+    "scripts/build-policy.sh": "76304e704cbc5c4700b1734ebd641b4285b3fe91542b541e85fc6c277a639e3c",
+    "scripts/check-native-safety.sh": "4160616af3d568251f06c4f5c67a2fb8484fa15a6ad31c1b1ba69d6a6b643df1",
+    "scripts/check-policy.py": "45224bfba58b3296007b59800eacf89a9a319ce6ecbd0f29cb1deec0a9b317ba",
+    "scripts/notarize.sh": "93ef5510dd7c35c9f3add16b55f8e123d5c7c2f8fef60b15d1a785847b24a85f",
+    "scripts/probe-spotlight.py": "4bd9ff68b0b6e4e08501c0a7b86da86327e711b162b1dcfca60030d92e9b3849",
+    "scripts/verify.sh": "07b09256ceabe7b0fb2a2e6fca5caa631cbae65da3461c25f1e44bd35213ac4e",
+    "tools/restic-policy/NOTICE.md": "a7f1ea034506f0c2412dd5c628470ceb22d5be4e92bb8122824a37939e6d3f9e",
+    "tools/restic-policy/filter/filter.go": "4c4120df0f0ed1cc48c27530be4724a65c75fc7653882deb5f38596471c24fb8",
+    "tools/restic-policy/filtererrors/errors.go": "37c1771f923eb271bba34e9f5aa0f0fbaece5bc0d5c8514368e835fd59bff6ff",
+    "tools/restic-policy/go.mod": "7c05b31726eb9d72e5f0d5c0dc493259a9467b1cd6d41be73e8f81bd11a90cb1",
+    "tools/restic-policy/main.go": "dde86b3a511a788db2488d0677db413e0e9f6043642e20eeff238a6f9d6b1fc1"
+  }
+}

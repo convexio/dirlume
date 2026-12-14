@@ -1,0 +1,314 @@
+{
+  "collectedAt": "2026-10-27T07:04:43.990663+00:00",
+  "crashCases": [
+    {
+      "blindReplayAttempted": false,
+      "bookmarkError": {},
+      "bookmarkResolvedMovedItem": false,
+      "bookmarkWasStale": false,
+      "cleanupUsedSeparateOracleAfterInterpretation": false,
+      "killPhase": "before-mutation",
+      "outcome": "notAppliedObserved",
+      "ownedTrashRecovered": true,
+      "phase": "started",
+      "sourceExistsAfterCleanup": true,
+      "workerSignal": 9
+    },
+    {
+      "blindReplayAttempted": false,
+      "bookmarkError": {},
+      "bookmarkResolvedMovedItem": false,
+      "bookmarkWasStale": false,
+      "cleanupUsedSeparateOracleAfterInterpretation": false,
+      "killPhase": "after-staging",
+      "outcome": "stagedObservedNeedsReview",
+      "ownedTrashRecovered": true,
+      "phase": "started",
+      "sourceExistsAfterCleanup": true,
+      "workerSignal": 9
+    },
+    {
+      "blindReplayAttempted": false,
+      "bookmarkError": {},
+      "bookmarkResolvedMovedItem": false,
+      "bookmarkWasStale": false,
+      "cleanupUsedSeparateOracleAfterInterpretation": true,
+      "killPhase": "after-mutation-before-result",
+      "outcome": "outcomeUnknown",
+      "ownedTrashRecovered": true,
+      "phase": "started",
+      "sourceExistsAfterCleanup": true,
+      "workerSignal": 9
+    },
+    {
+      "blindReplayAttempted": false,
+      "bookmarkError": {},
+      "bookmarkResolvedMovedItem": true,
+      "bookmarkWasStale": true,
+      "cleanupUsedSeparateOracleAfterInterpretation": true,
+      "killPhase": "after-mutation-with-bookmark",
+      "outcome": "succeededObservedFromBookmark",
+      "ownedTrashRecovered": true,
+      "phase": "started",
+      "sourceExistsAfterCleanup": true,
+      "workerSignal": 9
+    },
+    {
+      "blindReplayAttempted": false,
+      "bookmarkError": {},
+      "bookmarkResolvedMovedItem": false,
+      "bookmarkWasStale": false,
+      "cleanupUsedSeparateOracleAfterInterpretation": true,
+      "killPhase": "after-result-journal",
+      "outcome": "succeededObserved",
+      "ownedTrashRecovered": true,
+      "phase": "completed",
+      "sourceExistsAfterCleanup": true,
+      "workerSignal": 9
+    }
+  ],
+  "environment": {
+    "OS": "27.0.1",
+    "build": "26A434",
+    "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "root": false,
+    "scope": "newly created owned local APFS fixtures only"
+  },
+  "ownedFixturesRecoveredBeforeCleanup": true,
+  "schemaVersion": 1,
+  "sourcesSHA256": {
+    "Probe.swift": "ca272f558affabad11ad5e1886452f5719da33f91e0f56040b7907926c7fc1d3",
+    "run.py": "7ac4eaa6f4b00ad7ef63ac32f9e07ff9504f4449d14bafca5c194a1efe7ccfa6"
+  },
+  "suite": {
+    "euidIsRoot": false,
+    "mode": "suite",
+    "os": "Version 27.0.1 (Build 26A434)",
+    "records": [
+      {
+        "name": "target-replacement-rejected",
+        "observed": {
+          "freshTokenChanged": true,
+          "identityChanged": true,
+          "replacementPreserved": true
+        }
+      },
+      {
+        "name": "final-symlink-rejected",
+        "observed": {
+          "identityChanged": true,
+          "openNoFollowErrno": 62,
+          "openNoFollowResult": -1,
+          "outsidePreserved": true
+        }
+      },
+      {
+        "name": "ancestor-symlink-detected-with-descriptor-walk",
+        "observed": {
+          "boundParentStillNamesOriginal": true,
+          "finalOnlyFollowedReplacementAncestor": true,
+          "walkErrno": 20,
+          "walkRejectedSymlink": true
+        }
+      },
+      {
+        "name": "directory-root-token-misses-descendant-content-change",
+        "observed": {
+          "directoryRootUnchanged": true,
+          "manifestChanged": true
+        }
+      },
+      {
+        "name": "directory-addition-invalidates-manifest",
+        "observed": {
+          "manifestChanged": true
+        }
+      },
+      {
+        "name": "retained-copy-content-change-rejected",
+        "observed": {
+          "freshTokenChanged": true,
+          "initialPairWasEqual": true,
+          "removableCopyPreserved": true,
+          "retainedHashChanged": true,
+          "sameLength": true
+        }
+      },
+      {
+        "name": "retained-copy-missing-rejected",
+        "observed": {
+          "beforeExisted": true,
+          "freshLookupErrno": 2,
+          "rejectMissing": true
+        }
+      },
+      {
+        "name": "held-descriptor-mutation-survives-staging",
+        "observed": {
+          "sameBoundObject": true,
+          "stagedHashChanged": true,
+          "writtenBytes": 6
+        }
+      },
+      {
+        "name": "hardlink-mutation-survives-staging",
+        "observed": {
+          "sameIdentity": true,
+          "stagedHashChanged": true
+        }
+      },
+      {
+        "name": "unique-open-is-not-a-content-freeze",
+        "observed": {
+          "existingWriterStillWrites": true,
+          "hashChanged": true,
+          "initialUniqueOpen": true,
+          "laterHardlinkCreationResult": 0,
+          "laterHardlinkErrno": 0,
+          "multiplyLinkedUniqueOpenErrno": 107,
+          "multiplyLinkedUniqueOpenResult": -1,
+          "uniqueOpenErrno": 0
+        }
+      },
+      {
+        "name": "resolve-beneath-rejects-scope-escape",
+        "observed": {
+          "escapeErrno": 107,
+          "escapeOpenRejected": true,
+          "insideErrno": 0,
+          "insideOpenSucceeded": true
+        }
+      },
+      {
+        "name": "stage-capture-postcheck-rejects-replacement",
+        "observed": {
+          "captureErrno": 0,
+          "captureResult": 0,
+          "postcheckRejected": true,
+          "replacementPreserved": true,
+          "rollbackResult": 0
+        }
+      },
+      {
+        "name": "valid-stage-postcheck-trash-restore",
+        "observed": {
+          "captureResult": 0,
+          "capturedIdentityAndDigestMatch": true,
+          "renameChangedCTime": true,
+          "restoredToOriginal": true,
+          "trashIdentityAndDigestMatch": true
+        }
+      },
+      {
+        "name": "stage-rollback-collision-preserves-both",
+        "observed": {
+          "captureResult": 0,
+          "collisionPreserved": true,
+          "rollbackErrno": 17,
+          "rollbackResult": -1,
+          "stagedOriginalPreserved": true
+        }
+      },
+      {
+        "name": "nested-selection-components",
+        "observed": {
+          "childContained": true,
+          "normalizedEscapeNotContained": true,
+          "similarPrefixNotContained": true
+        }
+      },
+      {
+        "name": "policy-concurrent-ancestor-change",
+        "observed": {
+          "before": false,
+          "childMutationStatus": 0,
+          "effectiveAfter": true,
+          "effectiveAfterCleanup": false,
+          "externalParentStatus": 0,
+          "parentCleanupStatus": 0
+        }
+      },
+      {
+        "name": "digest-cost",
+        "observed": {
+          "bytes": 16777216,
+          "definition": "data-fork-only feasibility; SP-007 defines production content",
+          "milliseconds": [
+            7.014417,
+            72.684,
+            7.329375
+          ],
+          "readBufferBytes": 524288,
+          "trials": 3
+        }
+      },
+      {
+        "name": "manifest-cost",
+        "observed": {
+          "definition": "fresh path/native metadata manifest; not content quiescence proof",
+          "entries": 1000,
+          "milliseconds": [
+            8.492792,
+            152.064167,
+            358.319959
+          ],
+          "trials": 3
+        }
+      },
+      {
+        "name": "native-trash-and-collision-recovery",
+        "observed": {
+          "alreadyTrashedSourceRejected": true,
+          "bothPreserved": true,
+          "collisionError": {
+            "code": 516,
+            "domain": "NSCocoaErrorDomain"
+          },
+          "identityPreserved": true,
+          "restoredContent": "reviewed",
+          "resultURLReturned": true,
+          "sourceAbsentAfterTrash": true
+        }
+      },
+      {
+        "name": "native-trash-race-demonstration",
+        "observed": {
+          "heldDescriptorStillOriginal": true,
+          "replacementRestored": true,
+          "reviewedOriginalPreserved": true,
+          "separateInterferenceProcess": true,
+          "trashMovedReplacementNotReviewedObject": true
+        }
+      },
+      {
+        "name": "cancellation-stops-new-operations",
+        "observed": {
+          "allOwnedItemsRestored": true,
+          "outcomes": [
+            "succeeded",
+            "cancelled",
+            "cancelled"
+          ],
+          "unscheduledTargetsUnchanged": true
+        }
+      },
+      {
+        "name": "directory-addition-after-validation-moves-unreviewed-child",
+        "observed": {
+          "bothChildrenRestored": true,
+          "manifestChangedAfterValidation": true,
+          "newChildMovedByNativeTrash": true
+        }
+      }
+    ],
+    "retainedTrashCount": 0,
+    "schemaVersion": 1
+  },
+  "unverified": [
+    "power loss / durable fsync guarantees",
+    "cloud/FileProvider and remote Trash",
+    "disconnect during native Trash",
+    "hostile filesystem / privileged adversary",
+    "complete resource-fork content contract (SP-007)"
+  ]
+}

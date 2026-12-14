@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-10-27T18:33:51.773035+00:00",
+  "baseCommit": "93459d343dd5b51ff2f01ba47e0944b59c6f95bd",
+  "environment": {
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "sdk": "27.0"
+  },
+  "scope": "View layout, presentation and owned rendering fixtures only. No collector, index, classification, duplicate engine or action-authorization changes.",
+  "fixes": [
+    "Readable sidebar icons in both appearances",
+    "Opaque map fills with white-label contrast above 6:1; selection uses outline",
+    "Shorter adaptive map and compact pending-totals message preserve table space",
+    "Separate file/byte progress totals, timing/worker details and collection warnings",
+    "Duplicate rows lead with filenames and shorten parent paths while retaining full-path help",
+    "Bounded scrolling Spotlight review and definition import with pinned action footers; shorter action-review sheet",
+    "Activity empty state fills the workspace without an empty list",
+    "Retention picker displays its full selected value"
+  ],
+  "checks": {
+    "swiftTests": {
+      "command": "swift test --scratch-path .build/check",
+      "passed": 82,
+      "durationSeconds": 7.58,
+      "log": ".build/layout-review/tests.log",
+      "logSHA256": "b9798f2b9e8794e3632d0884372b1bf1315d890f0e9db99300e4bb67d2b30a9a"
+    },
+    "format": {
+      "command": "swift format lint --strict <modified app Swift files>",
+      "passed": true,
+      "files": [
+        "Sources/DirlumeApp/DirlumeApp.swift",
+        "Sources/DirlumeApp/ExplorerView.swift",
+        "Sources/DirlumeApp/ReviewAndActivity.swift",
+        "Sources/DirlumeApp/ScanStatusView.swift",
+        "Sources/DirlumeApp/SpotlightReview.swift",
+        "Sources/DirlumeApp/StorageView.swift",
+        "Sources/DirlumeApp/Treemap.swift",
+        "Sources/DirlumeApp/Workflows.swift"
+      ]
+    },
+    "diffWhitespace": {
+      "command": "git diff --check",
+      "passed": true
+    },
+    "packaging": {
+      "command": "./scripts/build-app.sh",
+      "signature": "ad hoc",
+      "strictDeepSignatureVerified": true,
+      "propertyListValid": true,
+      "notarized": false,
+      "buildLog": ".build/layout-review/build-release.log",
+      "buildLogSHA256": "22fdf96b9dacb1f0af1add08764de77c828c1f33f2572352588c25d4a922cad7",
+      "buildManifestSHA256": "9a80b0796938bd2246e722f47269f871b7350b1f539881d19eb9366537fb1c86"
+    },
+    "opaqueMapFillContrastWithWhite": {
+      "#006b70": 6.293,
+      "#2459a7": 6.858,
+      "#5443a1": 7.794,
+      "#7d3798": 7.312,
+      "#975000": 6.064,
+      "#006d53": 6.34
+    },
+    "scanPerformance": "Not rerun; scanner/index/CLI sources unchanged. Previous measurements retain their recorded scope."
+  },
+  "artifacts": {
+    ".build/Dirlume.app/Contents/MacOS/Dirlume": {
+      "sha256": "ed82031a87961f3acb07e1b3f5698c08768c207332b5c397d5433b16b71b47a6",
+      "bytes": 6207040
+    },
+    ".build/app/out/Products/Release/dirlume-cli": {
+      "sha256": "aa654fadbf650bd13700d3d406e1a392e4751e4ef61d6aaeb38eacadcfcd5e17",
+      "bytes": 2620952
+    },
+    ".build/Dirlume.app/Contents/Helpers/dirlume-policy": {
+      "sha256": "d47f311c583d58ece8fbc7dab9fabe9dd76f36e8de02f817955abb2523914cab",
+      "bytes": 3813424
+    }
+  },
+  "ownedViewRenders": {
+    ".build/layout-review/final-minimum.png": {
+      "sha256": "d6977097acb5001a1e25e9ffdde9e70c5242e50a9d2981f7e5b8999ff845fff8",
+      "bytes": 738538,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--spotlight-inspector-preview"
+      ]
+    },
+    ".build/layout-review/final-wide-dark.png": {
+      "sha256": "a80809dadc710607101b3f27bb82abedfea21fe4ead1f57010711f920b3221d4",
+      "bytes": 1385581,
+      "points": [
+        1280,
+        820
+      ],
+      "pixels": [
+        2560,
+        1640
+      ],
+      "flags": [
+        "--dark-preview",
+        "--spotlight-inspector-preview"
+      ]
+    },
+    ".build/layout-review/final-progress.png": {
+      "sha256": "244f90cf52bb9cf80ddc71f08eb74a17b9fb5af4b6e3db80b54f552ddc8eb2fc",
+      "bytes": 724651,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--scan-progress",
+        "--dense-progress-preview"
+      ]
+    },
+    ".build/layout-review/final-finalizing.png": {
+      "sha256": "0503c6ac5e4879500727caff5e206c975bd7c3ccc334e14877019f44948f9335",
+      "bytes": 846513,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--finalizing-progress"
+      ]
+    },
+    ".build/layout-review/final-duplicates.png": {
+      "sha256": "6221aa7fd9bb1d39458e284f54e56e1f5b648670097679da398e9ecd740ac05c",
+      "bytes": 904803,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--duplicates-preview",
+        "--long-path-preview"
+      ]
+    },
+    ".build/layout-review/final-backups.png": {
+      "sha256": "ecde19dee66a9351d2e985e88138343b6d5912f4b136134017f4d6146482fbfb",
+      "bytes": 1269612,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--backups-preview",
+        "--long-path-preview"
+      ]
+    },
+    ".build/layout-review/final-activity.png": {
+      "sha256": "1e6f2f7fb8faf001be9b65455ad59f4def871a2e9db598fceafe3695d6a64257",
+      "bytes": 737348,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--activity-preview"
+      ]
+    },
+    ".build/layout-review/final-review.png": {
+      "sha256": "c87d8893cc78985bd9ec0e4ab4933ceca1fd4ae9832b47840bd46915bce6e697",
+      "bytes": 1015685,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--spotlight-review-preview",
+        "--long-path-preview"
+      ]
+    },
+    ".build/layout-review/final-definition.png": {
+      "sha256": "1d04a770c529a9a0aa92fcc34928ec6af2120c70738a786f9e555eb9d5c99bce",
+      "bytes": 571936,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--definition-preview"
+      ]
+    },
+    ".build/layout-review/final-plan.png": {
+      "sha256": "874b1376e117faaa2d03664f9119350f8d29ed3dad43e4f28b0738d0580c9133",
+      "bytes": 1106514,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--plan-preview",
+        "--long-path-preview"
+      ]
+    },
+    ".build/layout-review/final-settings.png": {
+      "sha256": "bbb4cef1303cf2d0ce2a07f269234c5c465988b7703c219f808709a94acde855",
+      "bytes": 525628,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--settings-preview"
+      ]
+    },
+    ".build/layout-review/final-startup.png": {
+      "sha256": "110d1999282931a82355bfef7b87cc691dd8724896f21a60cbf7eb5cebf0fd08",
+      "bytes": 702252,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--startup-preview"
+      ]
+    },
+    ".build/layout-review/final-suggestions.png": {
+      "sha256": "b797af0edfed579b954a47b46949e52970afd347776bfb7b29e8047ca458b3d9",
+      "bytes": 1145186,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--spotlight-preview"
+      ]
+    },
+    ".build/layout-review/final-storage.png": {
+      "sha256": "ed09f10069bd2cc3513ff68404bc93fdd858efe6ed95947b389eab6b4e3698bb",
+      "bytes": 650399,
+      "points": [
+        1000,
+        680
+      ],
+      "pixels": [
+        2000,
+        1360
+      ],
+      "flags": [
+        "--minimum-preview",
+        "--storage-preview"
+      ]
+    }
+  },
+  "baselineComparisonImages": {
+    ".build/layout-review/before-backups.png": {
+      "sha256": "84428ea1f3b6a88adb7d84fc5bb42038f7304b40a3f565bb8e8c1e579ee6ebbc",
+      "bytes": 1143385
+    },
+    ".build/layout-review/before-dark.png": {
+      "sha256": "8b84be19a0cbaba71766840972cba8b1621fdd91e26644dede0a41a173e8ffd5",
+      "bytes": 1388502
+    },
+    ".build/layout-review/before-duplicates.png": {
+      "sha256": "4fa30ba385a982870c41d07ffb4a500a084f0e981f9ddbb00a7a64d78a3bdcd0",
+      "bytes": 922230
+    },
+    ".build/layout-review/before-minimum.png": {
+      "sha256": "337017b02f80e1e172527a4a2ff507530b38cb9c032026ec7cd48e4393cec8ea",
+      "bytes": 739725
+    },
+    ".build/layout-review/before-plan.png": {
+      "sha256": "0b4b605d2660224d2fb82f6e851d52449f31be11597176de33609b6c5f6e9d3b",
+      "bytes": 1104719
+    },
+    ".build/layout-review/before-progress.png": {
+      "sha256": "80d1ca146abfcf66649a4fbab6a4db7010d00fed88df9c02aec801e8b5f92457",
+      "bytes": 974079
+    },
+    ".build/layout-review/before-review.png": {
+      "sha256": "ec4f6d26bdd24122ef0630089a903af9978c1abb394c0a805b8af645318e8409",
+      "bytes": 1018850
+    },
+    ".build/layout-review/before-suggestions.png": {
+      "sha256": "01b87e9638c2492896d78e999c9addd50e7c643b6564845be6833de4119286ab",
+      "bytes": 1145177
+    }
+  },
+  "baselineComparisonScope": "Baseline UI captured with the new owned fixture flags before corresponding view edits; local images are ignored artifacts.",
+  "visualReview": "All fourteen view cases inspected. Final minimum/wide-dark map and storage images rechecked after the final palette and picker edits. No clipped primary controls observed in these cases.",
+  "fixtureSafety": {
+    "disposableOwnedFoldersOnly": true,
+    "realHomeScanned": false,
+    "reviewPlansExecuted": false,
+    "spotlightSettingsChanged": false,
+    "desktopCaptureOrGlobalAutomation": false,
+    "denseProgress": "Synthetic counters copied onto owned scan progress for display stress only."
+  },
+  "limits": [
+    "Owned view-content bitmaps do not include Scene-native toolbars or prove native sheet presentation.",
+    "Native resizing, active-folder expansion, sheet/popover keyboard focus, increased text settings, VoiceOver and participant task comprehension remain manual acceptance work.",
+    "No scan throughput, full-app interaction latency or provider/permission acceptance claims derive from these UI fixtures."
+  ],
+  "sourceSHA256": {
+    "Sources/DirlumeApp/DirlumeApp.swift": "a0f4947919108a2113cbbf7e510eacb9e1641192c2737629428f8369bd1e7c4e",
+    "Sources/DirlumeApp/ExplorerView.swift": "67a44a63a16f349b0605753d0d9b256381dc65cac136692158407c88c9d98e58",
+    "Sources/DirlumeApp/ReviewAndActivity.swift": "5f08febd2bed78c3e3f06aa0f64830d6875349c6864e28f9eee1778517c071b9",
+    "Sources/DirlumeApp/ScanStatusView.swift": "29b0a78fc5be7edfea6f5d6915202b8adf7ab88ce658157e1a316e57a1d9908a",
+    "Sources/DirlumeApp/SpotlightReview.swift": "7096b35cc7d7e027d50ac698f91d3729c502d7c74ca4cb1e920e3256e2d14ffb",
+    "Sources/DirlumeApp/StorageView.swift": "dd42dcd7aa16d62b415bc468a11f05c9e50a440f011e66f708318992541c8860",
+    "Sources/DirlumeApp/Treemap.swift": "aee49b45f21930dff7e6c7adaae0e2889b9a6a6e7a3e0c66a22016a099273fd4",
+    "Sources/DirlumeApp/Workflows.swift": "161034b0dddf32297f1a52e351b9c7f01e1bda3ad6d583d7feabfa01f24b5fff"
+  }
+}

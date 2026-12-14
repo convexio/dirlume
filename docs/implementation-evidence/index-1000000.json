@@ -1,0 +1,12 @@
+{
+  "aggregateSeconds" : 6.2216529846191406,
+  "architecture" : "arm64",
+  "databaseBytes" : 1306210304,
+  "ingestSeconds" : 121.49602103233337,
+  "navigationP95Milliseconds" : 1.7919540405273438,
+  "os" : "Version 27.0.1 (Build 26A434)",
+  "peakResidentBytes" : 28377088,
+  "schemaVersion" : 1,
+  "scope" : "Production schema and bounded query benchmark; synthetic wide directory. This is not a full-app\/provider\/real-filesystem acceptance measurement.",
+  "syntheticEntries" : 1000000
+}
