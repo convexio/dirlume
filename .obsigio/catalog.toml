@@ -1,0 +1,71 @@
+# Obsigio Autonomous Conductor Product & Quality Catalog
+
+[product]
+slug = "dirlume"
+display_name = "Dirlume"
+tier = 3
+default_branch = "main"
+skills = [
+  "convexio-product-standard",
+  "repo-standards",
+  "convexio-verification",
+  "convexio-cli",
+  "forgejo-ci",
+]
+
+[[modules]]
+slug = "native-scanner"
+code_paths = [
+  "Sources/NativeIndex/**",
+  "Sources/CSQLite/**",
+  "Sources/FilesystemIndex/**",
+  "Tests/NativeIndexSafety/**",
+]
+disciplines = ["issue-delivery", "security-hardening", "quality-perf"]
+verify_commands = ["mise run check"]
+
+[[modules]]
+slug = "core-and-cli"
+code_paths = [
+  "Sources/DirlumeCore/**",
+  "Sources/DirlumeCLI/**",
+  "Sources/Classification/**",
+  "Sources/DuplicateAnalysis/**",
+  "Sources/BackupAudit/**",
+  "Sources/ActionPlanning/**",
+  "Sources/Analysis/**",
+  "Sources/Recommendations/**",
+  "Sources/Reporting/**",
+  "Tests/DirlumeTests/**",
+]
+disciplines = ["issue-delivery", "architecture-review", "quality-perf"]
+verify_commands = ["mise run check"]
+
+[[modules]]
+slug = "macos-app-and-docs"
+code_paths = [
+  "Sources/DirlumeApp/**",
+  "App/**",
+  "docs/**",
+  "scripts/**",
+  "Package.swift",
+  "mise.toml",
+]
+disciplines = ["gold-standard-audit", "docs-sync", "ux-deslop"]
+verify_commands = [
+  "mise run check:docs",
+  "mise run lint",
+]
+notes = "Public MIT repository mirrored to GitHub. Local-only macOS utility with zero telemetry or network dependency; keep all tracked files free of private hostnames or customer references."
+
+[[cadences]]
+slug = "gold-standard-drift-audit"
+module = "macos-app-and-docs"
+discipline = "gold-standard-audit"
+soft_days = 7
+hard_days = 14
+watermark = "quality_signal"
+harness = "codex"
+agent_identity = "obsigio-arch"
+sandbox_profile = "obsigio-coding-kata"
+prompt_hint = "Run ci-kit repo-lint --json, mise run check:docs, mise run lint, public-hygiene checks, and workflow/doc/hygiene checks; emit artifacts/gold-standard-scorecard.json and file bounded findings for any Convexio Gold Standard or public-mirror hygiene drift."
