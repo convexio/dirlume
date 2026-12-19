@@ -19,6 +19,10 @@ Search Privacy advisor, and Time Machine exclusion manager.
 ## Local Verification
 
 ```sh
+mise run check           # Full local gate: check:docs + lint + test
+mise run check:docs      # Documentation, brand spelling, and metadata hygiene
+mise run lint            # gitleaks, Forgejo workflow lint, and public-hygiene checks
+mise run test            # Calls ./scripts/verify.sh on macOS 15+
 ./scripts/verify.sh      # C ASan/UBSan/TSan safety, Swift tests, CLI & Python bytecode checks
 ./scripts/build-app.sh   # Release build + ad-hoc/Developer ID signed .build/Dirlume.app
 ```

@@ -8,6 +8,7 @@
 ^App/compatibility\.json$                @enno
 ^\.gitleaks\.toml$                       @enno
 ^hk\.pkl$                                @enno
+^mise\.(toml|lock)$                      @enno
 ^renovate\.json$                         @enno
 
 # CI/CD pipelines, build/signing scripts, and safety-critical core modules
