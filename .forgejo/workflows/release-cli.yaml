@@ -118,7 +118,7 @@ jobs:
     if: ${{ github.ref_type == 'tag' }}
     runs-on: ci-kata
     container:
-      image: afar-unnamed-tripping-matchbook-speech-finer.hf40.de/ops/release-tools:main-1592@sha256:3738c5e807ff284df549b7be34153aff6e03a1fe1c1a4589de2697a77a27f25a
+      image: afar-unnamed-tripping-matchbook-speech-finer.hf40.de/ops/release-tools:main-2316@sha256:7220213d4e4f5fb7df1b414abb4b040e43d2c081732f26c99f8b484a345270b9
     steps:
       - name: Checkout repository
         uses: https://afar-unnamed-tripping-matchbook-speech-finer.hf40.de/ops/ci-kit/actions/git-checkout@v1
