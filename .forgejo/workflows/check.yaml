@@ -14,9 +14,6 @@ concurrency:
   group: dirlume-check-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/mq/main' }}
 
-env:
-  CI_CACHE_URL: http://ci-cache.forgejo-ci.svc.cluster.local:8080/dirlume
-
 jobs:
   plan:
     name: Plan Scope & Tree Reuse
@@ -27,17 +24,26 @@ jobs:
       macos_changed: ${{ steps.scope.outputs.macos_changed }}
     steps:
       - name: Checkout repository
-        uses: https://afar-unnamed-tripping-matchbook-speech-finer.hf40.de/ops/ci-kit/actions/git-checkout@main
+        uses: ${{ github.server_url }}/ops/ci-kit/actions/git-checkout@v1
         with:
           token: ${{ github.token }}
           fetch_depth: "50"
 
+      - name: Check public hygiene on all tracked files
+        run: |
+          set -eu
+          script="$(mktemp)"
+          trap 'rm -f "$script"' EXIT
+          curl -fsSL "$GITHUB_SERVER_URL/ops/ci-kit/raw/branch/main/scripts/check-public-hygiene.sh" -o "$script"
+          test -s "$script"
+          bash "$script" --root . --license "MIT License"
+
       - name: Plan verified-tree reuse
         id: verified_tree
-        uses: https://afar-unnamed-tripping-matchbook-speech-finer.hf40.de/ops/ci-kit/actions/verified-tree-plan@main
+        uses: ${{ github.server_url }}/ops/ci-kit/actions/verified-tree-plan@v1
         with:
           token: ${{ github.token }}
-          ci_cache_url: ${{ env.CI_CACHE_URL }}
+          ci_cache_url: ${{ vars.CI_CACHE_URL || env.CI_CACHE_URL }}
 
       - name: Compute PR path scope
         id: scope
@@ -65,7 +71,7 @@ jobs:
     name: Secrets
     needs: [plan]
     if: needs.plan.outputs.skip_check != 'true'
-    uses: ops/ci-kit/.forgejo/workflows/secrets.yaml@main
+    uses: ops/ci-kit/.forgejo/workflows/secrets.yaml@v1
 
   macos:
     name: macOS Build & Verify
@@ -74,7 +80,7 @@ jobs:
     runs-on: macos-arm64
     steps:
       - name: Checkout repository
-        uses: https://afar-unnamed-tripping-matchbook-speech-finer.hf40.de/ops/ci-kit/actions/git-checkout@main
+        uses: ${{ github.server_url }}/ops/ci-kit/actions/git-checkout@v1
         with:
           token: ${{ github.token }}
 
@@ -91,9 +97,9 @@ jobs:
     runs-on: ci-kata
     steps:
       - name: Record verified tree hint
-        uses: https://afar-unnamed-tripping-matchbook-speech-finer.hf40.de/ops/ci-kit/actions/verified-tree-record@main
+        uses: ${{ github.server_url }}/ops/ci-kit/actions/verified-tree-record@v1
         with:
           tree_sha: ${{ needs.plan.outputs.tree_sha }}
-          ci_cache_url: ${{ env.CI_CACHE_URL }}
+          ci_cache_url: ${{ vars.CI_CACHE_URL || env.CI_CACHE_URL }}
           label: All Dirlume checks passed
           skip_check: ${{ needs.plan.outputs.skip_check }}

@@ -20,15 +20,23 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CI_KIT_RAW_URL: https://afar-unnamed-tripping-matchbook-speech-finer.hf40.de/ops/ci-kit/raw/branch/main
+  CI_KIT_RAW_URL: ${{ github.server_url }}/ops/ci-kit/raw/branch/main
 
 jobs:
   build-macos:
     name: Build, Sign & Notarize macOS CLI (arm64)
     runs-on: macos-arm64
+    outputs:
+      registry: ${{ steps.registry.outputs.host }}
     steps:
+      - name: Resolve release registry
+        id: registry
+        run: |
+          registry="${GITHUB_SERVER_URL#*://}"
+          echo "host=${registry%%/*}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
-        uses: https://afar-unnamed-tripping-matchbook-speech-finer.hf40.de/ops/ci-kit/actions/git-checkout@v1
+        uses: ${{ github.server_url }}/ops/ci-kit/actions/git-checkout@v1
         with:
           token: ${{ github.token }}
 
@@ -118,10 +126,10 @@ jobs:
     if: ${{ github.ref_type == 'tag' }}
     runs-on: ci-kata
     container:
-      image: afar-unnamed-tripping-matchbook-speech-finer.hf40.de/ops/release-tools:main-2316@sha256:7220213d4e4f5fb7df1b414abb4b040e43d2c081732f26c99f8b484a345270b9
+      image: ${{ needs.build-macos.outputs.registry }}/ops/release-tools:main-2316@sha256:7220213d4e4f5fb7df1b414abb4b040e43d2c081732f26c99f8b484a345270b9
     steps:
       - name: Checkout repository
-        uses: https://afar-unnamed-tripping-matchbook-speech-finer.hf40.de/ops/ci-kit/actions/git-checkout@v1
+        uses: ${{ github.server_url }}/ops/ci-kit/actions/git-checkout@v1
         with:
           token: ${{ github.token }}
 
