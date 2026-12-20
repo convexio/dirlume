@@ -85,7 +85,7 @@ Do not use the real backup repository or personal data as a mutation fixture. Sn
 | [SP-006](spikes/006-index-scale-results.md) | 60 controls at 1m/5m entries plus pinned GRDB/view probes | Bounded component evidence; full-app RSS, visible feedback and VoiceOver remain open |
 | [SP-007](spikes/007-duplicate-content-results.md) | 42 fork/content/metadata controls | Versioned digest, mutations, growth and cancellation checkpoints; provider/large-fork matrix remains open |
 | [SP-008](spikes/008-coverage-interpretation-results.md) | 446 semantic controls, native build and two owned-view renders | Eleven fictional scenarios; no Computer Use dependency; human and assistive-technology task evidence remains separate |
-| [Filesystem continuation](spikes/first-wave-continuations.md) | 62 controls | Case-sensitive APFS/HFS+ and actual restic mounted-boundary oracle; ExFAT creation failed and is unmeasured |
+| [Filesystem continuation](spikes/first-wave-continuations.md) | 47 checks | Case-sensitive APFS, journaled HFS+ and device identity. ExFAT creation failed and remains unmeasured. |
 | [Matcher continuation](spikes/restic-conformance-continuation.md) | 788 bounded comparisons | 98 semantic disagreements and seven process-budget inconclusives are retained; verifier success confirms counterexamples, not conformance |
 
 These checks harden contracts and supply regression examples. They do not constitute complete application acceptance. The result records and executable harnesses define their exact reproduction and source-hash boundaries.

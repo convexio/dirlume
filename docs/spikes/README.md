@@ -18,7 +18,7 @@ These timeboxes exclude waiting for controlled hardware, test destinations, cred
 | [SP-002 observations](002-filesystem-semantics-results.md) | Local APFS contracts resolved; provider/compression/snapshot/other-filesystem matrix inconclusive |
 | [SP-003 observations](003-restic-fidelity-results.md) | Bounded local policy and matching findings resolved; production conformance/version/backend matrix inconclusive |
 
-Subsequent [filesystem/mount](first-wave-continuations.md) and [matcher conformance](restic-conformance-continuation.md) continuations add measured cases. The latter found concrete native semantic failures and invalidates any production inference from the original 142 matching examples.
+Subsequent [filesystem metadata](first-wave-continuations.md) and [matcher conformance](restic-conformance-continuation.md) continuations add measured cases. The latter found concrete native semantic failures and invalidates any production inference from the original 142 matching examples.
 
 ## Selected remaining investigations
 

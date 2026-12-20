@@ -16,7 +16,7 @@ else
   python3 -c '
 import pathlib, re, sys
 bad_brand = re.compile(r"\\b(Dir[L]ume|Lit[R]isk|Lit [R]isk|Quota[T]race)\\b")
-bad_path = re.compile(r"(?<![\\w$\":/])(/home/|/var/home/|/Users/|[A-Z]:\\\\\\\\)\\w")
+bad_path = re.compile(r"(?<![\\w$\\\":/])(/home/|/var/home/|/Users/|[A-Z]:\\\\\\\\)\\w")
 errors = 0
 for target in [pathlib.Path("README.md"), pathlib.Path("AGENTS.md"), *sorted(pathlib.Path("docs").rglob("*.md"))]:
     if not target.is_file():
@@ -39,6 +39,7 @@ fi
 description = "Run secret scanning, Forgejo workflow lint, and public repository hygiene checks"
 run = """
 set -eu
+./scripts/check-restic-boundary.sh
 if command -v gitleaks >/dev/null 2>&1; then
   gitleaks git . --config .gitleaks.toml --no-banner
 else

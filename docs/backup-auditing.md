@@ -1,6 +1,6 @@
 # Backup policy and coverage auditing
 
-Dirlume evaluates what a backup definition intends to include and separately records what a relevant snapshot contains. Current policy, historical presence, freshness, current-file comparison, and destination independence remain distinct.
+Dirlume's backup audit covers only Time Machine exclusions. `convexio/seponio` exclusively owns and tests restic backup behavior, including traversal across mounts. The restic policy and snapshot sections below describe historical design work.
 
 Requirements are R-TM-001 through R-COV-003 in the [product specification](product-spec.md). The initial adapter contracts are refined by SP-001 and SP-003.
 
@@ -82,7 +82,7 @@ An exclusion-file export must be evaluated using the same semantics as the impor
 
 Preserve case-sensitive and case-insensitive pattern groups and their origins. In the measured restic baseline, file-supplied patterns append after CLI patterns independent of argv position, and negation cannot cancel an exclusion in the other case-sensitivity group. Literal export must handle environment expansion and whitespace trimming: double dollar signs and use tested literal whitespace encoding where representable; reject line-delimited paths that cannot round-trip.
 
-The [mounted-boundary continuation](spikes/first-wave-continuations.md) verifies --one-file-system against an actual distinct mounted device: evaluate the starting filesystem separately for every explicit source. A nested mount is excluded under its ancestor source but is included when explicitly supplied as another source. That traversal boundary is not evidence of independent physical backup storage.
+The [filesystem continuation](spikes/first-wave-continuations.md) demonstrates why a distinct mounted device ID alone cannot establish independent physical storage.
 
 ## Snapshot inspection and mapping
 
