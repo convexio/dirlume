@@ -44,12 +44,9 @@ if command -v gitleaks >/dev/null 2>&1; then
 else
   echo "note: gitleaks not installed; skipping secret scan" >&2
 fi
-if [ -f ../../ops/ci-kit/scripts/lint-forgejo-workflows.py ]; then
-  python3 ../../ops/ci-kit/scripts/lint-forgejo-workflows.py .forgejo/workflows
-fi
-if [ -f ../../ops/ci-kit/scripts/check-public-hygiene.sh ]; then
-  ../../ops/ci-kit/scripts/check-public-hygiene.sh --root . --license "MIT License" --exclude '^\\.forgejo/' --exclude '^hk\\.pkl$'
-fi
+scripts="${CI_KIT_DIR:-../../ops/ci-kit}/scripts"
+python3 "$scripts/lint-forgejo-workflows.py" .forgejo/workflows
+bash "$scripts/check-public-hygiene.sh" --root . --license "MIT License"
 """
 
 [tasks.test]
