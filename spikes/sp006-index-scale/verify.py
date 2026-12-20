@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Verify measured boundaries, correctness controls and source/evidence bindings."""
 import hashlib
 import json

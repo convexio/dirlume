@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Own an APFS sparse image for remount/snapshot capability experiments."""
 from pathlib import Path
 from datetime import datetime, timezone

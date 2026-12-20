@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 from pathlib import Path
 import hashlib,json
 root=Path(__file__).resolve().parent

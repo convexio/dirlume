@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Convexio GmbH
+// SPDX-License-Identifier: MIT
+
 /* Experimental scanner. Uses only caller-created disposable fixtures. */
 #include <sys/attr.h>
 #include <sys/stat.h>

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Compare owned native observation storage, checkpoint IO, final indexes and reader memory."""
 import argparse
 import hashlib

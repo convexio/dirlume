@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Verify actual pinned-tool observations, including honest predicate misses."""
 from pathlib import Path
 import hashlib

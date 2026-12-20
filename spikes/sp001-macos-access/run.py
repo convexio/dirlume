@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Compile and run the disposable SP-001 probe; never changes real backup policy."""
 from __future__ import annotations
 

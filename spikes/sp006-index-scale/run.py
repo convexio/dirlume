@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Run bounded native index and offscreen-view experiments on generated data."""
 import argparse
 import datetime as dt

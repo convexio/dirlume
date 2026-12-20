@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Run disposable native action-safety probes; never empties or scans Trash."""
 from __future__ import annotations
 import argparse

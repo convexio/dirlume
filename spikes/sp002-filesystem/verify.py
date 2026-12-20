@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Check that retained measurements support the documented SP-002 conclusions."""
 from pathlib import Path
 import json

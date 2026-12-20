@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Convexio GmbH
+// SPDX-License-Identifier: MIT
+
 import Foundation
 
 /// Presentation only: shortening never changes a path's byte identity.

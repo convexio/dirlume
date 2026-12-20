@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Test stale selected paths after detaching a separately created APFS image."""
 from pathlib import Path
 from datetime import datetime, timezone

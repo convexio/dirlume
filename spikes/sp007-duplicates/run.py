@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Disposable macOS fork/metadata/streaming duplicate investigation."""
 from pathlib import Path
 import argparse, ctypes, hashlib, json, os, shutil, stat, struct, subprocess, tempfile, time, zlib

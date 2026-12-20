@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Check the semantic counterexamples retained by the SP-001 experiment."""
 import json
 from pathlib import Path

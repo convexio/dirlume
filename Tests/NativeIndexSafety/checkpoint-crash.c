@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Convexio GmbH
+// SPDX-License-Identifier: MIT
+
 #include "dirlume_native.h"
 #include <assert.h>
 #include <fcntl.h>

@@ -12,6 +12,11 @@ gitleaks git . --config .gitleaks.toml --no-banner
 scripts=./scripts
 python3 "$scripts/lint-forgejo-workflows.py" .forgejo/workflows
 bash "$scripts/check-public-hygiene.sh" --root . --license "MIT License"
+missing=$(git grep -L -E '^(//|#) SPDX-License-Identifier: MIT$' -- '*.swift' '*.c' '*.h' '*.py' '*.sh' '*.modulemap' || test "$?" -eq 1)
+if [ -n "$missing" ]; then
+  echo "error: missing MIT SPDX header in $missing" >&2
+  exit 1
+fi
 """
 
 [tasks.test]

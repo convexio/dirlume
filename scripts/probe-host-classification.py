@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Read-only host cache/temp probe. Private paths stay in the chosen output directory.
 
 --scan also measures the four cache/temp locations and available bound tool caches,

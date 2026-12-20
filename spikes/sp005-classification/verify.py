@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Verify retained synthetic observations and their exact source/data bindings."""
 from pathlib import Path
 import hashlib

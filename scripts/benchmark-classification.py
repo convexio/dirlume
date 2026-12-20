@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Compare full indexed classification on an owned stable directory corpus."""
 import argparse
 import hashlib

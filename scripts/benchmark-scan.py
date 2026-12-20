@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Compare real filesystem scans on an owned, disposable warm-cache fixture."""
 import argparse
 import ctypes

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Convexio GmbH
+// SPDX-License-Identifier: MIT
+
 /* Only invoked by isolated_volume.py on its own temporary disk image. */
 #include <sys/snapshot.h>
 #include <sys/mount.h>
