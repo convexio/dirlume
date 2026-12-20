@@ -45,6 +45,6 @@ The stable documentation identified itself as restic 0.19.1 when consulted. This
 
 [All eight result records](spikes/investigation-results.md) link executed sources, sanitized observations, primary vendor references and bounded decisions. In particular, classification distinguishes its synthetic corpus from real tool-layout misses, scale distinguishes native/GRDB/offscreen components from app acceptance, and the coverage study records zero human participants.
 
-The [filesystem continuation](spikes/first-wave-continuations.md) adds measured case-sensitive APFS/HFS+ and mounted restic boundaries. [SP-007](spikes/007-duplicate-content-results.md) verifies one inline-compression/fork-content fixture; provider and other compression matrices remain open.
+The [filesystem continuation](spikes/first-wave-continuations.md) records case-sensitive APFS and journaled HFS+ capabilities and mounted device identity. [SP-007](spikes/007-duplicate-content-results.md) verifies one inline-compression/fork-content fixture. Provider and other compression matrices remain open.
 
 The [matcher continuation](spikes/restic-conformance-continuation.md) calls official pinned Go filter code and retains native counterexamples, runtime/Unicode versions and process-budget limits. Its failed conformance overrides any broad inference from the earlier static-example pass.
