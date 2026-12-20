@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Exercise inspection/classification on owned fixtures. Never mutates host caches."""
 import argparse
 import json

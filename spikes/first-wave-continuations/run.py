@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Measure filesystem metadata on disposable macOS disk images."""
 from datetime import datetime, timezone
 import argparse

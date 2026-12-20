@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Convexio GmbH
+// SPDX-License-Identifier: MIT
+
 #ifndef DIRLUME_NATIVE_INTERNAL_H
 #define DIRLUME_NATIVE_INTERNAL_H
 #include "dirlume_native.h"

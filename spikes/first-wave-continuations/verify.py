@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Check filesystem observations from disposable macOS disk images."""
 import argparse
 import hashlib

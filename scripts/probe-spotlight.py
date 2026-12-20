@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Read-only Spotlight observations on disposable folders; never infer privacy policy."""
 import argparse
 import datetime

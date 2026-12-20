@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Generate disposable, bounded rule fixtures; retain observations, never user data."""
 from __future__ import annotations
 

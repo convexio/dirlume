@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Isolate durable checkpoint cost on owned synthetic native observations; no host scan."""
 import argparse
 import hashlib

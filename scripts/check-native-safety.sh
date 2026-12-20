@@ -1,4 +1,7 @@
 #!/bin/sh
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 set -eu
 cd "$(dirname "$0")/.."
 # Override for concurrent checkouts/agents: NATIVE_SAFETY_DIR=.build/other-native-safety

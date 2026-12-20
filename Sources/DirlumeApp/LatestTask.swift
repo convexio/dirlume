@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Convexio GmbH
+// SPDX-License-Identifier: MIT
+
 import Foundation
 
 /// Keeps every main-actor task it starts until that task finishes, so callers (and tests) can await

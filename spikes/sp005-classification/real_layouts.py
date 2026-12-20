@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Generate dependency-free artifacts with available installed tools in isolated roots."""
 from __future__ import annotations
 

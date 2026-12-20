@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Generate bytecode with explicitly selected Python runtimes; inspect owned fixtures only."""
 import argparse
 import hashlib

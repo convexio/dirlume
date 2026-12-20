@@ -1,4 +1,7 @@
 #!/bin/sh
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 # Invoke explicitly after completing the signed-app release gates.
 set -eu
 cd "$(dirname "$0")/.."

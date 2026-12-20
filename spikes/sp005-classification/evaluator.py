@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Bounded declarative classification experiment; never executes project code."""
 from __future__ import annotations
 

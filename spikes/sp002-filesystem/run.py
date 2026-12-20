@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Compile and run SP-002; retain sanitized JSON, never generated fixtures."""
 from pathlib import Path
 import argparse

@@ -37,6 +37,11 @@ jobs:
           curl -fsSL "$GITHUB_SERVER_URL/ops/ci-kit/raw/branch/main/scripts/check-public-hygiene.sh" -o "$script"
           test -s "$script"
           bash "$script" --root . --license "MIT License"
+          missing=$(git grep -L -E '^(//|#) SPDX-License-Identifier: MIT$' -- '*.swift' '*.c' '*.h' '*.py' '*.sh' '*.modulemap' || test "$?" -eq 1)
+          if [ -n "$missing" ]; then
+            echo "error: missing MIT SPDX header in $missing" >&2
+            exit 1
+          fi
 
       - name: Plan verified-tree reuse
         id: verified_tree

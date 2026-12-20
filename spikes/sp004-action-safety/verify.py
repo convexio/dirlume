@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Convexio GmbH
+# SPDX-License-Identifier: MIT
+
 """Verify retained action-safety observations, source bindings and recovery."""
 import argparse
 import errno
