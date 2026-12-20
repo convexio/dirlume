@@ -29,7 +29,7 @@ The native direction remains possible, but the regex-based prototype must not be
 
 The official source was compiled with the available Go toolchain. This measures pinned restic code with Go 1.27.1, rather than claiming that every dependency/runtime detail equals the installed restic binary built with Go 1.26.5.
 
-The [runner README](../../spikes/restic-conformance-continuation/README.md) gives reproduction commands. Retained [source references](../../spikes/restic-conformance-continuation/source-reference.json), [corpus](../../spikes/restic-conformance-continuation/cases.json), [results](../../spikes/restic-conformance-continuation/evidence/results.json), and [source/artifact manifest](../../spikes/restic-conformance-continuation/evidence/manifest.json) provide the exact boundary.
+> Historical record. The runner, source references, corpus, raw results and manifest are no longer in this repository.
 
 ## Measured results
 

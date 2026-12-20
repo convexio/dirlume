@@ -1,8 +1,8 @@
 # Dirlume 1.0 implementation specification
 
-Dirlume helps people understand disk usage, choose cleanup and backup-policy changes, and identify important data with inadequate backup coverage. Version 1.0 includes the complete disk explorer, contextual classification, duplicate finder, Time Machine and restic auditing, coverage explorer, recommendations, action previews, and exports.
+Dirlume helps you explore disk usage, recognize caches, find exact duplicates, review Spotlight suggestions and manage Time Machine exclusions. You can preview cleanup plans and export reports.
 
-The minimum deployment target is **macOS 27.0 Golden Gate**. Every ecosystem in the product scope belongs to 1.0. Implementation milestones divide the work; they do not define smaller public releases.
+The minimum deployment target is **macOS 15.0**. See [development](development.md) for build and verification requirements.
 
 ## Using and developing Dirlume
 
@@ -10,7 +10,7 @@ The minimum deployment target is **macOS 27.0 Golden Gate**. Every ecosystem in 
 | --- | --- |
 | [Scanning](scanning.md) | Collector, totals, warnings, recovery checkpoints, saved scans and storage |
 | [Recognition](recognition.md) | Cache discovery, format signatures, tool-managed caches, inspection results and Homebrew preview |
-| [Workflows](workflows.md) | What each workflow does, action capture limits and restic compatibility |
+| [Workflows](workflows.md) | What each workflow does and how action capture is limited |
 | [CLI reference](cli.md) | Every `dirlume-cli` command, option and exit status |
 | [Development](development.md) | `verify.sh`, sanitizers, render fixtures, packaging, benchmarks and probes |
 
@@ -18,12 +18,12 @@ The minimum deployment target is **macOS 27.0 Golden Gate**. Every ecosystem in 
 
 | Document | Purpose |
 | --- | --- |
-| [Implementation status](implementation-status.md) | Production code, local verification, compatibility and remaining release gates |
+| [Implementation status](implementation-status.md) | Dated implementation evidence and release gates |
 | [Product specification](product-spec.md) | Release scope, requirements, user journeys, and product boundaries |
 | [Architecture](architecture.md) | Working implementation design, module responsibilities, and data flow |
 | [Domain model](domain-model.md) | File identity, observations, backup evidence, and action state |
 | [Classification rules](classification-rules.md) | Context detection, ecosystem coverage, rule contracts, and confidence |
-| [Backup auditing](backup-auditing.md) | Time Machine, restic imports, snapshot evidence, and coverage assessment |
+| [Backup auditing](backup-auditing.md) | Time Machine exclusions, status and verification |
 | [Actions and safety](actions-and-safety.md) | Plan previews, mutation contracts, revalidation, and recovery |
 | [Verification](verification.md) | Acceptance scenarios, traceability, performance, and release gates |
 | [Delivery plan](delivery-plan.md) | Dependencies and implementation slices for the complete 1.0 release |
@@ -40,7 +40,7 @@ These are historical records kept for traceability. They are not maintained alon
 
 ## Specification status
 
-The product scope, macOS minimum, and spec-first workflow are the baseline established on 2026-10-27. Detailed contracts are an initial specification for refinement. Swift is the implementation direction; database, rendering, filesystem, helper, and adapter choices remain working designs until their decision gates are resolved.
+The original specifications include historical design work. For current behavior, see [workflows](workflows.md) and the [CLI reference](cli.md). Restic policy, repository inspection and backup coverage belong to `convexio/seponio`.
 
 Normative language:
 
@@ -64,4 +64,4 @@ A spike is complete when it answers its stated question or records an actionable
 
 Development and investigation validation must not depend on Computer Use or global Accessibility, Screen Recording or Automation grants. Use self-contained harnesses, app-internal instrumentation and owned-view rendering. Human comprehension and assistive-technology tasks use direct participant/manual review with separately recorded evidence.
 
-All eight planned spikes have [investigation results](spikes/investigation-results.md), reproducible probes and bounded decisions. Measured contracts are incorporated into the specifications. Full platform/provider/conformance, visible accessibility and human-study gates remain explicit; local evidence does not replace full application acceptance.
+All eight planned spikes have [investigation results](spikes/investigation-results.md). The [harness index](../spikes/README.md) lists the remaining probes. Measured contracts are incorporated into the specifications. Full platform/provider/conformance, visible accessibility and human-study gates remain explicit; local evidence does not replace full application acceptance.

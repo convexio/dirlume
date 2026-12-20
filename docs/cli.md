@@ -1,8 +1,13 @@
 # Command-line reference
 
-The Swift package builds `dirlume-cli`. The product name avoids a `Dirlume`/`dirlume` collision on case-insensitive volumes; its help text calls itself `dirlume`. Run it with `swift run dirlume-cli …` or use the built binary (`.build/app/out/Products/Release/dirlume-cli` after `./scripts/build-app.sh`).
+The Swift package builds `dirlume-cli` to avoid a name collision with `Dirlume` on case-insensitive volumes. The usage examples below follow the help text and call the tool `dirlume`. Use `swift run dirlume-cli` from the repository root, or run the release binary after `./scripts/build-app.sh`.
 
-The CLI prints data to stdout and diagnostics or progress to stderr. It does not execute imported commands or cleanup plans; actions are reviewed in the app. It does not need the native app or the app's index: use any database path you choose, outside the scanned roots.
+```sh
+cli="$(swift build -c release --scratch-path .build/app --show-bin-path)/dirlume-cli"
+"$cli" help
+```
+
+The CLI prints data to stdout and diagnostics or progress to stderr. You can use it independently of the app with a database outside the scanned roots. Use the app to review and execute cleanup plans.
 
 ## Exit status
 
@@ -85,22 +90,6 @@ dirlume report --database PATH --output PATH [--generation N] [--no-discovery] [
 
 Streams a complete generation report as versioned JSON, or Markdown with `--markdown`. Paths are redacted unless `--full-paths` is given. The report reads classifications stored for the same rule pack, bindings and discovery setting as `classify` or the app. A running scan must finish or be cancelled first.
 
-### import-command
-
-```
-dirlume import-command --input PATH [--cwd PATH] --output PATH
-```
-
-Parses a literal restic command from a file into a backup definition. The command is never executed.
-
-### audit
-
-```
-dirlume audit --database PATH --definition PATH [--generation N]
-```
-
-Evaluates a backup definition (JSON, at most 1 MiB) against every indexed entry with the bundled policy helper and prints counts per policy state.
-
 ### benchmark
 
 ```
@@ -111,7 +100,7 @@ Synthetic production-schema benchmark (default 1,000,000 entries). Use a new, de
 
 ### tm-status, version, help
 
-`tm-status` prints Time Machine status. `version` prints component versions. `help` (or no arguments) prints usage.
+`tm-status` prints configured Time Machine destinations and the latest backup status as JSON. `version` prints component versions. Run the CLI with `help`, `--help` or no arguments to print usage.
 
 ## Examples
 

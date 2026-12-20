@@ -28,14 +28,7 @@ The most consequential finding is that a backup which exits 3 can produce a snap
 
 The fixture snapshot timestamps were deliberately assigned for deterministic ordering. They are not claims about actual data age; real backup start/end times remain distinct.
 
-Run the commands in the [harness README](../../spikes/sp003-restic/README.md). Retained evidence:
-
-- [Oracle results and sanitized command outcomes](../../spikes/sp003-restic/evidence/results.json)
-- [Native Swift matcher results and upstream reference hash](../../spikes/sp003-restic/evidence/swift-matcher-results.json)
-- [Executed source and artifact hash manifest](../../spikes/sp003-restic/evidence/run-manifest.json)
-- [Captured backup help](../../spikes/sp003-restic/evidence/backup-help.txt)
-- [Captured listing help](../../spikes/sp003-restic/evidence/ls-help.txt)
-- [Captured snapshot help](../../spikes/sp003-restic/evidence/snapshots-help.txt)
+> Historical record. The harness, raw results, manifest and captured help text are no longer in this repository.
 
 The native probe compiler version is recorded in its evidence file. No destination settings, real repository, user backup definition, cloud data or credentials were changed.
 

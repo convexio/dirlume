@@ -4,9 +4,11 @@ Status: Inconclusive for human comprehension and visible accessibility
 
 Date: 2026-10-27
 
+> Historical record. The prototype, automated results file and rendered previews are no longer in this repository.
+
 ## Built and checked
 
-The [native prototype](../../spikes/sp008-coverage/README.md) builds successfully and [retains 446 automated controls](../../spikes/sp008-coverage/evidence/results.json) over eleven authored scenarios and combinations of policy, presence, current comparison, age and independence. The runner also exports two app-owned views, with source and artifact hashes binding the model, builder, Swift view and rendered output.
+The native prototype builds successfully and retains 446 automated controls over eleven authored scenarios and combinations of policy, presence, current comparison, age and independence. The runner also exports two app-owned views, with source and artifact hashes binding the model, builder, Swift view and rendered output.
 
 The controls check explicit expected scenarios and invariants: a meet result needs known current/recent independent evidence; repeating the same known failure domain cannot satisfy two copies; an extra unknown candidate does not erase an established qualifying copy; and no configured requirement yields notAssessed.
 
@@ -26,7 +28,7 @@ These are evidence-model consequences and expert design judgments, not observed 
 
 ## Owned-view rendering
 
-The runner renders unknown-evidence and recent-independent-copy presets through SwiftUI ImageRenderer using the same evidence/assessment components as the native app. It exports [unknown evidence](../../spikes/sp008-coverage/evidence/previews/eligible-no-evidence.png), [recent independent evidence](../../spikes/sp008-coverage/evidence/previews/recent-independent.png) and a method/size record. Navigation and native controls are outside this component-rendering scope.
+The runner renders unknown-evidence and recent-independent-copy presets through SwiftUI ImageRenderer using the same evidence/assessment components as the native app. It exports unknown evidence, recent independent evidence and a method/size record. Navigation and native controls are outside this component-rendering scope.
 
 The first NSHostingView bitmap attempt missed layer-backed detail content during visual inspection. It was replaced rather than accepted from dimensions/hash checks alone. Retained output uses the shared SwiftUI components, without desktop capture or external application control.
 
