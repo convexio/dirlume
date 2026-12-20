@@ -10,7 +10,6 @@ These probes support spec-first implementation. They are independent of producti
 | [Classification](sp005-classification/README.md) | Declarative synthetic rules plus isolated real tool artifacts | [SP-005 results](../docs/spikes/005-classification-results.md) |
 | [Index scale](sp006-index-scale/README.md) | 1m/5m rows, SQLite/GRDB and hidden native views | [SP-006 results](../docs/spikes/006-index-scale-results.md) |
 | [Exact duplicates](sp007-duplicates/README.md) | Logical fork hashing, metadata/mutation/representation controls | [SP-007 results](../docs/spikes/007-duplicate-content-results.md) |
-| [Coverage study](sp008-coverage/README.md) | Native fictional scenarios, semantic model and human-study protocol | [SP-008 results](../docs/spikes/008-coverage-interpretation-results.md) |
 | [Filesystem continuation](first-wave-continuations/README.md) | APFS/HFS+ capabilities and mounted device identity | [Continuation results](../docs/spikes/first-wave-continuations.md) |
 
 Use each harness README for its commands and prerequisites. Build products and disposable fixtures belong in ignored work directories. Evidence records include measured boundaries and source hashes; verifiers check retained observations, while runners collect new observations.

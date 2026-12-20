@@ -5,7 +5,7 @@ Dirlume is a native macOS disk explorer by [Convexio](https://www.convexio.de). 
 ## Requirements
 
 - macOS 15.0+ on Apple silicon
-- Swift 6 / Xcode command-line tools
+- Swift 6.2 or later, Xcode command-line tools and Python 3
 
 Local analysis needs no network, account, or telemetry.
 
@@ -14,8 +14,10 @@ Local analysis needs no network, account, or telemetry.
 ```sh
 ./scripts/build-app.sh      # ad-hoc signed local build in .build/Dirlume.app
 open .build/Dirlume.app
-./scripts/verify.sh         # full local check suite
+./scripts/verify.sh         # native verification suite
 ```
+
+See [development](docs/development.md) for the full local checks with `mise run check`.
 
 ## Features
 
@@ -23,7 +25,7 @@ open .build/Dirlume.app
 - Context-verified recognition of caches, dependencies and build outputs for common developer tools (JavaScript/TypeScript, Rust, Python, Swift/Xcode, Go, Gradle, Maven, .NET, Chrome/Chromium, IntelliJ, Homebrew, `uv`, Playwright), with explanations
 - Exact-content duplicate finder (resource-fork and hard-link aware, dataless/iCloud-safe)
 - Spotlight Search Privacy exclusion suggestions for large generated trees
-- Optional Time Machine exclusion auditing and toggling (`CSBackupSetItemExcluded`, automatically honored by compatible backup tools such as [Seponio](https://www.seponio.com) / `restic --exclude-macos-backup`)
+- Optional Time Machine exclusion auditing and toggling (`CSBackupSetItemExcluded`, automatically honored by compatible backup tools such as [Seponio](https://www.seponio.com))
 - Reviewed same-volume Trash actions with recovery journal, and Markdown/JSON reports
 
 ## CLI quick start

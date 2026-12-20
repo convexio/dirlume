@@ -6,7 +6,7 @@ Question: can people distinguish policy eligibility, historical presence, freshn
 
 ## Prototype and tasks
 
-The [native study app](../../spikes/sp008-coverage/README.md) has eleven fictional scenarios. Hide the derived assessment and explanation until the participant has answered. Randomize scenario order between participants where practical and record the order.
+The native study app (no longer included in this repository) has eleven fictional scenarios. Hide the derived assessment and explanation until the participant has answered. Randomize scenario order between participants where practical and record the order.
 
 Ask the participant to explain the conclusion and a next step without first teaching the labels:
 
