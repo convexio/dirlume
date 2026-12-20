@@ -1,51 +1,15 @@
 [tasks."check:docs"]
 description = "Check documentation, brand spelling, and repository metadata hygiene"
-run = """
-set -eu
-test -L CLAUDE.md && test "$(readlink CLAUDE.md)" = "AGENTS.md" || {
-  echo "error: CLAUDE.md must be a symlink to AGENTS.md" >&2
-  exit 1
-}
-grep -q "MIT License" LICENSE || {
-  echo "error: LICENSE missing MIT License header" >&2
-  exit 1
-}
-if [ -f ../../ops/ci-kit/scripts/check-doc-text.py ]; then
-  python3 ../../ops/ci-kit/scripts/check-doc-text.py --root . --paths README.md AGENTS.md docs --no-url-check
-else
-  python3 -c '
-import pathlib, re, sys
-bad_brand = re.compile(r"\\b(Dir[L]ume|Lit[R]isk|Lit [R]isk|Quota[T]race)\\b")
-bad_path = re.compile(r"(?<![\\w$\\\":/])(/home/|/var/home/|/Users/|[A-Z]:\\\\\\\\)\\w")
-errors = 0
-for target in [pathlib.Path("README.md"), pathlib.Path("AGENTS.md"), *sorted(pathlib.Path("docs").rglob("*.md"))]:
-    if not target.is_file():
-        continue
-    for lineno, line in enumerate(target.read_text(encoding="utf-8").splitlines(), start=1):
-        if "check-doc-text: allow" in line:
-            continue
-        if m := bad_brand.search(line):
-            print(f"{target}:{lineno}: non-canonical brand spelling: {m.group(0)!r}", file=sys.stderr)
-            errors += 1
-        if m := bad_path.search(line):
-            print(f"{target}:{lineno}: local workstation path: {m.group(0)!r}", file=sys.stderr)
-            errors += 1
-sys.exit(1 if errors else 0)
-'
-fi
-"""
+run = "python3 scripts/check-doc-text.py"
 
 [tasks.lint]
 description = "Run secret scanning, Forgejo workflow lint, and public repository hygiene checks"
 run = """
 set -eu
 ./scripts/check-restic-boundary.sh
-if command -v gitleaks >/dev/null 2>&1; then
-  gitleaks git . --config .gitleaks.toml --no-banner
-else
-  echo "note: gitleaks not installed; skipping secret scan" >&2
-fi
-scripts="${CI_KIT_DIR:-../../ops/ci-kit}/scripts"
+echo "Scanning commit history with gitleaks"
+gitleaks git . --config .gitleaks.toml --no-banner
+scripts=./scripts
 python3 "$scripts/lint-forgejo-workflows.py" .forgejo/workflows
 bash "$scripts/check-public-hygiene.sh" --root . --license "MIT License"
 """

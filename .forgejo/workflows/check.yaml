@@ -29,12 +29,16 @@ jobs:
           token: ${{ github.token }}
           fetch_depth: "50"
 
+      - name: Check documentation and repository metadata
+        run: python3 scripts/check-doc-text.py
+
+      - name: Lint Forgejo workflows
+        run: python3 scripts/lint-forgejo-workflows.py .forgejo/workflows
+
       - name: Check public hygiene on all tracked files
         run: |
           set -eu
-          script="$(mktemp)"
-          trap 'rm -f "$script"' EXIT
-          curl -fsSL "$GITHUB_SERVER_URL/ops/ci-kit/raw/branch/main/scripts/check-public-hygiene.sh" -o "$script"
+          script=./scripts/check-public-hygiene.sh
           test -s "$script"
           bash "$script" --root . --license "MIT License"
 
