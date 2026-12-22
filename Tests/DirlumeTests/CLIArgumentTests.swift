@@ -44,3 +44,37 @@ import Testing
         #expect(throws: DirlumeError.self, "\(value)") { try invalid.cacheBindings(rules: rules) }
     }
 }
+
+@Test func cliCompletionsCoverAllSubcommandsAndRejectUnknownShells() throws {
+    let subcommands = [
+        "scan", "list", "issues", "inspect", "rules", "classify",
+        "brew-cleanup-preview", "duplicates", "report", "benchmark",
+        "tm-status", "version", "completions", "help",
+    ]
+
+    let fish = try ShellCompletions.script(for: "fish")
+    #expect(fish.contains("complete -c dirlume"))
+    for command in subcommands {
+        #expect(fish.contains(" -a \(command) "), "fish missing \(command)")
+    }
+
+    let zsh = try ShellCompletions.script(for: "zsh")
+    #expect(zsh.contains("#compdef dirlume"))
+    #expect(zsh.contains("_dirlume()"))
+    for command in subcommands {
+        #expect(zsh.contains("'\(command):"), "zsh missing \(command)")
+    }
+
+    let bash = try ShellCompletions.script(for: "bash")
+    #expect(bash.contains("_dirlume_completions()"))
+    #expect(bash.contains("complete -F _dirlume_completions dirlume"))
+    for command in subcommands {
+        #expect(bash.contains(command), "bash missing \(command)")
+    }
+
+    for unsupported in ["", "pwsh", "tcsh", "BASH"] {
+        #expect(throws: UsageError.self, "\(unsupported)") {
+            _ = try ShellCompletions.script(for: unsupported)
+        }
+    }
+}

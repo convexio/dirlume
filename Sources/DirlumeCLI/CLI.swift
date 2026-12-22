@@ -32,6 +32,8 @@ import Reporting
                   dirlume benchmark --database NEW_PATH [--count 1…5000000]
                   dirlume tm-status
                   dirlume version
+                  dirlume completions <bash|zsh|fish>
+                  dirlume help
                 Actions are reviewed in the native app. The CLI does not execute cleanup plans.
                 inspect emits JSON lines with bounded context/signature evidence for named locations; no full tree scan or folder totals.
                 Conventional cache locations are discovered without running tools; rules still require structure. --no-discovery disables those locators.
@@ -74,6 +76,13 @@ import Reporting
             }
             if command == "--help" || command == "help" {
                 help()
+                exit(0)
+            }
+            if command == "completions" {
+                guard args.count == 1 else {
+                    throw UsageError(errorDescription: "completions requires one shell argument: bash, zsh, or fish")
+                }
+                print(try ShellCompletions.script(for: args[0]))
                 exit(0)
             }
             if command == "tm-status" {

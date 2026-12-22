@@ -168,6 +168,15 @@ def main():
     temporary = subprocess.check_output(["getconf", "DARWIN_USER_TEMP_DIR"], text=True).strip()
     result = run("inspect", os.path.realpath(temporary))[0]
     check(result["locationRole"] == "temporary-location", "OS user temp location")
+
+    # Shell completion generation and exit status 2 on invalid usage.
+    for shell, marker in [("bash", "complete -F _dirlume_completions dirlume"), ("zsh", "#compdef dirlume"), ("fish", "complete -c dirlume")]:
+        completed = subprocess.run([binary, "completions", shell], capture_output=True, text=True, timeout=30)
+        check(completed.returncode == 0 and marker in completed.stdout, f"completions {shell}")
+    for bad_args in [["completions"], ["completions", "pwsh"], ["completions", "bash", "extra"]]:
+        bad = subprocess.run([binary, *bad_args], capture_output=True, text=True, timeout=30)
+        check(bad.returncode == 2 and bool(bad.stderr.strip()), f"completions usage error for {bad_args}")
+
     print(json.dumps({"checks": checks, "hostCacheMutations": 0, "status": "passed"}, sort_keys=True))
 
 
