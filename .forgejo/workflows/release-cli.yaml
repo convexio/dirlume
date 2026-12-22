@@ -186,6 +186,7 @@ jobs:
                 --homepage "https://github.com/convexio/dirlume" \
                 --license "MIT" \
                 --bundle "Dirlume_Classification.bundle" \
+                --completions \
                 --test-cmd 'refute_match "unavailable", shell_output("#{bin}/dirlume version")' \
                 --cask \
                 --require-darwin \

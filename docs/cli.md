@@ -98,6 +98,14 @@ dirlume benchmark --database NEW_PATH [--count 1…5000000]
 
 Synthetic production-schema benchmark (default 1,000,000 entries). Use a new, dedicated database.
 
+### completions
+
+```
+dirlume completions <bash|zsh|fish>
+```
+
+Prints a shell completion script for Bash, Zsh, or Fish to stdout. Exits 2 on a missing, extra, or unsupported shell argument.
+
 ### tm-status, version, help
 
 `tm-status` prints configured Time Machine destinations and the latest backup status as JSON. `version` prints component versions. Run the CLI with `help`, `--help` or no arguments to print usage.
@@ -118,4 +126,5 @@ swift run dirlume-cli inspect --bind-cache "go.build=$HOME/Library/Caches/go-bui
 swift run dirlume-cli inspect "$HOME/Library/Caches/Homebrew/downloads"
 swift run dirlume-cli brew-cleanup-preview --brew /opt/homebrew/bin/brew
 swift run dirlume-cli brew-cleanup-preview --brew /opt/homebrew/bin/brew --cache /absolute/Homebrew-cache
+swift run dirlume-cli completions zsh
 ```
