@@ -1,1 +1,67 @@
-amends "../../ops/ci-kit/hk/base.pkl"
+// SPDX-License-Identifier: MIT
+// Self-contained hk configuration (no sibling-repo relative paths or private
+// hostnames so hooks work in linked git worktrees and public GitHub clones).
+amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
+
+hooks {
+  ["pre-commit"] {
+    fix = false
+    stash = "git"
+    steps {
+      ["gitleaks-staged"] {
+        check = "gitleaks protect --staged --redact --no-banner"
+      }
+      ["forgejo-workflow-lint"] {
+        glob = List(".forgejo/workflows/**/*.yaml", ".forgejo/workflows/**/*.yml", "actions/**/*.yaml", "actions/**/*.yml")
+        check = "python3 scripts/lint-forgejo-workflows.py {{files}}"
+      }
+    }
+  }
+  ["pre-push"] {
+    steps {
+      ["no-direct-main-push"] {
+        check = """
+          if echo "${HK_TO_REF:-}" | grep -Eq '^0+$'; then
+            exit 0
+          fi
+          if [ -n "${HK_TO_REF:-}" ]; then
+            if [ "$(git cat-file -t "$HK_TO_REF" 2>/dev/null || true)" = "tag" ]; then
+              exit 0
+            fi
+            origin_main="$(git rev-parse --verify -q refs/remotes/origin/main 2>/dev/null || true)"
+            if [ -n "$origin_main" ] && [ "$HK_TO_REF" = "$origin_main" ]; then
+              exit 0
+            fi
+            head_sha="$(git rev-parse --verify -q HEAD 2>/dev/null || true)"
+            if [ -n "$head_sha" ] && [ "$HK_TO_REF" != "$head_sha" ]; then
+              exit 0
+            fi
+          fi
+          branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+          if [ "$branch" = "main" ]; then
+            echo "Direct pushes to main are disabled. Push a feature branch and open a pull request." >&2
+            exit 1
+          fi
+        """
+      }
+      ["gitleaks-push"] {
+        check = """
+          set -eu
+          if echo "${HK_TO_REF:-}" | grep -Eq '^0+$'; then
+            exit 0
+          fi
+          if [ -n "${HK_FROM_REF:-}" ] && [ -n "${HK_TO_REF:-}" ] && [ "$HK_FROM_REF" != "$HK_TO_REF" ]; then
+            if git cat-file -e "${HK_FROM_REF}^{commit}" 2>/dev/null; then
+              gitleaks git --log-opts="${HK_FROM_REF}..${HK_TO_REF}" --redact --no-banner
+            fi
+          fi
+          ref="${HK_TO_REF:-HEAD}"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          git archive "$ref" | tar -x -C "$tmp"
+          (cd "$tmp" && MISE_IGNORED_CONFIG_PATHS="$tmp/mise.toml:$tmp/.mise.toml:$tmp/.mise/config.toml" gitleaks detect --no-git --source . --redact --no-banner)
+        """
+      }
+    }
+  }
+}
