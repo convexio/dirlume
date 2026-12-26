@@ -38,8 +38,8 @@ def issues(line):
 
 
 def main():
-    if not Path("CLAUDE.md").is_symlink() or os.readlink("CLAUDE.md") != "AGENTS.md":
-        sys.exit("error: CLAUDE.md must be a symlink to AGENTS.md")
+    if not Path("AGENTS.md").is_file():
+        sys.exit("error: AGENTS.md must exist")
     if "MIT License" not in Path("LICENSE").read_text(encoding="utf-8"):
         sys.exit("error: LICENSE missing MIT License header")
 
@@ -47,7 +47,6 @@ def main():
     command = ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"]
     names = subprocess.check_output([*command, "--", "*.md", "*.mdx", "docs/"])
     paths = {Path(os.fsdecode(name)) for name in names.split(b"\0") if name}
-    paths.discard(Path("CLAUDE.md"))  # Already covered by AGENTS.md.
     paths.update([Path("AGENTS.md"), Path("README.md")])
     if not any(path.parts[0] == "docs" and path.suffix in {".md", ".mdx"} for path in paths):
         sys.exit("error: no Markdown found under docs/")
