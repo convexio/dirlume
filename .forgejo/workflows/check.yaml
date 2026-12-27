@@ -19,15 +19,43 @@ jobs:
     name: Plan Scope & Tree Reuse
     runs-on: ci-kata
     outputs:
+      registry: ${{ steps.endpoints.outputs.registry }}
+      ci_kit_url: ${{ steps.endpoints.outputs.ci_kit_url }}
       tree_sha: ${{ steps.verified_tree.outputs.tree_sha }}
       skip_check: ${{ steps.verified_tree.outputs.skip_check }}
       macos_changed: ${{ steps.scope.outputs.macos_changed }}
     steps:
+      - name: Resolve CI endpoints
+        id: endpoints
+        env:
+          CI_KIT_URL_OVERRIDE: ${{ vars.CI_KIT_URL || '' }}
+        run: |
+          set -eu
+          host="${GITHUB_SERVER_URL#*://}"
+          host="${host%%/*}"
+          host="${host%%:*}"
+          ci_kit_url="${CI_KIT_URL_OVERRIDE:-https://pkg.${host#*.}/ops/ci-kit}"
+          ci_kit_url="${ci_kit_url%/}"
+          echo "registry=${host}" >> "$GITHUB_OUTPUT"
+          echo "ci_kit_url=${ci_kit_url}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
-        uses: ${{ github.server_url }}/ops/ci-kit/actions/git-checkout@v1
-        with:
-          token: ${{ github.token }}
-          fetch_depth: "50"
+        env:
+          REPO_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if [ ! -d .git ]; then
+            git init -q .
+          fi
+          if git remote get-url origin >/dev/null 2>&1; then
+            git remote set-url origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          else
+            git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          fi
+          auth="$(printf 'x-access-token:%s' "$REPO_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.${GITHUB_SERVER_URL}/.extraheader=Authorization: Basic ${auth}" \
+            fetch --no-tags --depth=50 origin "$GITHUB_SHA"
+          GIT_LFS_SKIP_SMUDGE=1 git checkout -q --force FETCH_HEAD
 
       - name: Check documentation and repository metadata
         run: python3 scripts/check-doc-text.py
@@ -49,10 +77,18 @@ jobs:
 
       - name: Plan verified-tree reuse
         id: verified_tree
-        uses: ${{ github.server_url }}/ops/ci-kit/actions/verified-tree-plan@v1
-        with:
-          token: ${{ github.token }}
-          ci_cache_url: ${{ vars.CI_CACHE_URL || env.CI_CACHE_URL }}
+        env:
+          REPO_TOKEN: ${{ github.token }}
+          CI_CACHE_URL: ${{ vars.CI_CACHE_URL || env.CI_CACHE_URL }}
+        run: |
+          set -eu
+          if command -v ci-kit >/dev/null 2>&1; then
+            exec ci-kit verified-tree plan \
+              --token "$REPO_TOKEN" \
+              --ci-cache-url "$CI_CACHE_URL"
+          fi
+          echo "tree_sha=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
+          echo "skip_check=false" >> "$GITHUB_OUTPUT"
 
       - name: Compute PR path scope
         id: scope
@@ -80,13 +116,27 @@ jobs:
     name: Secrets
     needs: [plan]
     if: needs.plan.outputs.skip_check != 'true'
-    uses: ops/ci-kit/.forgejo/workflows/secrets.yaml@v1
+    runs-on: ci-kata
+    container:
+      image: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+    steps:
+      - name: Scan for secrets
+        uses: ${{ needs.plan.outputs.ci_kit_url }}/actions/secrets-scan@v1
+        with:
+          token: ${{ github.token }}
 
   repo-check:
     name: Repo Check
     needs: [plan]
     if: needs.plan.outputs.skip_check != 'true'
-    uses: ops/ci-kit/.forgejo/workflows/repo-check.yaml@v1
+    runs-on: ci-kata
+    container:
+      image: ${{ needs.plan.outputs.registry }}/ops/release-tools:1.5.4@sha256:66e47aef87cf55b4265baa9877b1fad3e22a7a48188427a24b808bc150214e94
+    steps:
+      - name: Run repository checks
+        uses: ${{ needs.plan.outputs.ci_kit_url }}/actions/repo-check@v1
+        with:
+          token: ${{ github.token }}
 
   macos:
     name: macOS Build & Verify
@@ -95,7 +145,7 @@ jobs:
     runs-on: macos-arm64
     steps:
       - name: Checkout repository
-        uses: ${{ github.server_url }}/ops/ci-kit/actions/git-checkout@v1
+        uses: ${{ needs.plan.outputs.ci_kit_url }}/actions/git-checkout@v1
         with:
           token: ${{ github.token }}
 
@@ -112,7 +162,7 @@ jobs:
     runs-on: ci-kata
     steps:
       - name: Record verified tree hint
-        uses: ${{ github.server_url }}/ops/ci-kit/actions/verified-tree-record@v1
+        uses: ${{ needs.plan.outputs.ci_kit_url }}/actions/verified-tree-record@v1
         with:
           tree_sha: ${{ needs.plan.outputs.tree_sha }}
           ci_cache_url: ${{ vars.CI_CACHE_URL || env.CI_CACHE_URL }}
