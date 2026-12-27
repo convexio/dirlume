@@ -19,26 +19,49 @@ concurrency:
   group: dirlume-release-cli-${{ github.ref }}
   cancel-in-progress: false
 
-env:
-  CI_KIT_RAW_URL: ${{ github.server_url }}/ops/ci-kit/raw/branch/main
-
 jobs:
   build-macos:
     name: Build, Sign & Notarize macOS CLI (arm64)
     runs-on: macos-arm64
     outputs:
-      registry: ${{ steps.registry.outputs.host }}
+      registry: ${{ steps.endpoints.outputs.registry }}
+      ci_kit_url: ${{ steps.endpoints.outputs.ci_kit_url }}
+      ci_kit_raw_url: ${{ steps.endpoints.outputs.ci_kit_raw_url }}
     steps:
-      - name: Resolve release registry
-        id: registry
+      - name: Resolve CI endpoints
+        id: endpoints
+        env:
+          CI_KIT_URL_OVERRIDE: ${{ vars.CI_KIT_URL || '' }}
         run: |
-          registry="${GITHUB_SERVER_URL#*://}"
-          echo "host=${registry%%/*}" >> "$GITHUB_OUTPUT"
+          set -eu
+          host="${GITHUB_SERVER_URL#*://}"
+          host="${host%%/*}"
+          host="${host%%:*}"
+          ci_kit_url="${CI_KIT_URL_OVERRIDE:-https://pkg.${host#*.}/ops/ci-kit}"
+          ci_kit_url="${ci_kit_url%/}"
+          ci_kit_raw_url="${ci_kit_url}/raw/branch/main"
+          echo "registry=${host}" >> "$GITHUB_OUTPUT"
+          echo "ci_kit_url=${ci_kit_url}" >> "$GITHUB_OUTPUT"
+          echo "ci_kit_raw_url=${ci_kit_raw_url}" >> "$GITHUB_OUTPUT"
+          echo "CI_KIT_RAW_URL=${ci_kit_raw_url}" >> "$GITHUB_ENV"
 
       - name: Checkout repository
-        uses: ${{ github.server_url }}/ops/ci-kit/actions/git-checkout@v1
-        with:
-          token: ${{ github.token }}
+        env:
+          REPO_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if [ ! -d .git ]; then
+            git init -q .
+          fi
+          if git remote get-url origin >/dev/null 2>&1; then
+            git remote set-url origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          else
+            git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          fi
+          auth="$(printf 'x-access-token:%s' "$REPO_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.${GITHUB_SERVER_URL}/.extraheader=Authorization: Basic ${auth}" \
+            fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          GIT_LFS_SKIP_SMUDGE=1 git checkout -q --force FETCH_HEAD
 
       - name: Build, Developer ID-sign, notarize, and upload dirlume CLI
         env:
@@ -129,12 +152,13 @@ jobs:
       image: ${{ needs.build-macos.outputs.registry }}/ops/release-tools:main-2316@sha256:7220213d4e4f5fb7df1b414abb4b040e43d2c081732f26c99f8b484a345270b9
     steps:
       - name: Checkout repository
-        uses: ${{ github.server_url }}/ops/ci-kit/actions/git-checkout@v1
+        uses: ${{ needs.build-macos.outputs.ci_kit_url }}/actions/git-checkout@v1
         with:
           token: ${{ github.token }}
 
       - name: Generate SHA256SUMS, mirror to GitHub Release, and update Homebrew tap
         env:
+          CI_KIT_RAW_URL: ${{ needs.build-macos.outputs.ci_kit_raw_url }}
           REPO_TOKEN: ${{ github.token }}
           GITHUB_RELEASE_TOKEN: ${{ secrets.GH_RELEASE_TOKEN }}
           HOMEBREW_TAP_SSH_KEY_B64: ${{ secrets.HOMEBREW_TAP_SSH_KEY_B64 }}
